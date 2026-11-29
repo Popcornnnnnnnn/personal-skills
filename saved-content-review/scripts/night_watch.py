@@ -61,7 +61,10 @@ def health(data, instant, root):
             except (OSError, ValueError, KeyError, TypeError):
                 result['issues'].append('Unreadable or invalid processing handoff receipt')
     else:
-        latest = runs[-1]
+        latest = next((run for run in reversed(runs) if not run.get('tiktok_cleanup_keys')), runs[-1])
+        thread_only = latest.get('t3_thread_delivery_only') is True
+        scoped_cleanup = next((run for run in reversed(runs)
+                               if run.get('tiktok_cleanup_keys') and run.get('repair_of') == latest['id']), None)
         observations = dict(latest.get('platforms', {}))
         for audit in latest.get('audits', []):
             for name, snapshot in audit.get('channel_observations', {}).items():
@@ -71,6 +74,8 @@ def health(data, instant, root):
                                 ('account', 'displayed_total', 'accessible_count', 'pagination_complete', 'coverage_complete'))):
                     observations[name] = snapshot
         unavailable = nonblocking_unavailable(observations.get('xhs', {}))
+        if scoped_cleanup:
+            observations.update(scoped_cleanup.get('platforms', {}))
         delivered = (bool(latest.get('brief_url')) and latest.get('brief_date') == day
                      and latest.get('brief_delivered') is not False)
         trigger = {}
@@ -84,7 +89,7 @@ def health(data, instant, root):
                                ('id', 'scheduled_for', 'started_at', 'finished_at', 'status', 'outcome')}
         result['execution'].update({k: trigger.get(k) for k in ('actual_trigger_iso', 'actual_trigger_beijing', 'late_seconds')})
         result['delivery'] = {'date': latest.get('brief_date', day), 'delivered': delivered,
-                              'status': 'delivered' if delivered else 'pending',
+                              'status': 'delivered' if delivered else 'out_of_scope' if thread_only else 'pending',
                               'url': latest.get('brief_url'), 'checked_at': latest.get('brief_updated_at'),
                               'receipt_path': latest.get('brief_delivery_path'),
                               'draft_path': latest.get('brief_report_path')}
@@ -102,22 +107,23 @@ def health(data, instant, root):
                                 (kind == 'phone_start_failure' and blocker.get('stage') == 'xhs_mobile_inventory')):
                 result['notices'].append({'historical_blocker': blocker, 'disposition': 'nonblocking_content_unavailable'})
                 continue
-            if delivered and kind == 'same_date_daily_page_not_yet_present':
+            if (delivered or thread_only) and kind == 'same_date_daily_page_not_yet_present':
                 continue  # The original failure remains in failure_history.
             key = blocker.get('key') if isinstance(blocker, dict) else None
             current = data.get('items', {}).get(key, {}) if key else {}
             if not settled_item({'key': key or '', **current}):
                 result['issues'].append(blocker)
         for name in run_platforms(latest):
-            evidence = next((r.get('coverage', {}).get(name) for r in reversed(runs)
-                             if isinstance(r.get('coverage', {}).get(name), dict)), None)
+            channel_run = next((r for r in reversed(runs)
+                                if isinstance(r.get('coverage', {}).get(name), dict)), latest)
+            evidence = channel_run.get('coverage', {}).get(name)
             result['channels'][name] = {'state': 'receipt_present' if evidence is not None else 'unverified', 'coverage': evidence}
             snapshot = observations.get(name, evidence or {})
             result['channels'][name]['result'] = ('unavailable' if nonblocking_unavailable(snapshot) else
                 'success' if (evidence or {}).get('coverage_complete') is True else
                 'failed' if evidence is not None else 'unverified')
-            result['channels'][name]['empty_list'] = ('verified_empty' if latest['status'] == 'finished'
-                and verified_empty(latest, name, root) else 'unverified')
+            result['channels'][name]['empty_list'] = ('verified_empty' if channel_run['status'] == 'finished'
+                and verified_empty(channel_run, name, root) else 'unverified')
             if nonblocking_unavailable(snapshot):
                 result['channels'][name]['visibility'] = snapshot['visibility']
         manifests = []
@@ -128,9 +134,12 @@ def health(data, instant, root):
                     manifests.append(json.loads(path.read_text()))
                 except (OSError, ValueError):
                     result['issues'].append('Unreadable Voice Memos manifest: ' + run['id'])
-        result['channels']['voice_memos'] = {'state': 'receipt_present' if manifests else 'unverified', 'manifests': manifests,
-            'result': 'success' if manifests and all(m.get('coverage_complete') is True and
-                all(i.get('status') == 'complete' for i in m.get('outcomes', [])) for m in manifests) else 'unverified'}
+        voice_default = 'out_of_scope' if thread_only else 'unverified'
+        voice_complete = manifests and all(m.get('coverage_complete') is True and
+            all(i.get('status') == 'complete' for i in m.get('outcomes', [])) for m in manifests)
+        result['channels']['voice_memos'] = {
+            'state': 'receipt_present' if manifests else voice_default, 'manifests': manifests,
+            'result': ('success' if voice_complete else 'unverified') if manifests else voice_default}
         for name, channel in result['channels'].items():
             if channel['state'] == 'unverified':
                 result['issues'].append(name + ': no structured coverage receipt')
@@ -149,10 +158,23 @@ def health(data, instant, root):
         result['counts'] = dict(latest.get('counts', {}))
         result['counts']['brief_delivered'] = delivered
         result['brief_url'] = latest.get('brief_url')
-        if result['state'] == 'finished' and not delivered:
+        if scoped_cleanup:
+            result['manual_cleanup'] = {key: scoped_cleanup.get(key)
+                                        for key in ('status', 'outcome', 'counts')}
+            if (scoped_cleanup['status'] == 'interrupted'
+                    or (scoped_cleanup['status'] == 'running'
+                        and instant - datetime.fromisoformat(scoped_cleanup['started_at']) >= timedelta(minutes=90))):
+                result['issues'].append('Manual TikTok cleanup has an unconfirmed completion.')
+        if result['state'] == 'finished' and not delivered and not thread_only:
             result['issues'].append('No verified daily report delivery receipt')
     result['attention'] = bool(result['issues']) or result['state'] in ('missing_run', 'handoff_unknown', 'interrupted', 'completion_unconfirmed')
     return result
+
+
+def add_power_issue(result, power):
+    if power.get('date') == result['date'] and power.get('power_error'):
+        result['issues'].append({'power_error': power['power_error']})
+        result['attention'] = True
 
 
 def write_health(root, result):
@@ -168,7 +190,7 @@ def write_health(root, result):
     lines += [f"- {name}: {value['state']} / {value.get('result', 'unverified')} / empty list: {value.get('empty_list', 'unverified')}" for name, value in result['channels'].items()]
     lines += ['', '## 非阻塞说明', ''] + ['- ' + (n if isinstance(n, str) else json.dumps(n, ensure_ascii=False))
                                         for n in result.get('notices', [])]
-    for key in ('handoff', 'execution', 'counts', 'delivery'):
+    for key in ('handoff', 'execution', 'counts', 'delivery', 'manual_cleanup'):
         if key in result:
             lines += ['', '## ' + key, '', json.dumps(result[key], ensure_ascii=False)]
     lines += ['', '原始状态：status.json；来源未确认或未处理时保留，白天可手动接续。', '']
@@ -230,9 +252,7 @@ def tick(root, instant):
         except (OSError, ValueError, KeyError, TypeError) as error:
             result = {'date': day, 'observed_at': instant.isoformat(), 'model_used': False,
                       'state': 'ledger_error', 'channels': {}, 'attention': True, 'issues': [str(error)]}
-        if power.get('date') == day and power.get('power_error'):
-            result['issues'].append({'power_error': power['power_error']})
-            result['attention'] = True
+        add_power_issue(result, power)
         write_health(root, result)
         done = result['state'] == 'finished' or minute >= 340 or (minute >= 260 and result['state'] in ('missing_run', 'handoff_unknown'))
         if power.get('date') == day and not power.get('released_at') and done:
@@ -262,6 +282,13 @@ def main():
     instant = datetime.now(TZ)
     if args.render_only:
         result = health(json.loads((args.root / 'state.json').read_text()), instant, args.root)
+        power_path = args.root / 'health' / 'power.json'
+        if power_path.is_file():
+            try:
+                add_power_issue(result, json.loads(power_path.read_text()))
+            except (OSError, ValueError, AttributeError):
+                result['issues'].append('Unreadable wake-check receipt')
+                result['attention'] = True
         write_health(args.root, result)
         print(json.dumps(result, ensure_ascii=False))
     else:

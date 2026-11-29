@@ -84,6 +84,31 @@ class NightWatchTest(unittest.TestCase):
             self.assertEqual(health['channels']['tiktok']['result'], 'success')
             self.assertNotIn(run['blockers'][-1], health['issues'])
 
+    def test_thread_only_run_keeps_actual_failures_and_scoped_cleanup(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            run = self.finished_with_unavailable_xhs(root)
+            run['t3_thread_delivery_only'] = True
+            run['enabled_platforms'] = ['xhs', 'douyin', 'bilibili', 'tiktok']
+            run['coverage']['tiktok'] = {'coverage_complete': True}
+            run['coverage']['douyin']['coverage_complete'] = False
+            (root / 'runs/r1/voice-memos.json').unlink()
+            repair = {'id': 'r2', 'date': run['date'], 'kind': 'repair', 'status': 'finished',
+                      'started_at': '2026-10-19T07:00:00+08:00', 'repair_of': 'r1',
+                      'tiktok_cleanup_keys': ['tiktok:123'], 'counts': {'unfavorited': 1}}
+            instant = datetime.fromisoformat('2026-10-19T08:00:00+08:00')
+            health = nw.health({'runs': {'r1': run, 'r2': repair}}, instant, root)
+            nw.add_power_issue(health, {'date': run['date'], 'power_error': 'fixture wake check'})
+            self.assertEqual(health['delivery']['status'], 'out_of_scope')
+            self.assertEqual(health['channels']['voice_memos']['state'], 'out_of_scope')
+            self.assertEqual(health['channels']['xhs']['result'], 'unavailable')
+            self.assertEqual(health['execution']['id'], 'r1')
+            self.assertEqual(health['manual_cleanup']['counts']['unfavorited'], 1)
+            self.assertIn('douyin: incomplete coverage', health['issues'])
+            self.assertIn({'power_error': 'fixture wake check'}, health['issues'])
+            self.assertNotIn('voice_memos: no structured coverage receipt', health['issues'])
+            self.assertNotIn('No verified daily report delivery receipt', health['issues'])
+
     def test_no_run_is_failure_not_empty(self):
         h = nw.health({'runs': {}}, datetime.fromisoformat('2026-10-19T08:00:00+08:00'), Path('/unused'))
         self.assertEqual(h['state'], 'missing_run')

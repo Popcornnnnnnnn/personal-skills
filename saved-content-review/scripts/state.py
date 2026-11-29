@@ -62,6 +62,7 @@ def settled_item(item):
             item.get("key", "").startswith("tiktok:")
             and item.get("status") == "archived"
             and item.get("save_outcome") == "verified"
+            and item.get("cleanup_outcome") not in {"pending", "unknown"}
         )
     )
 
@@ -413,9 +414,20 @@ def verify_archive(item):
     return True
 
 
-def ready(item, policy=None):
-    if item["key"].startswith("tiktok:"):
-        raise ValueError("TikTok is archive-only")
+def tiktok_cleanup_allowed(run, key):
+    return bool(run and run.get("status") == "running" and run.get("kind") == "repair"
+                and run.get("trigger") == "manual" and key in run.get("tiktok_cleanup_keys", [])
+                and now() - datetime.fromisoformat(run["started_at"]) < timedelta(minutes=90)
+                and any(snapshot.get("phase", "before") == "before"
+                        and snapshot.get("account_verified") is True
+                        and snapshot.get("account") == tiktok_account_on(run["date"])
+                        and any("tiktok:" + str(row["id"]) == key for row in snapshot["items"])
+                        for snapshot in run.get("inventories", {}).get("tiktok", [])))
+
+
+def ready(item, policy=None, run=None):
+    if item["key"].startswith("tiktok:") and not tiktok_cleanup_allowed(run, item["key"]):
+        raise ValueError("TikTok is archive-only without an authorized exact-item manual repair")
     if not in_scope(item, policy or {}):
         raise ValueError("Item or folder membership is outside the authorized cleanup scope")
     if item["key"].startswith("bilibili:"):
@@ -703,6 +715,10 @@ def main():
                         or (args.repair_of and decision.get("repair_of") != args.repair_of)):
                     raise ValueError("Automatic run is not due: " + decision.get("reason", decision["action"]))
             day = now().date().isoformat()
+            cleanup_keys = (incoming or {}).get("tiktok_cleanup_keys")
+            cleanup_request = (incoming or {}).get("request_text")
+            if cleanup_keys is not None and (args.trigger != "manual" or not args.repair_of):
+                raise ValueError("TikTok cleanup requires a linked manual repair")
             if args.repair_of:
                 parent = data["runs"][args.repair_of]
                 parent_status = parent["status"]
@@ -712,6 +728,27 @@ def main():
                 if (parent["date"] != day or parent_status not in {"finished", "interrupted"}
                         or parent.get("kind") in {"repair", "setup"}):
                     raise ValueError("Repairs require today's finished/interrupted collection run")
+            if cleanup_keys is not None:
+                account = tiktok_account_on(day)
+                if (not isinstance(cleanup_keys, list) or not cleanup_keys
+                        or any(not isinstance(key, str) or not re.fullmatch(r"tiktok:[0-9]+", key)
+                               for key in cleanup_keys)
+                        or len(set(cleanup_keys)) != len(cleanup_keys)
+                        or not isinstance(cleanup_request, str) or not cleanup_request.strip()
+                        or parent["status"] != "finished" or not account):
+                    raise ValueError("TikTok cleanup needs exact keys and the current human request")
+                observed = next((snapshot for snapshot in reversed(parent.get("inventories", {}).get("tiktok", []))
+                                 if snapshot.get("phase") == "after"), {})
+                eligible = {"tiktok:" + str(row["id"]) for row in observed.get("items", [])}
+                if (observed.get("account") != account or observed.get("account_verified") is not True
+                        or not set(cleanup_keys).issubset(eligible)):
+                    raise ValueError("TikTok cleanup keys must come from the verified Favorites readback")
+                for key in cleanup_keys:
+                    item = data["items"][key]
+                    if (item["status"] != "archived" or item.get("save_outcome") != "verified"
+                            or not Path(item.get("archive_readback", "")).is_file()):
+                        raise ValueError("TikTok cleanup requires an independently verified archive")
+                    verify_archive(item)
             live = [r for r in data["runs"].values() if r["status"] == "running"]
             for run in live:
                 if now() - datetime.fromisoformat(run["started_at"]) < timedelta(minutes=90):
@@ -731,6 +768,12 @@ def main():
                     run["enabled_platforms"].append("tiktok")
                 if args.repair_of:
                     run["repair_of"] = args.repair_of
+                if cleanup_keys is not None:
+                    run["tiktok_cleanup_keys"] = cleanup_keys
+                    run["tiktok_cleanup_request"] = cleanup_request
+                    run["enabled_platforms"] = ["tiktok"]
+                    if parent.get("t3_thread_delivery_only") is True:
+                        run["t3_thread_delivery_only"] = True
                 data["runs"][run_id] = run
                 result = {"run": run, "reconcile_interrupted": [r["id"] for r in live]}
         elif args.command == "status":
@@ -743,7 +786,8 @@ def main():
             platform = args.key.split(":", 1)[0]
             if platform in data.get("cleanup_holds", {}):
                 raise ValueError("Source cleanup is on hold: " + data["cleanup_holds"][platform])
-            result = {"key": args.key, "cleanup_ready": ready(data["items"][args.key], json.loads((args.root / "trial.json").read_text()))}
+            result = {"key": args.key, "cleanup_ready": ready(data["items"][args.key],
+                      json.loads((args.root / "trial.json").read_text()), data["runs"].get(args.run))}
         elif args.command == "audit":
             run = data["runs"][args.run]
             if "execution_audit" in incoming:
@@ -843,11 +887,13 @@ def main():
                         for row in snapshot["items"]
                     ):
                         raise ValueError("TikTok checkpoint needs this run's verified Favorites inventory")
-                    if (incoming["status"] in {"complete", "discarded"}
-                            or any(incoming.get(field) for field in (
-                                "cleanup_intent_id", "cleanup_outcome", "cleanup_verified", "cleanup_acceptance",
-                            ))):
-                        raise ValueError("TikTok is archive-only")
+                    cleanup = (incoming["status"] == "complete"
+                               or any(incoming.get(field) for field in (
+                                   "cleanup_intent_id", "cleanup_outcome", "cleanup_verified", "cleanup_acceptance",
+                               )))
+                    if (incoming["status"] == "discarded" or incoming.get("cleanup_acceptance")
+                            or (cleanup and not tiktok_cleanup_allowed(run, key))):
+                        raise ValueError("TikTok is archive-only without an authorized exact-item manual repair")
                 if key not in data["items"] and not str(incoming.get("index_url", "")).startswith("https://app.notion.com/"):
                     raise ValueError("An item absent from live inventory needs an existing queue record")
                 previous = data["items"].get(key, {"key": key, "first_seen_at": instant, "discovered_from_queue": True})
@@ -862,7 +908,21 @@ def main():
                 if platform == "tiktok":
                     if item["url"] != previous["url"]:
                         raise ValueError("TikTok checkpoint must keep the inventoried canonical post URL")
-                    if item["status"] == "archived":
+                    if cleanup:
+                        old, new = previous.get("cleanup_outcome"), item.get("cleanup_outcome")
+                        if new == "pending" and old not in {"pending", "unknown"}:
+                            if platform in data.get("cleanup_holds", {}):
+                                raise ValueError("Source cleanup is on hold")
+                            ready(previous, run=run)
+                            verify_archive({**item, "cleanup_outcome": old})
+                        elif old not in {"pending", "unknown"} or new not in {"unknown", "not_applied", "verified"}:
+                            raise ValueError("TikTok cleanup needs a pending intent and independent readback")
+                        if (item.get("save_outcome") != "verified"
+                                or not Path(item.get("archive_readback", "")).is_file()):
+                            raise ValueError("TikTok cleanup requires an independently verified archive")
+                        if item["status"] == "complete" and new != "verified":
+                            raise ValueError("TikTok cleanup completion needs a verified mutation outcome")
+                    elif item["status"] == "archived":
                         if (item.get("save_outcome") != "verified"
                                 or not Path(item.get("archive_readback", "")).is_file()):
                             raise ValueError("TikTok archival needs an independently verified save and readback")
@@ -870,7 +930,7 @@ def main():
                             raise ValueError("TikTok knowledge archives need one canonical Reading Inbox article")
                         verify_archive(item)
                 if item["status"] == "complete":
-                    ready(item, json.loads((args.root / "trial.json").read_text()))
+                    ready(item, json.loads((args.root / "trial.json").read_text()), run)
                     if item.get("cleanup_verified") is not True or item.get("source_state") not in ["not_favorited", "not_in_collection", "not_in_scoped_folders"]:
                         raise ValueError("Source state must be reloaded and verified before completion")
                 if item["status"] == "discarded":
@@ -887,7 +947,7 @@ def main():
                 result = item
             else:
                 if set(incoming or {}) & {"id", "date", "started_at", "kind", "trigger", "repair_of", "scheduled_for", "events", "inventories", "platforms", "audits",
-                                          "enabled_platforms"}:
+                                          "enabled_platforms", "tiktok_cleanup_keys", "tiktok_cleanup_request"}:
                     raise ValueError("Run identity and original evidence cannot be overwritten by finish")
                 # A zero count is not proof of an empty source. Enforce only at
                 # future finish calls; existing historical receipts are unchanged.

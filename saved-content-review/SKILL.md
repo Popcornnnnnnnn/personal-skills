@@ -29,6 +29,8 @@ Cleanup needs the current task's authorization or a verified, still-applicable o
 
 Use the local state ledger only after scope is configured. `scripts/state.py --help` describes the existing checkpoint interface. It records observed evidence and protects state atomically; it does not perform remote cleanup or establish human permission. Scope/state files live outside this repository. Consult [recovery](references/recovery.md) for retries and [audit](references/audit.md) for acceptance.
 
+For a one-time TikTok cleanup explicitly requested by the user, open a linked manual repair of today's finished run. Pass a private JSON file to `begin --trigger manual --repair-of RUN --file FILE` with `tiktok_cleanup_keys` listing the exact archived source keys from the verified Favorites readback and `request_text` recording the current authorization. Record this repair's live before inventory and pass its ID to `ready --run RUN --key SOURCE_KEY`. Persist the intent before the click and verify the reloaded source state before completing the checkpoint. Scheduled TikTok collection remains archive-only.
+
 For each selected unfinished source, call `state.py plan --key KEY --file REQUEST`
 before resuming. Reuse its source ID, media and canonical article. Record recognition
 attempts before starting them; keep at most one initial attempt and one materially

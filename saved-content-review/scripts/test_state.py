@@ -164,7 +164,7 @@ class StateTests(unittest.TestCase):
             self.assertEqual(inventory_result["pending"][-1]["key"], "tiktok:123")
             self.assertEqual(inventory_result["pending"][-1]["url"], inventory["items"][0]["url"])
 
-    def test_tiktok_verified_archive_is_reconciled_and_never_cleanup_ready(self):
+    def test_tiktok_cleanup_requires_exact_authorized_manual_repair(self):
         profile = self.root / "tiktok.json"
         profile.write_text(json.dumps({"account": "sample.owner", "starts_on": "2026-10-18"}))
         key = "tiktok:123"
@@ -205,6 +205,33 @@ class StateTests(unittest.TestCase):
             for change in ({"status": "complete"}, {"status": "discarded"}, {"cleanup_verified": True},
                            {"cleanup_outcome": "pending", "cleanup_intent_id": "unexpected-cleanup"}):
                 self.reject_unchanged("record", {"key": key, "status": "archived", **change}, "--run", run["id"])
+
+            self.call("finish", {"outcome": "completed", "t3_thread_delivery_only": True}, "--run", run["id"])
+            grant = {"request_text": "Remove this archived favorite.", "tiktok_cleanup_keys": [key]}
+            self.reject_unchanged("begin", grant)
+            self.reject_unchanged("begin", {**grant, "tiktok_cleanup_keys": [key, "tiktok:456"]},
+                                  "--repair-of", run["id"])
+            repair = self.call("begin", grant, "--repair-of", run["id"])["run"]
+            self.assertEqual(repair["enabled_platforms"], ["tiktok"])
+            self.assertTrue(repair["t3_thread_delivery_only"])
+            self.reject_unchanged("ready", None, "--key", key, "--run", repair["id"])
+            self.call("inventory", inventory, "--run", repair["id"])
+            self.assertTrue(self.call("ready", None, "--key", key, "--run", repair["id"])["cleanup_ready"])
+            completion = {"key": key, "status": "complete", "cleanup_outcome": "verified",
+                          "cleanup_verified": True, "source_state": "not_favorited"}
+            self.reject_unchanged("record", completion, "--run", repair["id"])
+            self.call("record", {"key": key, "status": "archived", "cleanup_outcome": "pending",
+                "cleanup_intent_id": "fixture-cleanup"}, "--run", repair["id"])
+            self.reject_unchanged("ready", None, "--key", key, "--run", repair["id"])
+            self.reject_unchanged("record", completion, "--run", repair["id"])
+            removal = self.root / "cleanup-reconciled.json"
+            removal.write_text(json.dumps({"source_key": key, "stage": "cleanup", "intent_id": "fixture-cleanup",
+                "outcome": "verified", "evidence_path": str(evidence)}))
+            result = self.call("record", {**completion, "reconciliation_evidence": str(removal)},
+                               "--run", repair["id"])
+            self.assertEqual(result["status"], "complete")
+            self.call("finish", {}, "--run", repair["id"])
+            self.reject_unchanged("ready", None, "--key", key, "--run", repair["id"])
 
     def test_scheduled_empty_success_requires_source_evidence_and_audit(self):
         import hashlib
