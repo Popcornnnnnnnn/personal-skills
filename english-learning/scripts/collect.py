@@ -26,6 +26,20 @@ SECRET_PATTERNS = [
     (r'https?://[^\s<>]+', '[link removed]'),
     (r'\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b', '[email removed]'),
 ]
+ATTACHMENT_ONLY = '[User attached one or more files without additional text. Respond using the conversation context and the attached files.]'
+AUTOMATED_PREFIXES = (
+    '# AGENTS.md instructions for ',
+    '<environment_context>',
+    '<external_codex_apps_',
+    '<send_user_message_question_reply>',
+    '<permissions instructions>',
+    '<skill_instructions>',
+    '<user_instructions>',
+    '[T3 Code: scheduled task ',
+    '[T3 Code: the agent in T3 thread ',
+    'Delegated task ',
+    'Scheduled task ',
+)
 
 def clean(text):
     # Desktop attachment wrappers contain rendered application content rather
@@ -44,6 +58,7 @@ def clean(text):
                 pass  # Leave ambiguous content for the reviewer to interpret.
     text = re.sub(r'<appshot\b[^>]*>[\s\S]*?</appshot>', '[application context omitted]', text)
     text = re.sub(r'<image\b[^>]*>[\s\S]*?</image>', '[image omitted]', text)
+    text = re.sub(r'!\[[^\]]*\]\(t3-context://[^)]+\)', '[image omitted]', text)
     for pattern, replacement in SECRET_PATTERNS:
         text = re.sub(pattern, replacement, text)
     return text
@@ -68,7 +83,7 @@ def blocks(value):
     return ''
 
 def source_noise(text):
-    return text.lstrip().startswith(('# AGENTS.md instructions for ', '<environment_context>', '<external_codex_apps_', '<send_user_message_question_reply>', '<permissions instructions>', '<skill_instructions>', '<user_instructions>'))
+    return text.lstrip().startswith(AUTOMATED_PREFIXES)
 
 def files_since(root, patterns, start):
     if not root.is_dir():
@@ -99,11 +114,13 @@ class Review:
     def __init__(self, home, start, end):
         self.home, self.start, self.end = home, start, end
         self.messages, self.coverage, self.seen = [], {}, set()
+        self.t3_available = False
+        self.t3_fingerprints = {}
     def status(self, label, present=True):
         item = {'status': 'available' if present else 'no local history found', 'files_scanned': 0, 'messages': 0, 'issues': []}
         self.coverage[label] = item
         return item
-    def add(self, label, raw_time, text, identity=None):
+    def add(self, label, raw_time, text, identity=None, thread=None):
         stamp = timestamp(raw_time)
         item = self.coverage[label]
         if stamp is None:
@@ -117,13 +134,77 @@ class Review:
             return
         self.seen.add(signature)
         text = clean(text)
-        if not text.strip():
+        stripped = text.strip()
+        if not stripped or stripped == ATTACHMENT_ONLY:
             return
-        self.messages.append({'source': label, 'time': datetime.fromtimestamp(stamp, timezone.utc).isoformat(), 'text': text})
+        if not re.sub(r'\[(?:image|application context) omitted\]', '', stripped).strip():
+            return
+        norm = ' '.join(stripped.split())
+        if label == 'T3 Code':
+            self.t3_fingerprints.setdefault(norm, []).append(stamp)
+        elif self.t3_available and any(abs(stamp - ts) <= 15.0 for ts in self.t3_fingerprints.get(norm, ())):
+            return
+        entry = {'source': label, 'time': datetime.fromtimestamp(stamp, timezone.utc).isoformat(), 'text': text}
+        if isinstance(thread, str) and thread.strip():
+            clean_thread = clean(thread).strip()
+            if clean_thread:
+                entry['thread'] = clean_thread
+        self.messages.append(entry)
         item['messages'] += 1
     def problem(self, item, reason):
         item['issues'].append(reason)
         item['status'] = 'partial'
+    def t3_code(self):
+        db_path = self.home/'.t3/userdata/statev2.sqlite'
+        item = self.status('T3 Code', db_path.is_file())
+        if not db_path.is_file():
+            return
+        coarse_start = (datetime.fromtimestamp(self.start, timezone.utc) - timedelta(minutes=5)).strftime('%Y-%m-%dT%H:%M:%S')
+        coarse_end = (datetime.fromtimestamp(self.end, timezone.utc) + timedelta(minutes=5)).strftime('%Y-%m-%dT%H:%M:%S')
+        try:
+            db = sqlite3.connect(db_path.as_uri()+'?mode=ro', uri=True, timeout=5.0)
+            try:
+                tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+                if not {'orchestration_v2_projection_threads', 'orchestration_v2_projection_messages'}.issubset(tables):
+                    self.problem(item, 'T3 Code database schema could not be read')
+                    return
+                rows = db.execute(
+                    'SELECT t.title, t.default_provider, t.payload_json, m.created_at, m.search_text, m.payload_json '
+                    'FROM orchestration_v2_projection_messages m '
+                    'JOIN orchestration_v2_projection_threads t ON t.thread_id = m.thread_id '
+                    'WHERE m.role = ? AND t.deleted_at IS NULL AND m.created_at >= ? AND m.created_at < ? '
+                    'ORDER BY m.created_at ASC',
+                    ('user', coarse_start, coarse_end),
+                ).fetchall()
+            finally:
+                db.close()
+        except (sqlite3.Error, ValueError, OSError):
+            self.problem(item, 'T3 Code database could not be read')
+            return
+        item['files_scanned'] = 1
+        self.t3_available = True
+        for title, _provider, tpjson, created_at, stext, mpjson in rows:
+            try:
+                tp = json.loads(tpjson) if tpjson else {}
+            except (ValueError, TypeError):
+                tp = {}
+            try:
+                mp = json.loads(mpjson) if mpjson else {}
+            except (ValueError, TypeError):
+                mp = {}
+            if not isinstance(tp, dict):
+                tp = {}
+            if not isinstance(mp, dict):
+                mp = {}
+            if 'createdBy' in mp:
+                if mp.get('createdBy') != 'user':
+                    continue
+            elif tp.get('createdBy') != 'user' or tp.get('parentThreadId') is not None:
+                continue
+            text = stext if isinstance(stext, str) and stext.strip() else mp.get('text', '')
+            if not isinstance(text, str) or text.strip() == ATTACHMENT_ONLY:
+                continue
+            self.add('T3 Code', created_at, text, thread=title)
     def codex(self):
         roots = [self.home/'.codex/sessions', self.home/'.codex/archived_sessions']
         item = self.status('Codex', any(r.is_dir() for r in roots))
@@ -135,6 +216,8 @@ class Review:
                 headers = [r.get('payload', {}) for r in rows if r.get('type') == 'session_meta']
                 if not headers:
                     raise ValueError('missing session metadata')
+                if self.t3_available and headers[0].get('originator') == 'T3 Code':
+                    continue
                 source = headers[0].get('source')
                 if isinstance(source, dict) and source.get('subagent'):
                     continue
@@ -500,7 +583,10 @@ def batches(messages):
             if current and (used + len(piece) > BATCH_CHARS or len(current) >= 30):
                 result.append(current)
                 current, used = [], 0
-            current.append({'message': index, 'part': f'{number}/{len(pieces)}', 'source': msg['source'], 'time': msg['time'], 'text': piece})
+            entry = {'message': index, 'part': f'{number}/{len(pieces)}', 'source': msg['source'], 'time': msg['time'], 'text': piece}
+            if msg.get('thread'):
+                entry['thread'] = msg['thread']
+            current.append(entry)
             used += len(piece)
     if current:
         result.append(current)
@@ -533,7 +619,7 @@ def main():
         parser.error('the requested day has not started yet')
     end = min(datetime.combine(day + timedelta(days=1), time.min, zone).timestamp(), now)
     review = Review(HOME_DIR, start, end)
-    for adapter in (review.codex, review.pi, review.opencode, review.dsh, review.zcode, review.antigravity, review.claude, review.gemini, review.raycast_say_in_english, review.unknown_harnesses):
+    for adapter in (review.t3_code, review.codex, review.pi, review.opencode, review.dsh, review.zcode, review.antigravity, review.claude, review.gemini, review.raycast_say_in_english, review.unknown_harnesses):
         adapter()
     review.messages.sort(key=lambda m: (m['time'], m['source']))
     for item in review.coverage.values():

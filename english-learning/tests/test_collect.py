@@ -218,5 +218,77 @@ class CollectorTest(unittest.TestCase):
         self.assertEqual(self.review.coverage['Antigravity']['status'], 'available')
         self.assertEqual(self.review.coverage['Antigravity']['files_scanned'], 3)
 
+    def test_t3_code_provenance_dedup_and_automated_prompt_filter(self):
+        db_path = self.home / '.t3/userdata/statev2.sqlite'
+        db_path.parent.mkdir(parents=True)
+        db = sqlite3.connect(db_path)
+        db.executescript(
+            'CREATE TABLE orchestration_v2_projection_threads('
+            'thread_id TEXT PRIMARY KEY, title TEXT, default_provider TEXT, deleted_at TEXT, payload_json TEXT);'
+            'CREATE TABLE orchestration_v2_projection_messages('
+            'message_id TEXT PRIMARY KEY, thread_id TEXT, role TEXT, created_at TEXT, search_text TEXT, payload_json TEXT);'
+        )
+        db.executemany(
+            'INSERT INTO orchestration_v2_projection_threads VALUES (?,?,?,?,?)',
+            [
+                ('t-user', 'Scene Tuning', 'antigravity', None, json.dumps({'createdBy': 'user', 'parentThreadId': None})),
+                ('t-sched', 'Daily Check', 'codex', None, json.dumps({'createdBy': 'agent', 'parentThreadId': None})),
+                ('t-del', 'Deleted Thread', 'codex', '2026-11-02T18:00:00Z', json.dumps({'createdBy': 'user', 'parentThreadId': None})),
+            ],
+        )
+        db.executemany(
+            'INSERT INTO orchestration_v2_projection_messages VALUES (?,?,?,?,?,?)',
+            [
+                ('m1', 't-user', 'user', '2026-11-02T17:00:00.000Z', '![shot.png](t3-context://v1/image/img-1) Make the room look more realistic.', json.dumps({'createdBy': 'user'})),
+                ('m2', 't-user', 'user', '2026-11-02T17:01:00.000Z', collect.ATTACHMENT_ONLY, json.dumps({'createdBy': 'user'})),
+                ('m3', 't-user', 'user', '2026-11-02T17:02:00.000Z', '![shot2.png](t3-context://v1/image/img-2)', json.dumps({'createdBy': 'user'})),
+                ('m4', 't-user', 'user', '2026-11-02T17:03:00.000Z', 'Internal agent handoff note', json.dumps({'createdBy': 'agent'})),
+                ('m5', 't-sched', 'user', '2026-11-02T17:04:00.000Z', 'Scheduled prompt from automation', json.dumps({'createdBy': 'agent'})),
+                ('m6', 't-sched', 'user', '2026-11-02T17:05:00.000Z', 'Why did this check fail?', json.dumps({'createdBy': 'user'})),
+                ('m7', 't-del', 'user', '2026-11-02T17:06:00.000Z', 'Ignore deleted thread message.', json.dumps({'createdBy': 'user'})),
+            ],
+        )
+        db.commit()
+        db.close()
+
+        # Codex has one T3 Code-originated file (skipped) and one genuine standalone file (kept).
+        codex_root = self.home / '.codex/sessions'
+        write_lines(codex_root / 't3.jsonl', [
+            {'type': 'session_meta', 'payload': {'originator': 'T3 Code', 'source': 'vscode'}},
+            record('2026-11-02T17:00:00Z', '[T3 Code: scheduled task "daily"] Run workflow.'),
+            record('2026-11-02T17:05:00Z', 'Why did this check fail?'),
+        ])
+        write_lines(codex_root / 'standalone.jsonl', [
+            {'type': 'session_meta', 'payload': {'originator': 'codex_cli_rs', 'source': 'cli'}},
+            record('2026-11-02T17:10:00Z', 'Standalone Codex question.'),
+        ])
+
+        # Pi has a mirrored T3 message within 2s (deduped), an automated T3 subagent prompt (filtered),
+        # and a genuine standalone Pi message (kept).
+        pi_root = self.home / '.pi/agent/sessions/proj'
+        write_lines(pi_root / 'p.jsonl', [
+            {'type': 'session'},
+            {'type': 'message', 'timestamp': '2026-11-02T17:05:02Z', 'message': {'role': 'user', 'content': [{'type': 'text', 'text': 'Why did this check fail?'}]}},
+            {'type': 'message', 'timestamp': '2026-11-02T17:06:00Z', 'message': {'role': 'user', 'content': [{'type': 'text', 'text': '[T3 Code: the agent in T3 thread "abc" sent this message, not the user.] Review this.'}]}},
+            {'type': 'message', 'timestamp': '2026-11-02T17:15:00Z', 'message': {'role': 'user', 'content': [{'type': 'text', 'text': 'Standalone Pi question.'}]}},
+        ])
+
+        self.review.t3_code()
+        self.review.codex()
+        self.review.pi()
+
+        got = [(m['source'], m.get('thread'), m['text']) for m in self.review.messages]
+        self.assertEqual(got, [
+            ('T3 Code', 'Scene Tuning', '[image omitted] Make the room look more realistic.'),
+            ('T3 Code', 'Daily Check', 'Why did this check fail?'),
+            ('Codex', None, 'Standalone Codex question.'),
+            ('Pi', None, 'Standalone Pi question.'),
+        ])
+        self.assertEqual(self.review.coverage['T3 Code']['status'], 'available')
+        self.assertEqual(self.review.coverage['T3 Code']['messages'], 2)
+        self.assertEqual(self.review.coverage['Codex']['files_scanned'], 1)
+        batched = collect.batches(self.review.messages)
+        self.assertEqual(batched[0][0].get('thread'), 'Scene Tuning')
+
 if __name__ == '__main__':
     unittest.main()
