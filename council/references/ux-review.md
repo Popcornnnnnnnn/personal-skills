@@ -87,3 +87,13 @@ Keep target scores and quorum rules **out of reviewer briefs**. After all review
    - **Reviewer passing bar (`1–5` scale):** Report each reviewer's exact 6-indicator mean (`mean > 4.0` vs. `mean >= 4.0`) and overall integer band (`>= 4` shippable UX). Explicitly flag any reviewer sitting at exactly `4.00` so strict-above-4 (`mean > 4.0`) and band-4 (`>= 4`) interpretations are unambiguous.
    - **Quorum gate:** Pass requires `0` verified `P0`/`P1` UX defects across all reviewers **AND** either **all 4 of 4** or **at least 3 of 4** reviewers passing the bar. (For partial councils with fewer than 4 available reviewers, require unanimous pass among available reviewers and report partial coverage explicitly.)
 3. **Surface dissent & weighting:** Apply `2x` primary / `1x` supporting weights to aggregate summaries and tie-breaks, and always surface a dissenting reviewer's rationale—especially if a Primary (`2x`) reviewer dissents even when quorum passes `3/4`.
+
+## Visual Change Diff Handoff (After Authorized Fixes)
+
+When authorized fixes modify UI layouts or UX flows, make visual before/after verification a standard deliverable to the user:
+
+1. **Preserve matched baselines:** Retain pre-fix (`before/`) captures at the same viewport size, appearance (light/dark), and locale alongside post-fix (`after/`) captures so visual deltas compare apples to apples.
+2. **UI comparison plates:** Render two separate `BEFORE` and `AFTER` screenshots side by side and draw high-contrast arrows with numbered circular badges pointing directly to each modified control, label, or spacing fix (`<= 4` arrows per plate; split across unlimited focused plates rather than crowding a single screenshot). Add a compact numbered legend below the panels.
+3. **UX flow visuals & animated GIFs:** For stateful, multi-step, or interactive UX changes (inline validation, error recovery, confirmation countdowns, focus/scroll navigation, onboarding steps), build either ordered annotated plates or a smooth looping **GIF** (typically `1.8–2.2s` per step with a step progress bar, highlighted target region, and 1-line caption, encoded via Pillow or `ffmpeg` `palettegen`/`paletteuse`).
+4. **Visual QA before presenting:** Open and visually inspect every generated PNG plate and representative GIF frames to verify that every arrow tip lands precisely on its target element and no callouts overlap or clip UI copy. Fix and re-render any misplaced annotation before replying.
+5. **Blindness boundary:** Never feed Before/After diff plates or fix-labeled captions into blind Council reviewer briefs or bundles; reserve them strictly for presenting verified changes to the user (and reusing them on the related GitHub PR/Issue when authorized).
