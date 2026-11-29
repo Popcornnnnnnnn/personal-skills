@@ -18,7 +18,6 @@ Each harness discovers skills from its own user and project locations. Many also
 | `voice_memo_notion` | Official `origin`; `keychain_account` for Keychain use; optional `keychain_service` and a checked price estimate |
 | `saved_content_review.accounts` | Intended `xhs`, `douyin`, and `bilibili` account identities |
 | `shop_search` | Optional `python` interpreter and existing `jd_client_dir` |
-| `tell_dot` | Verified `workspace_id`, `recipient_user_id`, and direct-message `conversation_id` |
 
 ## Per-Skill External Dependencies
 
@@ -30,7 +29,6 @@ Each harness discovers skills from its own user and project locations. Many also
 - **`shop-search`:** Needs a configured `cn_scraper_mcp` runtime (or explicit legacy JD bridge); no cookies ship in this repository.
 - **`voice-memo-notion`:** Needs authorized audio access, Python `requests`, `ffmpeg`/`ffprobe`, and a configured transcription service (local planning vs task-authorized upload).
 - **`learn`:** Optional `jsonschema` validator.
-- **`tell-dot`:** Prefers direct Slack tools; optional bridge uses an already configured Codex CLI / Slack connection.
 - **`english-learning`:** Python 3 collector (`scripts/collect.py`), optional image generation, authorized Notion connector, and private destination IDs in its profile.
 - **`social-publish`:** Includes an offline Xiaohongshu preflight script (`scripts/check_xiaohongshu.py`; optional `--ocr` uses macOS Vision via `swift`).
 - **`telegram-digest`:** Requires `tdl` (`brew install telegram-downloader`) and a one-time QR login (`tdl login -T qr`); performs read-only exports under `/tmp/telegram-digest/`.

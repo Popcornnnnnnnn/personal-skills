@@ -11,7 +11,7 @@ flowchart LR
     B["Private Local Profile (~/.config/personal-skills/profiles/)"] -->|"Loaded on Demand"| C
 ```
 
-## Skills (26 Packages)
+## Skills (25 Packages)
 
 | Skill | Method |
 | --- | --- |
@@ -36,7 +36,6 @@ flowchart LR
 | `shop-search` | Search JD and Taobao through explicitly configured routes |
 | `social-publish` | Prepare truthful platform-specific launch packages and a pre-publish Notion review gate |
 | `telegram-digest` | Export Telegram group/channel transcripts and shared images read-only via `tdl` for cited key-point digests |
-| `tell-dot` | Hand selected material to a verified Finn/Dot recipient and check delivery |
 | `ui-preferences` | Apply personal interface preferences with clear scope |
 | `voice-memo-notion` | Preserve transcript evidence and verify saved recording notes |
 | `walkthrough-video` | Render narrated 1080p walkthrough videos with neural TTS, preview checks, and single-layer subtitles |
