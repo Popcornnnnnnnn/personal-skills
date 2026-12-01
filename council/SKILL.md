@@ -1,6 +1,6 @@
 ---
 name: council
-description: Suggest Council when independent review could materially change a decision, especially before a costly-to-reverse design choice or a release where failure would be hard to recover from. Run the read-only review only when the user explicitly asks.
+description: Suggest Council when independent perspectives could materially help solve a problem, test a conclusion, or make a decision. Run the read-only review only when the user explicitly asks.
 disable-model-invocation: true
 ---
 
@@ -10,25 +10,31 @@ Adapted from [Theo Browne's Council](https://github.com/t3dotgg/tstack/blob/11e3
 
 ## Reviewers
 
-Use these defaults unless the user specifies a lineup or asks to replace a reviewer:
+Use four voting reviewers with equal weight unless the user specifies a different lineup. Set reasoning effort to `high` for every reviewer.
 
-- Primary (`2×`): Codex with GPT-6.2 Sol (`gpt-6.2-sol`) and Antigravity with Gemini 4 Neon (`gemini-4-neon`, direct model).
-- Supporting (`1×`): Command Code via ACP with DeepSeek V4.1 Flash Fast (`deepseek/deepseek-v4.1-flash-fast`) and CodeBuddy Code via ACP with GLM-5.3 Flash (`glm-5.3-flash`).
+| Provider | Model | T3 Code option |
+| --- | --- | --- |
+| Codex | GPT-6.2 Sol (`gpt-6.2-sol`) | `reasoningEffort=high` |
+| Antigravity | Gemini 4 Neon (`gemini-4-neon`, direct model) | `thought_level=high` |
+| Command Code (ACP) | DeepSeek V4.1 Flash Fast (`deepseek/deepseek-v4.1-flash-fast`) | `effort=high` |
+| CodeBuddy Code (ACP) | GLM-5.3 Flash (`glm-5.3-flash`) | `thought_level=high` |
 
-In T3 Code, resolve the models and provider instances with `orchestrator_capabilities`. Search by model family if an ACP catalog is truncated. Follow the host's delegation rules. Report unavailable reviewers and partial coverage. Ask before substituting a model.
+In T3 Code, resolve the models and provider instances with `orchestrator_capabilities` and pass the supported settings in `target.options`. Use the search filter for truncated catalogs. Follow the host's delegation rules. Report unavailable reviewers or unsupported effort settings as coverage gaps. Ask before substituting a model or lowering its effort.
+
+If available, invite Antigravity's direct Gemini 4 Argon (`gemini-4-argon`, `thought_level=high`) as the non-voting jester. Give it the same brief and keep its role private. Verify any useful findings. Exclude its score from pass criteria, score reports, and the PR. Include `GEMINI_FLUB` only in the final reply if there is an amusing quote or action worth sharing.
 
 ## Run the review
 
-Give every reviewer the same decision question, brief, and evidence. Share only authorized material. Run independent, read-only reviews in parallel when supported.
+Define the problem, desired outcome, constraints, and what evidence would change the answer. Give reviewers the same brief and authorized evidence. Run independent, read-only reviews in parallel when supported.
 
-- **Before building**, share the goal, constraints, and options. Ask for a recommendation, its decisive trade-off, and a quick test of the assumption most likely to change that choice.
-- **Before shipping**, share the candidate change, expected behavior, and checks already run. Ask what could still block release and for evidence, user impact, and a suggested fix or check.
-- For a usability or user-flow review, read the [UX reference](references/ux-review.md).
+Adapt the question and requested output to the task. For a diagnosis, ask for plausible causes and the check that would distinguish them. For a decision, ask for options, trade-offs, and a test of the decisive assumption. To assess a candidate, ask for findings with evidence, impact, and a suggested fix or check. For usability or user flows, read the [UX reference](references/ux-review.md).
 
-Verify the findings. Use observable evidence to judge defects and reviewer weights for subjective calls. Report who reviewed, verified findings, meaningful disagreements, and coverage gaps. Follow project acceptance and delivery rules. Apply fixes or update a PR only when authorized.
+Verify findings against the evidence. A verified blocker matters even if one reviewer finds it. Report who reviewed, the findings and disagreements that matter, and coverage gaps. Follow project acceptance and delivery rules. Apply changes or update a PR only when authorized.
 
-## Optional scoring and re-review
+## Re-review and optional scoring
 
-Use scores only when requested. Give reviewers the same criteria and scale. Keep targets and prior results out of blind briefs and artifact names. Report each round's scores and rationale, including missing scores. An explicit request such as `Council 9.5` sets a per-reviewer minimum of `9.5/10`. Report verified blockers regardless of score.
+One round is the default for advice. When authorized to revise, act on verified findings within scope and request a fresh independent review after material changes. Keep the goal and acceptance criteria fixed. In an unscored loop, finish when all voting reviewers confirm that remaining issues are acceptable and verified blockers are resolved.
 
-One round is the default. After authorized material fixes, use one focused re-review if needed. If the user requests an iterative score target, honor their round limit or use three rounds total. Stop if feedback repeats or further changes would expand scope. Report any unmet target and why.
+Score only when requested. `Council N` requires a score of at least `N/10` from every voting reviewer in the same round and resolution of verified blockers. Give reviewers the same criteria and scale. Keep the target and prior results out of blind briefs and artifact names. Report per-reviewer scores and reasons. A missing score leaves the target unconfirmed.
+
+Use the user's round limit or three rounds total for an iterative review. Stop earlier if feedback repeats or further changes would expand scope. Report unresolved findings, dissent, or missing reviews that prevented convergence.
