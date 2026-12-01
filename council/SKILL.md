@@ -19,7 +19,7 @@ Use four equal votes and `high` reasoning. Honor any lineup the user requests.
 
 In T3 Code, resolve the lineup with `orchestrator_capabilities` and pass settings in `target.options`. Follow host delegation rules. Report missing coverage and ask before substituting a model or lowering effort.
 
-If available, add Antigravity's `gemini-4-argon` with `thought_level=high` as the non-voting jester. Give it the same brief and keep its role private. Use only voting scores in results and pass criteria. Share an amusing moment under `GEMINI_FLUB` in the final reply if it merits mention.
+If available, add Antigravity's `gemini-4-hydrogen` with `thought_level=high` as the non-voting jester. Give it the same brief and keep its role private. Use only voting scores in results and pass criteria. Share an amusing moment under `GEMINI_FLUB` in the final reply if it merits mention.
 
 ## Review
 
