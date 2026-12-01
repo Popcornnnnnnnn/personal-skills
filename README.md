@@ -11,14 +11,13 @@ flowchart LR
     B["Private Local Profile (~/.config/personal-skills/profiles/)"] -->|"Loaded on Demand"| C
 ```
 
-## Skills (25 Packages)
+## Skills (22 Packages)
 
 | Skill | Method |
 | --- | --- |
 | `agent-auth` | Automate SMS/email OTPs, desktop WeChat quick-login, Keychain TOTP, and Chrome-to-iPhone QR logins under 3-tier guardrails |
 | `agent-browser` | Choose direct reading or Neo; preserve login and task-tab boundaries |
 | `council` | Get independent perspectives on demand, with optional scoring and a usability guide |
-| `daily-brief-feedback` | Record exact human feedback without inventing preference labels |
 | `delivery` | Carry changes through direct delivery or bounded P0/P1 PR review, fast/slow test tiers, and authorized completion |
 | `doubao-search` | Query Feishu enterprise knowledge and qualify source verification |
 | `english-learning` | Teach related vocabulary and file daily English reviews in Notion |
@@ -27,7 +26,6 @@ flowchart LR
 | `learn` | Propose evidence-backed lessons and separate saving from rule application |
 | `linkget` | Download offline article archives (X Articles, WeChat, Toutiao, Zhihu, web), media, and transcripts via the local `linkget` CLI |
 | `mac-app-replacement` | Replace apps and verify cleanup of confirmed obsolete copies |
-| `neo-xhs-favorites-inventory` | Reconcile favorites coverage, stable identities, and count gaps |
 | `notes` | Keep a complete canonical source article and preserve human judgment |
 | `notion-trash` | Guard selected trash/restore actions and verify the result |
 | `notion-writing` | File readable documents while preserving identity, content, and state |
@@ -36,7 +34,6 @@ flowchart LR
 | `shop-search` | Search JD and Taobao through explicitly configured routes |
 | `social-publish` | Prepare truthful platform-specific launch packages and a pre-publish Notion review gate |
 | `telegram-digest` | Export Telegram group/channel transcripts and shared images read-only via `tdl` for cited key-point digests |
-| `ui-preferences` | Apply personal interface preferences with clear scope |
 | `voice-memo-notion` | Preserve transcript evidence and verify saved recording notes |
 | `walkthrough-video` | Render narrated 1080p walkthrough videos with neural TTS, preview checks, and single-layer subtitles |
 | `x-search` | Search public X posts through a configured SocialData account |
