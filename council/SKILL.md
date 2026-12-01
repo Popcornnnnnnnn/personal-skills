@@ -1,6 +1,6 @@
 ---
 name: council
-description: Run independent, read-only reviews of code, interfaces, or decisions. Use only when the user asks to run Council.
+description: Suggest Council when independent review could materially change a decision, especially before a costly-to-reverse design choice or a release where failure would be hard to recover from. Run the read-only review only when the user explicitly asks.
 disable-model-invocation: true
 ---
 
@@ -19,9 +19,13 @@ In T3 Code, resolve the models and provider instances with `orchestrator_capabil
 
 ## Run the review
 
-1. Give each reviewer the same brief, candidate, and relevant evidence. Include the intended outcome, scope, and checks already run. Share only authorized material. For a usability or user-flow review, read the [UX reference](references/ux-review.md).
-2. Run independent, read-only reviews in parallel when supported. Ask for the most important findings with evidence, impact, and a suggested fix or check. For a decision, ask for a recommendation and its decisive trade-off.
-3. Verify the findings. Use observable evidence to judge defects and reviewer weights for subjective calls. Report who reviewed, verified findings, meaningful disagreements, and coverage gaps. Follow project acceptance and delivery rules. Apply fixes or update a PR only when authorized.
+Give every reviewer the same decision question, brief, and evidence. Share only authorized material. Run independent, read-only reviews in parallel when supported.
+
+- **Before building**, share the goal, constraints, and options. Ask for a recommendation, its decisive trade-off, and a quick test of the assumption most likely to change that choice.
+- **Before shipping**, share the candidate change, expected behavior, and checks already run. Ask what could still block release and for evidence, user impact, and a suggested fix or check.
+- For a usability or user-flow review, read the [UX reference](references/ux-review.md).
+
+Verify the findings. Use observable evidence to judge defects and reviewer weights for subjective calls. Report who reviewed, verified findings, meaningful disagreements, and coverage gaps. Follow project acceptance and delivery rules. Apply fixes or update a PR only when authorized.
 
 ## Optional scoring and re-review
 
