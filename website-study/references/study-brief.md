@@ -22,7 +22,7 @@ For consecutive handoffs, begin at cold arrival and continue from each actual la
 
 Open the destination views at the narrowest supported phone width. Check whether artwork, copy, and fixed controls stay legible and usable at entry and after scrolling. If artwork responds to touch, replay a reading swipe and a gesture on the artwork separately.
 
-Check frame delivery before rating animation smoothness or timing. If the renderer stalls through a handoff, rerun it on a supported surface or record motion timing as unverified. A settled frame can still support a composition comparison.
+Check frame delivery before rating animation smoothness or timing. If input reaches a background tab and the scene stays still, repeat the check in an active, task-owned tab where permitted. If the renderer still stalls, rerun it on a supported surface or record motion timing as unverified. A settled frame can still support a composition comparison.
 
 | Moment | Action to replay | Evidence to capture |
 | --- | --- | --- |
