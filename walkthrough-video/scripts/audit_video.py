@@ -45,6 +45,35 @@ SPOKEN_NUMERAL_LEAKS = re.compile(
     re.IGNORECASE,
 )
 
+# Atomic pairs that should not be split across a line break or adjacent cue boundary
+ATOMIC_UNIT_HEAD = re.compile(r"(?:\$|US\$)?\d+(?:,\d{3})*(?:\.\d+)?$")
+ATOMIC_UNIT_TAIL = re.compile(
+    r"^(?:minutes?|mins?|seconds?|secs?|hours?|hrs?|days?|years?|months?|weeks?|"
+    r"million|billion|trillion|thousand|percent|%|MW|GW|GB|GiB|MB|TB|tok/s|tokens|F1|pages/s)\b",
+    re.IGNORECASE,
+)
+MONTH_TAIL_RE = re.compile(
+    r"\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|"
+    r"Aug(?:ust)?|Sep(?:t|tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)$",
+    re.IGNORECASE,
+)
+DAY_OR_YEAR_HEAD_RE = re.compile(r"^(?:\d{1,2}\b|20\d{2}\b)")
+US_END_RE = re.compile(r"\bU\.S\.$")
+
+
+def has_atomic_split(left_text: str, right_text: str) -> str | None:
+    lt = left_text.strip()
+    rt = right_text.strip()
+    if not lt or not rt:
+        return None
+    if ATOMIC_UNIT_HEAD.search(lt) and ATOMIC_UNIT_TAIL.match(rt):
+        return f"number/unit split: '{lt.split()[-1]}' / '{rt.split()[0]}'"
+    if MONTH_TAIL_RE.search(lt) and DAY_OR_YEAR_HEAD_RE.match(rt):
+        return f"date split: '{lt.split()[-1]}' / '{rt.split()[0]}'"
+    if US_END_RE.search(lt):
+        return f"U.S. split: 'U.S.' / '{rt.split()[0]}'"
+    return None
+
 
 def run_cmd(cmd: list[str], check: bool = True) -> subprocess.CompletedProcess[str]:
     return subprocess.run(cmd, capture_output=True, text=True, check=check)
@@ -195,6 +224,7 @@ def lint_srt(cues: list[dict[str, Any]]) -> dict[str, Any]:
     over_2_lines: list[int] = []
     spoken_leaks: list[dict[str, Any]] = []
     flicker_gaps: list[int] = []
+    atomic_splits: list[dict[str, Any]] = []
     gaps: list[float] = []
 
     for i, cue in enumerate(cues):
@@ -212,6 +242,10 @@ def lint_srt(cues: list[dict[str, Any]]) -> dict[str, Any]:
             if len(ln) > 42:
                 over_42_line.append(cue["index"])
                 break
+        if len(lines) == 2:
+            sp = has_atomic_split(lines[0], lines[1])
+            if sp:
+                atomic_splits.append({"cue": cue["index"], "kind": "intra-cue", "detail": sp})
         if dur > 6.5:
             over_6_5s.append(cue["index"])
         if dur > 7.5:
@@ -229,6 +263,10 @@ def lint_srt(cues: list[dict[str, Any]]) -> dict[str, Any]:
                 issues.append(f"cue {cue['index']} overlaps previous cue by {-gap:.3f}s")
             elif 0.001 <= gap <= 0.045 and not re.search(r"[.!?\"']$", prev["text"]):
                 flicker_gaps.append(cue["index"])
+            if gap < 0.5 and not re.search(r"[.!?\"']$", prev["text"]):
+                sp = has_atomic_split(prev["text"], text)
+                if sp:
+                    atomic_splits.append({"cue": f"{prev['index']}->{cue['index']}", "kind": "cross-cue", "detail": sp})
 
     if over_2_lines:
         issues.append(f"{len(over_2_lines)} cue(s) exceed 2 lines: {over_2_lines[:8]}")
@@ -244,6 +282,11 @@ def lint_srt(cues: list[dict[str, Any]]) -> dict[str, Any]:
         warnings.append(f"possible spoken-word numeral leaks in SRT: {spoken_leaks[:5]}")
     if len(flicker_gaps) >= 3:
         warnings.append(f"{len(flicker_gaps)} mid-clause tiny gaps (1-45ms) that may flicker: {flicker_gaps[:8]}")
+    if atomic_splits:
+        issues.append(f"{len(atomic_splits)} atomic token split(s) across SRT breaks: {atomic_splits[:5]}")
+    pause_p50 = round(float(np.median(gaps)), 3) if gaps else 0.0
+    if len(cues) >= 15 and pause_p50 < 0.08:
+        warnings.append(f"median inter-cue pause is {pause_p50:.3f}s (< 0.08s; narration may feel breathless without sentence pauses)")
 
     return {
         "cue_count": len(cues),
@@ -255,8 +298,9 @@ def lint_srt(cues: list[dict[str, Any]]) -> dict[str, Any]:
         "cues_over_6_5s": len(over_6_5s),
         "cues_over_2_lines": len(over_2_lines),
         "spoken_numeral_leaks": spoken_leaks,
+        "atomic_token_splits": atomic_splits,
         "mid_clause_flicker_gaps": len(flicker_gaps),
-        "pause_p50_s": round(float(np.median(gaps)), 3) if gaps else 0.0,
+        "pause_p50_s": pause_p50,
         "pause_p90_s": round(float(np.percentile(gaps, 90)), 3) if gaps else 0.0,
         "pause_max_s": round(max(gaps), 3) if gaps else 0.0,
         "issues": issues,
@@ -467,6 +511,44 @@ def build_sheets_and_safezone(video: Path, duration_s: float, out_dir: Path) -> 
     }
 
 
+def build_handoffs_sheet(video: Path, chapters: list[dict[str, Any]], out_dir: Path) -> str | None:
+    if not chapters:
+        return None
+    n = len(chapters)
+    cols = 3
+    rows = math.ceil(n / cols)
+    tw, th = 640, 360
+    sheet = Image.new("RGB", (tw * cols, th * rows), (12, 14, 18))
+    draw = ImageDraw.Draw(sheet)
+    with tempfile.TemporaryDirectory(prefix="audit-handoffs-") as td:
+        for i, ch in enumerate(chapters):
+            t = round(ch["start_s"] + (0.75 if ch["start_s"] > 0 else 2.5), 2)
+            fp = Path(td) / f"h_{i:02d}.png"
+            run_cmd(
+                [
+                    "ffmpeg",
+                    "-nostdin",
+                    "-v",
+                    "error",
+                    "-ss",
+                    f"{t:.2f}",
+                    "-i",
+                    str(video),
+                    "-frames:v",
+                    "1",
+                    str(fp),
+                ]
+            )
+            r, c = divmod(i, cols)
+            im = Image.open(fp).convert("RGB").resize((tw, th), Image.Resampling.LANCZOS)
+            sheet.paste(im, (c * tw, r * th))
+            draw.rectangle([c * tw + 8, r * th + 8, c * tw + 290, r * th + 32], fill=(0, 0, 0))
+            draw.text((c * tw + 14, r * th + 13), f"Ch{i+1:02d} {t:05.1f}s - {ch['title'][:24]}", fill=(240, 244, 248))
+    out_path = out_dir / "handoffs.jpg"
+    sheet.save(out_path, quality=88)
+    return str(out_path)
+
+
 def extract_numeric_tokens(text: str) -> set[str]:
     # Capture meaningful numbers, decimals, currencies, percentages, versions, CVE IDs
     tokens = set(re.findall(r"\b(?:CVE-\d{4}-\d+|\d+(?:,\d{3})*(?:\.\d+)?%?)\b", text))
@@ -521,7 +603,15 @@ def main() -> int:
     loudness = audit_loudness(args.video)
     motion = audit_motion(args.video)
     visuals = build_sheets_and_safezone(args.video, probe["duration_s"], args.out_dir)
+    handoffs_path = build_handoffs_sheet(args.video, probe["chapters"], args.out_dir)
+    if handoffs_path:
+        visuals["handoffs_sheet"] = handoffs_path
     grounding = check_source_grounding(cues, args.source)
+    outro_tail_s = round(probe["duration_s"] - cues[-1]["end"], 2) if cues else 0.0
+    if cues and outro_tail_s < 1.4:
+        srt_report.setdefault("warnings", []).append(
+            f"outro tail after last subtitle is only {outro_tail_s:.2f}s (< 1.5s calm visual settle)"
+        )
 
     all_issues = (
         probe["issues"]
