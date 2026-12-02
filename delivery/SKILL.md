@@ -27,7 +27,7 @@ An explicit user choice to push directly or waive review overrides workflow defa
 ## Pull request
 
 1. Validate the candidate and open or update the PR. The current session owns review, fixes, re-review, and authorized merge.
-2. Run a fresh independent review of the current candidate. Prefer a different provider or model for large, high-impact, or safety-critical changes.
+2. Run a fresh independent review of the current candidate. For large, high-impact, or safety-critical changes, prefer a model from a different model family; fall back to another model in the same family only if no usable cross-family model is available.
 3. Verify findings for correctness, scope, and impact. Block on concrete P0/P1 defects (safety/security failures, data loss or corruption, broken runtime behavior, contract mismatches). Fix verified blockers and cap fix-and-re-review at two rounds; record non-blocking P2/P3 notes in the PR summary. Never treat an incomplete or failed review as a pass—report unresolved blockers, the retained branch/PR, and the next step.
 4. Recheck the remote head and complete the authorized merge once required checks and review pass.
 5. Delete task-created local branches (including squash-merged ones), worktrees, and temporary files with no undelivered changes or active use. Keep anything uncertain and say why.
