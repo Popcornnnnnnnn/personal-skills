@@ -22,6 +22,7 @@ For each applicable row, record an expected visible outcome, the reference evide
 | Movement and release | Repeat a sweep, drag, or equivalent input, then stop | Position, coverage, delay, and how the result settles |
 | Touch | Tap, drag, release, then try to resume scrolling | Gesture response, control state, and actual page movement |
 | Scroll handoff | Move forward and backward through the same section positions | What stays pinned, which layers move, and where the section releases |
+| Sound | Listen at arrival, after the first gesture, and during key actions; try available audio controls | Audible cues, music or ambience, sync with motion, fades, and mute or volume behavior |
 | Navigation | Open from mid-page, choose a destination, and return | Destination content, scroll position, and focus |
 | Closing | Reach the last section and use the next action | Pace and where the visitor can go |
 
@@ -30,6 +31,7 @@ Use equivalent section progress when the two pages differ in length. For a pinne
 ## Ready to hand over
 
 - Every required scene and action has been exercised on laptop and phone, with testing limits recorded.
+- When audio is in scope, confirm audible playback, cue timing, and available audio controls on laptop and phone. Treat a muted environment or blocked playback as unverified.
 - The main motion, scroll handoffs, and return paths match the agreed behavior. Controls lead to working states and views. Material mismatches have been fixed and rechecked.
 - A final pass follows the entire journey on the handoff build. Verify actual clicks and output content. Check the standalone page as well when an embedded preview changes history, input, or rendering.
 - The intended recipient can open the verified artifact. Reusable sources, assets, and build instructions are available with it.

@@ -12,12 +12,12 @@ For an analysis or comparison request, deliver the evidence and findings. Build 
 ## Capture the reference
 
 1. Establish the requested scope. For a specific interaction, cover how it starts, responds, and hands off. For an unqualified request to recreate a reference URL, cover that page from arrival to the ending and the destination views needed for its main flows. For a whole-site request, map the in-scope journeys and distinct page types. Reflect the requested visual fidelity when the reference is owned or authorized. Otherwise, recreate the design roles and interaction behavior with original content and a visibly distinct identity.
-2. Use the authorized browser to walk the reference on laptop and phone before building. Record the composition, focal point, controls, and section order. For important interactions, capture the starting state, input, visible response, release, and return. Include the lower page, forward and reverse scroll, and actual navigation. Record browser, viewport, input type, and settings that affect the comparison.
+2. Use the authorized browser to walk the reference on laptop and phone before building. Record the composition, focal point, controls, and section order. For important interactions, capture the starting state, input, visible and audible responses, release, and return. Include the lower page, forward and reverse scroll, and actual navigation. Record browser, viewport, input type, and settings that affect the comparison.
 3. Put the observations and acceptance checks in the [study brief](references/study-brief.md). Stills establish hierarchy, placement, and visible states. Test or capture motion for timing, reversal, and settling. Distinguish observed effects from guesses about their implementation, and record any inaccessible part of the reference.
 
 ## Build the full journey
 
-Implement the hardest interaction first, including its release, repeat, and recovery. Identify what drives each state, such as pointer position, scroll progress, or a control. Then carry it through the remaining in-scope scenes, transitions, controls, and destination views. Compose phone around touch and reading order, and preserve keyboard and reduced-motion paths where relevant.
+Implement the hardest interaction first, including its release, repeat, and recovery. Identify what drives each state, such as pointer position, scroll progress, or a control. Then carry it through the remaining in-scope scenes, transitions, controls, and destination views. When sound matters, use original or authorized audio and reproduce its timing, playback trigger, and controls. Compose phone around touch and reading order, and preserve keyboard and reduced-motion paths where relevant.
 
 ## Compare, fix, and deliver
 
