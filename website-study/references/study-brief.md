@@ -18,6 +18,8 @@ Check each reference image for the intended scene and state. A loaded asset or n
 
 Replay defining handoffs with typical visitor input as well as short steps. For example, start a normal phone swipe from a settled project and check the scene where it lands. Pause where the gesture leaves the visitor, including midway through a transition, and inspect what describes their position and what they can do next. Record crops, jumps and skipped beats during through-travel. A chapter shortcut can help revisit a scene for comparison.
 
+For consecutive handoffs, begin at cold arrival and continue from each actual landing. Check that the next ordinary gesture reaches a recognizable state. Revisit from a chapter shortcut or direct link to isolate a difference. Record both starting states if they produce different outcomes.
+
 Check frame delivery before rating animation smoothness or timing. If the renderer stalls through a handoff, rerun it on a supported surface or record motion timing as unverified. A settled frame can still support a composition comparison.
 
 | Moment | Action to replay | Evidence to capture |
@@ -30,7 +32,7 @@ Check frame delivery before rating animation smoothness or timing. If the render
 
 For example, an exhibit’s last scene may loop to arrival on continued downward scroll. Start at the finale, scroll past its last stop, observe arrival without a route change, then reverse back to the finale. Replay the equivalent touch gesture on phone. Record a separate return button as an additional action.
 
-For sound, record control state, measured output or mute, and a listening comparison individually. Check relevant cues against their triggers on laptop and phone. A rendered signal can verify playback and mute. For listening, record both sites from the same verified state with the same inputs and pauses. Include a moment of ambience before the action and the cue's return to ambience. Listen for how the cue sits in that mix. Overall loudness can match while the cue's timing or frequency balance differs. Label listening checks unverified when the surface cannot provide that evidence.
+For sound, record control state, measured output or mute, and a listening comparison individually. Check relevant cues against their triggers on laptop and phone. A rendered signal can verify playback and mute. For listening, record both sites from the same verified state with the same inputs and pauses. Include the settled ambience, the cue during the gesture or hold, and the release. Compare each cue against its own ambient level as well as listening across the two mixes. Label listening as unverified when the surface cannot deliver audio, and identify any recording that captures only part of the mix.
 
 ## Ready to hand over
 
