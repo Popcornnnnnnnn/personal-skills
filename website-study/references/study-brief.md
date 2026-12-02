@@ -14,12 +14,12 @@ Write the replay before building. Use the same steps to compare the reference, c
 
 For each required beat, give the starting state, exact visitor input, expected visible or audible response, settle or return state, and reference evidence. Record the candidate result as pass, fail, or unverified with evidence. Keep the order from cold arrival to the ending. Use equivalent section progress if the sites differ in length.
 
-First confirm the test surface can drive a known transition with the required input. A command that changes the document scroll position can skip the wheel handler that drives a canvas scene. Confirm actual wheel or touch delivery and the resulting state. If that input is unavailable, use an authorized surface that supports it or mark the check unverified. Label keyboard, mouse, emulated touch, and physical touch separately.
+First confirm the test surface can drive a known transition with the required input. A command that changes the document scroll position can skip the wheel handler that drives a canvas scene. Confirm actual wheel or touch delivery and the resulting state. Calibrate the input distance before relying on a fixed number of steps. If that input is unavailable, use an authorized surface that supports it or mark the check unverified. Label keyboard, mouse, emulated touch, and physical touch separately.
 
 | Moment | Action to replay | Evidence to capture |
 | --- | --- | --- |
 | First use and composition | Open cold, inspect the focal subject and controls, and start the primary action | Crop, hierarchy, first feedback, fixed and moving layers |
-| Pointer and touch | Sweep or drag, release, repeat, and resume scrolling | Response, delay, settling, and distinct vertical or horizontal gesture outcomes |
+| Pointer and touch | Sweep or drag, release, repeat, and resume scrolling. On touch, start a swipe on a visible button that overlaps the gesture area. | Response, delay, settling, and distinct vertical or horizontal gesture outcomes |
 | Scroll handoff and ending | Travel through each scene, reverse, and use the same input at the end | Layer order, pin and release, and whether continued scroll stops, advances, or loops |
 | Navigation and recovery | Use each visible entry, close, press Tab, use Back, and open direct links where supported | Destination content and real link targets, restored scene and focus, and hidden layers that can still intercept input |
 | Sound | Observe arrival and first gesture, replay scene changes and cues, then try mute or volume | Trigger, playback, layers, cue timing, fades and the effect of controls |
