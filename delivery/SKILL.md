@@ -5,19 +5,46 @@ description: Complete Git/GitHub delivery and handoff using proportionate valida
 
 # Delivery rules
 
-These are personal delivery defaults, reusable across agent harnesses. Read the current task and project guidance before delivery. Installation alone grants no repository access or publication, deployment or device authority. On the author's Mac, local personal skills are authoritative: whenever a task creates, edits, renames, or deletes any personal skill locally, update the `personal-skills` repository in the same pass — keep private IDs/URLs/paths strictly in `~/.config/personal-skills/profiles/<skill>/`, keep `~/.cc-switch/skills/<skill>` symlinked to the repo checkout, remove retired packages and broken symlinks, pass `python3 tools/check_release.py` and offline tests, and commit and push `personal-skills` after privacy checks rather than leaving local edits unsynced or editing an unlinked installed copy alone.
+## Choose a path
 
-- The user's explicit instruction for the current task overrides their own global, project and skill workflow defaults. If they request direct push or waive review, follow that choice even for a high-risk change. Record skipped checks honestly. Actual access restrictions and repository protections still apply; report a concrete blocker instead of inventing permission.
-- Use two paths: direct delivery for bounded low-risk changes or an explicit user choice; otherwise one PR per complete goal, including multi-module and high-risk work.
-- The current delivery session owns validation, independent review, verified fixes, necessary re-review and authorized merge. Do not stop at opening a PR. Use a fresh reviewer session or independent review process; review the current candidate and recheck the remote head before merging. For large, safety-critical, or high-impact changes, prefer a cross-provider or cross-model independent reviewer when multiple providers are available rather than restricting to a single provider to save quota; when running an independent review via Codex, use `6.2-sol` as the primary default model (with `gpt-6.1-terra` as fallback; do not use `gpt-oss-120b`).
-- Keep review focused on correctness, the request, simplicity and proportionate validation. Block only on concrete P0/P1 defects (safety, permission/security boundaries, data loss or causal leakage, broken runtime behavior, or contract mismatches) — not on practically negligible float-epsilon differences, style preferences, or speculative micro-edge-cases. Cap fix-and-re-review loops at 2 rounds and record non-blocking P2/P3 observations in the PR summary instead of re-looping. A failed or unfinished review is not a pass; report unresolved P0/P1 blockers with the retained branch/PR and a concrete next step.
-- Keep inner-loop unit tests fast (`<2 s` per package) for routine edits; gate multi-second training, dataset-generation, or model-export smoke tests behind an explicit slow-test flag and run them once before final push. When a task spans independent modules, lock shared interface contracts upfront, build modules concurrently in separate worktrees, and run one combined integration check and PR review at the end rather than serial per-step review loops.
-- GitHub is the task and code record. Reuse the existing Issue/PR; create an Issue only for substantive bugs, features or work needing continuation. Check current ownership before taking over. Small one-off changes do not need a tracking Issue just for ceremony.
-- When human input is needed, state the blocker, the specific action or reply needed, and what follows. Preserve work for the next session. A comment does not automatically wake a finished agent; do not create watchers, schedules or cross-chat messages without an explicit request.
-- When switching harnesses, leave the goal, completed work, remaining work and relevant branch/PR in the same task. Retain original authorship and record the new handler; avoid a second competing implementation.
-- Verify the destination repository, branch and publication scope. Preserve unrelated changes and project-specific data, deployment and device permissions. A code merge does not establish installation, deployment or physical acceptance.
-- At every milestone, handoff, and pause, commit verified work and push the working branch; unfinished work stays on its own branch, never as an unpushed or `no-upstream` leftover.
-- Build, sign, or install a candidate only from a clean committed SHA, and tag each installed or shipped version on its commit; a dirty-tree build is a scratch test artifact, never a release.
-- Safe sync is standard delivery work under an authorized task on owned private repositories: feature branches, pushed working branches, and draft or review PRs after a sensitive-content check. Force-pushes, merges to protected `main` without the required review, public/upstream/company writes outside scope, live configuration changes, deployments, and device operations keep their separate approval gates.
-- Use English Issue/PR/commit text; preserve quoted source text. Include one attribution line, `Agent: <harness>/<runtime-reported-model>`, in each agent-written Issue or PR body and each individual agent-written Issue or PR comment. Before posting, check available current-session and current-turn runtime metadata for both harness and model. For Codex, when available, use `CODEX_THREAD_ID` to locate the current session record under `~/.codex/sessions/`, its `session_meta.originator` and the latest current-turn `turn_context.model`; read only the identity fields needed. In other harnesses use their available current-message, session or runtime metadata. A default, earlier turn or unsupported model self-description does not establish the current model; use configuration only when it identifies the actual model used. Use `Unknown` only for a part still unverified after checking available sources. Do not expose session contents or private host details. For a substantial PR, include a concise original session reference when available.
-- After verified delivery, remove only task-created branches, worktrees and temporary files with no undelivered work, needed evidence or active use. Preserve uncertain items and state why. Keep required CI and ordinary repository maintenance.
+- **Direct push** for bounded, low-risk changes.
+- **Pull request** for other changes, including multi-module or high-risk work. Use one PR per complete goal.
+
+Follow an explicit user choice to push directly or waive review, even for a high-risk change. Record skipped checks. Repository protections and access restrictions still apply.
+
+## Before either path
+
+- Read the task and project rules. Verify the destination repository, branch, and publication scope. Check for sensitive content and preserve unrelated changes.
+- Reuse the existing GitHub Issue or PR and check its ownership before taking over. Create Issues for substantive bugs, features, or work that needs tracking.
+- Keep fast unit tests under 2 seconds per package for routine edits. Put multi-second training, dataset generation, and model-export smoke tests behind an explicit slow-test flag and run them once before the final push. For independent modules, agree on interfaces early, work concurrently in separate worktrees, and run one combined integration check and PR review at the end.
+
+## Direct push
+
+1. Run the relevant checks and verify the diff.
+2. Commit and push to the authorized branch. Verify the remote head and report what was validated.
+
+## Pull request
+
+1. Validate the candidate and open or update the PR. The current session owns review, fixes, re-review, and authorized merge.
+2. Review the current candidate in a fresh reviewer session or through an independent review process. For large, high-impact, or safety-critical changes, prefer another provider or model when available. For Codex, default to `6.2-sol`, with `gpt-6.1-terra` as the fallback. Exclude `gpt-oss-120b`.
+3. Verify findings for correctness, scope, and impact. Block on concrete P0/P1 defects such as safety or security failures, data loss or causal leakage, broken runtime behavior, and contract mismatches. Fix verified blockers and cap fix-and-re-review at two rounds. Record P2/P3 observations in the PR summary. Report an incomplete or failed review as pending or failed, with any unresolved blockers, the retained branch or PR, and the next step.
+4. Recheck the remote head. Complete the authorized merge once required checks and review pass.
+
+## Permissions and checkpoints
+
+- Authorized work on an owned private repository can include pushing working branches and opening draft or review PRs after a sensitive-content check. Repository access, publication, deployment, and device permissions come from the task and project. Keep the separate gates for force-pushes, merges to protected `main` without required review, public/upstream/company writes outside scope, live configuration, deployments, and device actions.
+- At milestones, handoffs, and pauses, commit verified work and push its working branch. Keep unfinished work on its own tracked branch.
+- Build, sign, or install release candidates from a clean committed SHA. Tag installed or shipped versions on their commits. Treat dirty-tree builds as scratch tests. Verify installation, deployment, and physical acceptance separately from a merge.
+- For personal skill changes on the author's Mac, update `personal-skills` in the same pass. Keep private IDs, URLs, and paths under `~/.config/personal-skills/profiles/<skill>/`. Keep `~/.cc-switch/skills/<skill>` linked to the repo package and remove retired packages and broken links. Run `python3 tools/check_release.py`, offline tests, and a privacy check, then commit and push.
+
+## GitHub authorship
+
+Write Issue, PR, and commit text in English and preserve quoted source text. Add one `Agent: <harness>/<runtime-reported-model>` line to each agent-written Issue or PR body or comment.
+
+Verify both fields from current-session and current-turn runtime metadata before posting. With Codex, when `CODEX_THREAD_ID` is available, use it to find the session under `~/.codex/sessions/` and read only `session_meta.originator` and the latest current-turn `turn_context.model`. For other harnesses, use equivalent session or runtime metadata. Use configuration only if it identifies the actual model used. Use `Unknown` for any part still unverified. Keep private host details and session contents out of public text. Include a concise original session reference for substantial PRs when available.
+
+## Handoff and cleanup
+
+- If blocked on human input, name the blocker, the specific reply or action needed, and what follows. Preserve the work. Resume a finished agent through an explicit handoff. Create watchers, schedules, or cross-chat messages only on explicit request.
+- When switching harnesses, leave the goal, completed work, remaining work, and branch or PR in the same task. Preserve authorship and record the new handler so work continues from one implementation.
+- After verifying delivery, remove only task-created branches, worktrees, and temporary files with no undelivered changes, needed evidence, or active use. Keep uncertain items and explain why. Preserve required CI and ordinary repository maintenance.
