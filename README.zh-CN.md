@@ -24,7 +24,7 @@ flowchart LR
 | `google-flow` | 通过 BrowserOS neo 驱动 Google Flow 与 Google Flow Music，并校验登录、额度、下载及本地深度图预处理结果 |
 | `iphone-wireless` | 通过 `iphone-wireless`、本地 Appium 与 `wdio-mcp` 无线控制真机 iPhone |
 | `learn` | 提炼有证据支撑的经验教训，并将“保存记录”与“应用为规则”分离 |
-| `linkget` | 查看已安装的 Linkget 命令行帮助来选择命令，核验结果并反馈反复出现的问题 |
+| [`linkget`](linkget/SKILL.md) | 查看已安装的 Linkget 命令行帮助来选择命令，核验结果并反馈反复出现的问题 |
 | `mac-app-replacement` | 替换应用并核验已确认废弃副本的清理情况 |
 | `notes` | 保留完整的规范源文章与人工判断 |
 | `notion-trash` | 保护选定的移入回收站/恢复操作并核验结果 |
