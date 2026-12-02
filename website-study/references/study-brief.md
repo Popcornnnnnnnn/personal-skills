@@ -18,6 +18,8 @@ Check each reference image for the intended scene and state. A loaded asset or n
 
 Replay defining handoffs with typical visitor input as well as short steps. For example, start a normal phone swipe from a settled project and check the scene where it lands. Record crops, jumps and skipped beats that appear during through-travel. A chapter shortcut can help revisit a scene for comparison.
 
+Check frame delivery before rating animation smoothness or timing. If the renderer stalls through a handoff, rerun it on a supported surface or record motion timing as unverified. A settled frame can still support a composition comparison.
+
 | Moment | Action to replay | Evidence to capture |
 | --- | --- | --- |
 | First use and composition | Open cold, inspect the focal subject and controls, and start the primary action | Crop, hierarchy, first feedback, fixed and moving layers |
