@@ -16,6 +16,8 @@ For each required beat, give the starting state, exact visitor input, expected v
 
 Check each reference image for the intended scene and state. A loaded asset or nonblank frame can still precede the settled UI. First confirm the test surface can drive a known transition with the required input. A command that changes the document scroll position can skip the wheel handler that drives a canvas scene. Confirm actual wheel or touch delivery and the resulting state. Calibrate the input distance before relying on a fixed number of steps. If that input is unavailable, use an authorized surface that supports it or mark the check unverified. Label keyboard, mouse, emulated touch, and physical touch separately.
 
+Replay defining handoffs with typical visitor input as well as short steps. For example, start a normal phone swipe from a settled project and check the scene where it lands. Record crops, jumps and skipped beats that appear during through-travel. A chapter shortcut can help revisit a scene for comparison.
+
 | Moment | Action to replay | Evidence to capture |
 | --- | --- | --- |
 | First use and composition | Open cold, inspect the focal subject and controls, and start the primary action | Crop, hierarchy, first feedback, fixed and moving layers |
