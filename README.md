@@ -24,7 +24,7 @@ flowchart LR
 | `google-flow` | Drive Google Flow and Google Flow Music in BrowserOS neo with login, credit, download, and local depth-map prep checks |
 | `iphone-wireless` | Drive a physical iPhone over Wi-Fi via `iphone-wireless`, local Appium, and `wdio-mcp` |
 | `learn` | Propose evidence-backed lessons and separate saving from rule application |
-| `linkget` | Use the installed CLI's help to choose a command, verify the result, and report recurring problems. |
+| [`linkget`](linkget/SKILL.md) | Use the installed CLI's help to choose a command, verify the result, and report recurring problems. |
 | `mac-app-replacement` | Replace apps and verify cleanup of confirmed obsolete copies |
 | `notes` | Keep a complete canonical source article and preserve human judgment |
 | `notion-trash` | Guard selected trash/restore actions and verify the result |
