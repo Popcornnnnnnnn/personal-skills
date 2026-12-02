@@ -5,8 +5,6 @@ description: "Use Linkget when asked to download media from a link, save an offl
 
 # Linkget
 
-Use Linkget when asked to download media from a link, save an offline article, or extract captions, transcripts, or keyframes from a link or local file.
-
 ## Use Linkget
 
 - Run `linkget --help` for the installed version's commands and flags. For reads or transcription, use `linkget read --help`. Use the user's preferred browser for ordinary X post reading.
