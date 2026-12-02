@@ -11,7 +11,7 @@ flowchart LR
     B["Private Local Profile (~/.config/personal-skills/profiles/)"] -->|"Loaded on Demand"| C
 ```
 
-## Skills (22 Packages)
+## Skills (23 Packages)
 
 | Skill | Method |
 | --- | --- |
@@ -36,6 +36,7 @@ flowchart LR
 | `telegram-digest` | Export Telegram group/channel transcripts and shared images read-only via `tdl` for cited key-point digests |
 | `voice-memo-notion` | Preserve transcript evidence and verify saved recording notes |
 | `walkthrough-video` | Render narrated 1080p walkthrough videos with neural TTS, preview checks, and single-layer subtitles |
+| `website-study` | Study a live reference, build original interactions, and verify them on laptop and phone |
 | `x-search` | Search public X posts through a configured SocialData account |
 
 ## Install & Use
