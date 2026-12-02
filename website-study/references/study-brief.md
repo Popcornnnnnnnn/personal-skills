@@ -20,6 +20,8 @@ Replay defining handoffs with typical visitor input as well as short steps. For 
 
 For consecutive handoffs, begin at cold arrival and continue from each actual landing. Check that the next ordinary gesture reaches a recognizable state. Revisit from a chapter shortcut or direct link to isolate a difference. Record both starting states if they produce different outcomes.
 
+Open the destination views at the narrowest supported phone width. Check whether artwork, copy, and fixed controls stay legible and usable at entry and after scrolling. If artwork responds to touch, replay a reading swipe and a gesture on the artwork separately.
+
 Check frame delivery before rating animation smoothness or timing. If the renderer stalls through a handoff, rerun it on a supported surface or record motion timing as unverified. A settled frame can still support a composition comparison.
 
 | Moment | Action to replay | Evidence to capture |
