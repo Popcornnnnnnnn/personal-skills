@@ -59,6 +59,8 @@ MONTH_TAIL_RE = re.compile(
 )
 DAY_OR_YEAR_HEAD_RE = re.compile(r"^(?:\d{1,2}\b|20\d{2}\b)")
 US_END_RE = re.compile(r"\bU\.S\.$")
+UP_END_RE = re.compile(r"\bup$", re.IGNORECASE)
+TO_HEAD_RE = re.compile(r"^to\b", re.IGNORECASE)
 
 
 def has_atomic_split(left_text: str, right_text: str) -> str | None:
@@ -72,6 +74,8 @@ def has_atomic_split(left_text: str, right_text: str) -> str | None:
         return f"date split: '{lt.split()[-1]}' / '{rt.split()[0]}'"
     if US_END_RE.search(lt):
         return f"U.S. split: 'U.S.' / '{rt.split()[0]}'"
+    if UP_END_RE.search(lt) and TO_HEAD_RE.match(rt):
+        return "qualifier split: 'up' / 'to'"
     return None
 
 
