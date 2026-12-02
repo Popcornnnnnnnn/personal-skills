@@ -36,7 +36,7 @@ flowchart LR
 | `telegram-digest` | 通过 `tdl` 只读导出 Telegram 群组/频道消息与图片截图，用于提炼带引用的要点摘要 |
 | `voice-memo-notion` | 保留语音转录证据并核验已保存的录音笔记 |
 | `walkthrough-video` | 使用神经网络 TTS、预览校验与单层字幕渲染 1080p 旁白演示视频 |
-| `website-study` | 研究网站的实际交互，构建原创版本，并在电脑和手机上验证 |
+| `website-study` | 研究网站的实际交互，并一次交付经过电脑和手机验证的版本 |
 | `x-search` | 通过已配置的 SocialData 账号搜索公开 X 帖子 |
 
 ## 安装与使用

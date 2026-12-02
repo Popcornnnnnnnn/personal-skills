@@ -1,27 +1,28 @@
 ---
 name: website-study
-description: Study how a reference website feels in use and build an original version of its interactions. Use for requests to explain what makes a site work, reproduce an interaction, or compare a candidate with a live reference on laptop and phone.
+description: Study a live website, compare its design and behavior, or recreate the requested experience on laptop and phone. For a build request, take one brief through observation, implementation, and verification before handing over a finished candidate.
 ---
 
 # Website Study
 
-Turn a reference into a sequence someone else can replay. For each important moment, record the starting state, the visitor's action, the visible response, and how the visitor leaves or repeats it.
+For a build request, **one shot means one user brief and one tested handoff**. Work through reference capture, implementation, comparison, and fixes in the same task. Keep intermediate builds for your own testing and resolve reversible choices yourself. This skill sets no time, cost, or revision cap. Continue within the authorized scope while a concrete next step can close a material gap.
 
-## Observe
+For an analysis or comparison request, deliver the evidence and findings. Build or edit when the request calls for it.
 
-1. Identify the visitor's goal and the interaction that makes the reference worth studying. Use the requested scope and state any assumptions that change the comparison. When rebuilding a third-party interface, use original or authorized assets and a distinct visual identity. Keep private studies private.
-2. Open the reference and perform the actual actions. Record viewport dimensions, input method, and any settings that materially affect the result. Match those conditions when comparing the candidate. Use the authorized browser and keep unrelated tabs intact.
-3. Sample the important states, including the opening, movement, release, forward and reverse scroll, touch controls, and a navigation round trip where relevant. Use screenshots for layout and checkpoints. Replay gestures or capture motion for timing, inertia, and release. Label archives, emulated touch, and physical-device tests accurately.
-4. Explain which visible cue makes each moment work. Identify what holds the eye, what moves, when the sequence hands off, and how the visitor recovers. Treat the site's hidden implementation as unknown unless you have direct evidence.
+## Capture the reference
 
-For a study or comparison, deliver the findings and reusable decisions. Include a build or edits when the request calls for them. Use the [study brief](references/study-brief.md) for the comparison and acceptance checks.
+1. Establish the requested scope. For a specific interaction, cover how it starts, responds, and hands off. For an unqualified request to recreate a reference URL, cover that page from arrival to the ending and the destination views needed for its main flows. For a whole-site request, map the in-scope journeys and distinct page types. Reflect the requested visual fidelity when the reference is owned or authorized. Otherwise, recreate the design roles and interaction behavior with original content and a visibly distinct identity.
+2. Use the authorized browser to walk the reference on laptop and phone before building. Record the composition, focal point, controls, and section order. For important interactions, capture the starting state, input, visible response, release, and return. Include the lower page, forward and reverse scroll, and actual navigation. Record browser, viewport, input type, and settings that affect the comparison.
+3. Put the observations and acceptance checks in the [study brief](references/study-brief.md). Stills establish hierarchy, placement, and visible states. Test or capture motion for timing, reversal, and settling. Distinguish observed effects from guesses about their implementation, and record any inaccessible part of the reference.
 
-## Build and verify
+## Build the full journey
 
-1. Build the smallest complete version of the main interaction before adding secondary sections. Choose what drives each state, such as pointer position, scroll progress, or a control. Keep the visual anchor stable when it helps show the change. Include release, repeat, and recovery.
-2. Compose laptop and phone around the same visitor task. Give touch a usable interaction and include keyboard and reduced-motion paths where relevant. Match the role of the reference's transitions while keeping the candidate's own content and design.
-3. Compare both pages with the recorded actions. Use equivalent scroll positions or normalized progress for each section. Check reverse motion, actual destination selection, and the scroll and focus on return. Test the real deliverable as well as any embedded preview when their behavior differs.
-4. If independent review is requested, freeze the candidate and give each reviewer the same tasks, conditions, and evidence. Use Council only when requested. Keep prior scores and the threshold out of blind briefs. Reproduce disputed findings before editing. Preserve submitted scores, report missing coverage, and request a fresh review for material revisions when authorized.
-5. Package the reusable inputs and the tested output. Include the build command, asset and license dependencies, and a way to identify the reviewed version when needed. Put deliverables in durable storage. Verify that the recipient can open the copy from their device or an agreed private preview.
+Implement the hardest interaction first, including its release, repeat, and recovery. Identify what drives each state, such as pointer position, scroll progress, or a control. Then carry it through the remaining in-scope scenes, transitions, controls, and destination views. Compose phone around touch and reading order, and preserve keyboard and reduced-motion paths where relevant.
 
-Report the mechanisms that explain the experience, the largest verified differences, and the limits of the evidence. Apply a numerical threshold only when the user requested one.
+## Compare, fix, and deliver
+
+1. In the browser, replay the same actions side by side under matched conditions. Check visual hierarchy and spacing at each major scene. Exercise the full motion in both directions where applicable, then activate the main controls and destinations. Verify the actual content, scroll, and focus on return. Record touch emulation and physical-device checks separately.
+2. Fix material differences against the brief and rerun the affected sequence, including adjacent handoffs. Run the full journey again on the final candidate. When an independent check would help, give the reviewer the frozen build and the same tasks. Use Council only when requested, and apply a numerical threshold only when the user set one. Reproduce disputed findings yourself.
+3. Hand over the verified candidate in a usable form. Save the source, required assets, and build command in durable storage. Identify the version tested. Verify the preview or file from the intended device or an agreed accessible surface. Keep private deliverables within their authorized audience.
+
+Finish when the in-scope acceptance checks pass or a concrete blocker prevents further progress. Report which checks were run, any remaining material differences, what is unverified, and how to open the tested build.
