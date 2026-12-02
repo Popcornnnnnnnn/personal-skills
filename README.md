@@ -17,7 +17,7 @@ flowchart LR
 | --- | --- |
 | `agent-auth` | Automate SMS/email OTPs, desktop WeChat quick-login, Keychain TOTP, and Chrome-to-iPhone QR logins under 3-tier guardrails |
 | `agent-browser` | Choose direct reading or Neo; preserve login and task-tab boundaries |
-| `council` | Get independent perspectives on demand, with optional scoring and a usability guide |
+| `council` | Get independent perspectives on demand, with optional scoring, a usability guide, and a closing joke when the reviews inspire one |
 | `delivery` | Choose a direct push or PR, then validate, handle review findings, and verify delivery |
 | `doubao-search` | Query Feishu enterprise knowledge and qualify source verification |
 | `english-learning` | Teach related vocabulary and file daily English reviews in Notion |

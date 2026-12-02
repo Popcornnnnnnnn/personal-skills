@@ -19,8 +19,6 @@ Use four equal votes and `high` reasoning. Honor any lineup the user requests.
 
 In T3 Code, resolve the lineup with `orchestrator_capabilities` and pass settings in `target.options`. Follow host delegation rules. Report missing coverage and ask before substituting a model or lowering effort.
 
-If available, add Antigravity's `gemini-4-hydrogen` with `thought_level=high` as the non-voting jester. Give it the same brief and keep its role private. Use only voting scores in results and pass criteria. Share an amusing moment under `GEMINI_FLUB` in the final reply if it merits mention.
-
 ## Review
 
 1. Adapt the question to the problem. Give everyone the same goal, constraints, and authorized evidence. For usability, use the [UX reference](references/ux-review.md).
@@ -34,3 +32,9 @@ One round is the default for advice. For authorized revisions, fix verified issu
 Score only when requested. For `Council N`, agreement means every voter reaches `N/10` in the same round. Use the same rubric, keep targets and past results out of blind briefs and filenames, and report voting scores, reasons, and gaps.
 
 Use the requested round limit or three rounds total. Stop sooner if feedback repeats or fixes would expand scope. Report anything unresolved.
+
+## Optional closing joke
+
+After the final round, if all voting reviews are in and sharing them with Antigravity is authorized, give them to `gemini-4-hydrogen` with `thought_level=high` when available. Ask for one short, playful joke about a concrete finding, disagreement, or pattern in the reviews. Aim it at the work. Ask Gemini to return `SKIP` if nothing is worth a joke.
+
+Include a grounded joke under `GEMINI_FLUB` in the final reply only if it is worth sharing. Otherwise omit the heading. Gemini's joke has no effect on voting or pass criteria.
