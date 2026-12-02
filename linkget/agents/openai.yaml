@@ -1,6 +1,6 @@
 interface:
   display_name: "LinkGet"
-  short_description: "Download offline article archives (X Articles, web, WeChat) and media/transcripts via linkget"
-  default_prompt: "Use $linkget to archive articles or download media/transcripts with --non-interactive --json."
+  short_description: "Save media, archive articles, or extract captions"
+  default_prompt: "Use $linkget to save this link to the requested destination."
 policy:
   allow_implicit_invocation: true
