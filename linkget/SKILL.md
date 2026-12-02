@@ -1,36 +1,19 @@
 ---
 name: linkget
-description: "Use the local Linkget CLI to save social media photos, videos, and audio, archive articles from X, WeChat, Toutiao, Zhihu, and public web pages, or extract captions, transcripts, and keyframes."
+description: "Use Linkget when asked to download media from a link, save an offline article, or extract captions, transcripts, or keyframes from a link or local file."
 ---
 
 # Linkget
 
-## Choose a command
+## Use Linkget
 
-| User wants | Start here |
-| --- | --- |
-| Save several independent links | `linkget batch 'URL1' 'URL2' --folder DIR` |
-| Save one media link | `linkget 'URL' --folder DIR` or `linkget 'URL' --photos` |
-| Archive an article | `linkget 'URL' --as article --folder DIR`. Use `--photos` for an X Article image. |
-| Read existing video captions only | `linkget read 'URL' --subtitles only --stdout --stdout-format md` |
-| Read or transcribe content | `linkget read 'URL_OR_PATH' --foreground` |
-| Read the text of a regular X post | Read the post in BrowserOS neo |
-| Check an uncertain route | `linkget inspect 'URL_OR_PATH' --no-network` |
-
-- Quote URLs and use `--non-interactive --json` for structured results. With `read --stdout`, use `--non-interactive` and select the output with `--stdout-format`. Captions-only reads require complete captions and skip media downloads and transcription.
-- `inspect --no-network` creates no job. Check `supported`, `engine`, the relevant `supports_*` field, `destination_preview`, `destination_error`, and `session_state`. For setup failures, run `linkget doctor --non-interactive --json`.
-- See [command options](references/commands.md) for article and media flags, background reads, and MCP.
-
-## Check the result and recover
-
-- Check the JSON result and the destination before declaring success. Check every batch item's `status` even if the batch exits nonzero. Retry only unfinished items with `linkget retry TASK --non-interactive --json`.
-- If Photos imported a file but verification failed, keep the staged original and inspect the existing import. Once access is available, run `linkget recover TASK --verify --non-interactive --json` to verify the managed copy without downloading or importing again. Recovery can remove verified staged files. Use `linkget tasks --json` for read-only inspection.
-- Follow `error.next_step` for login or website checks. Leave sign-in and website challenges to the user. Preview staging cleanup with `linkget clean --older-than 7d --json` and apply it only within the task's scope.
+- Run `linkget --help` for the installed version's commands and flags. For reads or transcription, use `linkget read --help`. Use the user's preferred browser for ordinary X post reading.
+- Carry forward the input URLs or paths, requested result, destination, and any format or access constraints. Quote inputs and prefer non-interactive, structured output where supported.
+- Check the actual output and every batch item's status. Retry only unfinished items. If Photos import verification is pending, keep the staged originals. Once access is available, `linkget recover TASK --verify` checks the existing import and can remove verified staged files.
+- Follow the CLI's next step and leave sign-in or website challenges to the user. Continue the task when a supported workaround is available.
 
 ## Report problems
 
-When authorized to write GitHub issues, report problems you can reproduce or that keep happening.
+When authorized to write GitHub issues, report reproducible or recurring problems with the skill to [Personal Skills](https://github.com/Popcornnnnnnnn/personal-skills/issues) and CLI bugs to [Linkget](https://github.com/Popcornnnnnnnn/linkget/issues). Keep one-off blockers with the task.
 
-- Problems with this skill's instructions go to [Personal Skills](https://github.com/Popcornnnnnnnn/personal-skills/issues). CLI bugs go to [Linkget](https://github.com/Popcornnnnnnnn/linkget/issues). One-off blockers, such as needing to sign in, stay with the current task.
-- Search for duplicates. Add new evidence to an existing issue or label a new report `skill-feedback`.
-- Include the Linkget version, skill revision if known, command with shareable input, expected and actual results, any workaround, and verified agent attribution. Continue the task if a supported workaround works.
+Search for duplicates first. Add new evidence to an existing issue or label a new report `skill-feedback`. Include the CLI version, skill revision if known, shareable steps, expected and actual results, any workaround, and verified agent attribution.
