@@ -34,6 +34,8 @@ For example, an exhibit’s last scene may loop to arrival on continued downward
 
 For sound, record control state, measured output or mute, and a listening comparison individually. Check relevant cues against their triggers on laptop and phone. A rendered signal can verify playback and mute. For listening, record both sites from the same verified state with the same inputs and pauses. Include the settled ambience, the cue during the gesture or hold, and the release. Compare each cue against its own ambient level as well as listening across the two mixes. Label listening as unverified when the surface cannot deliver audio, and identify any recording that captures only part of the mix.
 
+When the reference uses stereo or spatial sound, verify that the capture preserves its channels before comparing width or location. Repeat matched cues when timing or levels vary across runs and report the spread.
+
 ## Ready to hand over
 
 - Run the complete replay on the frozen handoff build from the visitor’s entry point. Fix material gaps and verify the affected action, return state and adjacent handoffs again.
