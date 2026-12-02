@@ -36,7 +36,7 @@ flowchart LR
 | `telegram-digest` | Export Telegram group/channel transcripts and shared images read-only via `tdl` for cited key-point digests |
 | `voice-memo-notion` | Preserve transcript evidence and verify saved recording notes |
 | `walkthrough-video` | Render narrated 1080p walkthrough videos with neural TTS, preview checks, and single-layer subtitles |
-| `website-study` | Replay a live reference’s key interactions on laptop and phone, deliver one tested build, and iterate to a requested Council score |
+| `website-study` | Replay a live reference’s interactions and sound on laptop and phone, deliver one tested build, and iterate to a requested Council score |
 | `x-search` | Search public X posts through a configured SocialData account |
 
 ## Install & Use

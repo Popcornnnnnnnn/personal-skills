@@ -12,7 +12,7 @@ Write the replay before building. Use the same steps to compare the reference, c
 
 ## Replay
 
-For each required beat, give the starting state, exact visitor input, expected visible or audible response, settle or return state, and reference evidence. Record the candidate result as pass, fail, or unverified with evidence. Keep the order from cold arrival to the ending. Use equivalent section progress if the sites differ in length. At a transition where a control appears, make short input steps on both sides of the boundary. Check when the control becomes visible, when it accepts input, and how it leaves the scene.
+For each required beat, give the starting state, exact visitor input, expected visible or audible response, settle or return state, and reference evidence. Record the candidate result as pass, fail, or unverified with evidence. Keep the order from cold arrival to the ending. Use equivalent section progress if the sites differ in length. At a transition where a control appears, make short input steps on both sides of the boundary. Try each expected input when the control first looks usable and again after motion settles. For a touch carousel, swipe sideways as soon as the arrows appear, before scrolling farther.
 
 Check each reference image for the intended scene and state. A loaded asset or nonblank frame can still precede the settled UI. First confirm the test surface can drive a known transition with the required input. A command that changes the document scroll position can skip the wheel handler that drives a canvas scene. Confirm actual wheel or touch delivery and the resulting state. Calibrate the input distance before relying on a fixed number of steps. If that input is unavailable, use an authorized surface that supports it or mark the check unverified. Label keyboard, mouse, emulated touch, and physical touch separately.
 
@@ -26,7 +26,7 @@ Check each reference image for the intended scene and state. A loaded asset or n
 
 For example, an exhibit’s last scene may loop to arrival on continued downward scroll. Start at the finale, scroll past its last stop, observe arrival without a route change, then reverse back to the finale. Replay the equivalent touch gesture on phone. Record a separate return button as an additional action.
 
-For sound, record control state, measured output or mute, and a listening comparison individually. Check relevant cues against their triggers on laptop and phone. A rendered signal can verify playback and mute. For listening, record both sites from the same verified state with the same inputs and pauses. Note which sounds are aligned before comparing balance, timbre or sync. Label those checks unverified when the surface cannot provide that evidence.
+For sound, record control state, measured output or mute, and a listening comparison individually. Check relevant cues against their triggers on laptop and phone. A rendered signal can verify playback and mute. For listening, record both sites from the same verified state with the same inputs and pauses. Include a moment of ambience before the action and the cue's return to ambience. Listen for how the cue sits in that mix. Overall loudness can match while the cue's timing or frequency balance differs. Label listening checks unverified when the surface cannot provide that evidence.
 
 ## Ready to hand over
 
