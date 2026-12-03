@@ -1,6 +1,6 @@
 ---
 name: walkthrough-video
-description: Build narrated, subtitled 1080p walkthrough and explainer videos locally with Python, Pillow, neural TTS, and FFmpeg. Use when the user asks for a walkthrough video, animated concept explainer, or visual slide-by-slide video explanation.
+description: Build narrated, subtitled 1080p walkthrough and explainer videos using whichever rendering, animation, and voice stack best fits the topic. Use when the user asks for a walkthrough video, animated concept explainer, or visual slide-by-slide video explanation.
 ---
 
 # Walkthrough video
@@ -16,7 +16,7 @@ Turn concepts, guides, or workflows into clear, narrated 1080p MP4 walkthrough v
 
 ## 1. 3Blue1Brown visual pedagogy & motion-first design
 
-- **Align format, visual direction, and tooling ceiling up front**: Before writing a renderer, agree with the user on the rendering stack (programmatic 2D Python/Pillow/Skia diagrams vs. web/motion-graphics engines vs. generative video tools), target runtime/pacing, actor scope, and audio plan. Be candid when a scripted 2D canvas risks feeling rigid or engineering-built for the aesthetic they actually want.
+- **No fixed technical stack—choose the right engine for the aesthetic**: Do not lock walkthroughs to one rendering library, language, or TTS vendor. Choose whichever stack best delivers the target visual craft (HTML/CSS/SVG/GSAP motion-graphics engines, Remotion, Manim, programmatic 2D/3D renderers, real screen recordings/product demos, generative clips, or hybrid pipelines) and align with the user on format, runtime/pacing, actor scope, and audio plan up front. Be candid when a lightweight scripted canvas risks feeling rigid for the aesthetic they actually want.
 - **Reference fidelity without gimmicks or shallow cloning**: Inspect actual reference frames carefully before building. Never invent unrequested cartoon characters, mascots, or clip-art absent from the reference or brief, and do not ship a 1:1 skin copy—extract the underlying visual mechanics and differentiate through original framing and data-native visual props.
 - **Keep multi-actor breadth & audit viewer-facing labels**: Do not collapse a multi-actor race or comparison into two abstract aggregate lines while hiding real contenders as faint unlabeled traces. Audit every visible entity or model label before rendering: verify surprising entries against ground truth, filter noisy internal sub-tiers/variants unless explicitly relevant, and shorten verbose date/tag suffixes so every label passes an instant viewer sanity check.
 - **Know when a walkthrough video fits the topic (*Medium Fit*)**: Walkthrough videos shine for **concrete mechanisms, algorithms, system architectures, and step-by-step mental models**. For **broad multi-topic research surveys or dense strategic reports**, either narrow the video to one concrete mechanism/decision or suggest a higher-bandwidth format (an interactive visual explorer, a longer audio deep-dive, or structured Q&A paired with a reference doc) rather than cramming the whole report into a short video or stripping away its substance.
@@ -67,9 +67,9 @@ Turn concepts, guides, or workflows into clear, narrated 1080p MP4 walkthrough v
 - Before encoding the full video, run a `--preview` mode that saves early, mid, and late beat PNGs per scene **plus a multi-frame motion strip across a live swap or transition** and visually inspect them to verify geometry, contrast, and live animation (low word density, crisp vector icons, zero ghosting during text rolls, visible frame-to-frame motion, collision-free moving rows/badges, and zero element overlaps) alongside **clarity with real substance**. Verify audio RMS continuity across any loop crossfade seam as well.
 - **Post-encode broadcast audit (`scripts/audit_video.py`)**: After encoding, run `uv run --with pillow --with numpy python3 scripts/audit_video.py <video.mp4> --out-dir <audit_dir> [--source <brief.md>] [--expect-soft-cc] --strict` (using [scripts/audit_video.py](scripts/audit_video.py)) to automatically check the FFprobe stream/chapter contract, broadcast SRT lint, 1-fps motion budget (`<= 35%` static seconds, `<= 4s` longest static streak), bottom 220px safe-zone quietness, EBU R128 loudness, and source-number grounding, then visually inspect both `sheet-18.jpg` and the simulated-caption `390px` phone sheet (`sheet-phone-390.jpg`) before delivery.
 
-## 5. Deadlock-free FFmpeg encode and verification
+## 5. Encoding, muxing, and verification
 
-- Stream raw `rgb24` frames into `ffmpeg` with `-nostdin` and **only** video + audio inputs (`-c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 192k -shortest -movflags +faststart`). Never mux `-c:s mov_text` on the same `rawvideo` stdin pipe with `-shortest`, which can deadlock FFmpeg's muxer at EOF; if soft-only subtitles are requested, mux them in a second `-nostdin -c copy` pass.
+- Encode the final deliverable to widely compatible 1080p H.264 (`-c:v libx264 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 192k -movflags +faststart`, e.g. `-crf 18–20`). When streaming raw `rgb24` frames into `ffmpeg`, pass `-nostdin` with **only** video + audio inputs and `-shortest`—never mux `-c:s mov_text` on the same `rawvideo` stdin pipe with `-shortest` (which can deadlock FFmpeg's muxer at EOF); mux soft subtitles and chapters in a separate `-nostdin -c copy` pass.
 - Verify the finished `.mp4` with `ffprobe` (confirm `h264` video, `aac` audio, expected duration, and absence of unintended duplicate subtitle streams) before reporting completion.
 
 ## 6. Continuous feedback learning and local owner context
