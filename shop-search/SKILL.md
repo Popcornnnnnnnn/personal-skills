@@ -32,6 +32,9 @@ python3 scripts/search.py jd "SN850X 4TB" --limit 10
 
 # 5. Clear risk latch only after the user resolves login/CAPTCHA in BrowserOS neo
 python3 scripts/search.py resume
+
+# 6. Gently refresh homepage cookies on Taobao, JD, and Xianyu and report any expired sessions
+python3 scripts/search.py keepalive
 ```
 
 ## Recommended 4-Step Research Flow

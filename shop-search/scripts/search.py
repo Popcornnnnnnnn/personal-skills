@@ -11,7 +11,7 @@ import subprocess
 import sys
 
 SINGLE_PLATFORMS = {"jd", "taobao", "tmall", "xianyu", "goofish", "smzdm", "all"}
-SUBCOMMANDS = {"search", "detail", "reviews", "status", "resume"}
+SUBCOMMANDS = {"search", "detail", "reviews", "status", "resume", "keepalive"}
 
 
 def _load_settings() -> dict:
