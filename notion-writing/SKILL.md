@@ -1,6 +1,6 @@
 ---
 name: notion-writing
-description: "Apply the author's Notion writing and filing methods before authorized writes: verify destinations, preserve human content and status, and read back results."
+description: "Use before writing, filing, or organizing in Notion, or when the user explicitly selects a whole page to trash or restore. Verify the target, preserve human content and status, and read back the result."
 ---
 
 # Notion writing methods
@@ -49,6 +49,14 @@ Preserve date meanings and user-selected sort/filter/view state. Do not invent a
 Use the smallest targeted update. Preserve comments, children, attachments, links, human edits and schema unless the task authorizes changes. Move existing IDs rather than recreate pages during an authorized reorganization. Keep unique material when resolving duplicates; a redirect can preserve links, and deletion remains a separate authorization.
 
 After writing, fetch the affected record and check its actual parent, identity, body, children/media, required `Agent` attribution and human fields, plus relevant live view queries when view membership matters. For routine single-item captures or page text updates into an existing database whose schema, views and shared layout are unchanged, API readback and live view queries are sufficient without opening a browser UI, provided you disclose that verification was API-only. Verify the rendered UI when creating a database or changing views, shared layouts, table wrapping or native directory ordering, when checking reminder settings, during batch or migration runs, or when explicitly requested. Reconcile unknown outcomes before retrying and stop once acceptance passes. Installing this skill or configuring a writer does not prove an already-running agent has loaded it.
+
+## Trash or restore a whole page
+
+1. Confirm the user explicitly authorized trash or restore for the selected page. Organizing or deduplicating a collection does not authorize trashing pages. Read the owner profile’s `references/page-trash.md` when present.
+2. Inspect the page’s exact ID, title, last edited time, parent, children, and trash state. If the action would affect children outside the approved scope, explain the impact and confirm before acting.
+3. Use a guarded Notion trash or restore tool with the exact title and edit timestamp. If either guard fails, inspect again and resolve the change before retrying. Read back the resulting state. If the outcome is unclear, inspect before retrying. Use Notion’s own restore UI if the API cannot restore the page. Never permanently delete pages.
+
+Prefer a configured guarded connector. The optional [helper](scripts/notion_trash.py) exposes the same workflow via CLI and MCP. Run `python3 scripts/notion_trash.py --help` from this skill directory. If authorized setup is needed, ask the user to run `python3 scripts/notion_trash.py setup` in their own terminal. It prompts privately and uses a separate credential from the hosted Notion connector.
 
 ## Maintain the method
 
