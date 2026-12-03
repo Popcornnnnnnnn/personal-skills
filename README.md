@@ -33,7 +33,7 @@ flowchart LR
 | `telegram-digest` | Export Telegram group/channel transcripts and shared images read-only via `tdl` for cited key-point digests |
 | `voice-memo-notion` | Preserve transcript evidence and verify saved recording notes |
 | `walkthrough-video` | Render narrated 1080p walkthrough videos with neural TTS, preview checks, and single-layer subtitles |
-| `website-study` | Verify the full visitor journey, keyboard and touch controls, and sound playback and mix from cold arrival on laptop and phone, then deliver one tested build and iterate to a requested Council score |
+| `website-study` | Verify the full visitor journey, mouse, trackpad, and keyboard controls, and sound playback and mix from cold arrival on a laptop, then deliver one tested build and iterate to a requested Council score |
 | `x-search` | Search public X posts through a configured SocialData account |
 
 ## Automation skills

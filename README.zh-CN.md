@@ -33,7 +33,7 @@ flowchart LR
 | `telegram-digest` | 通过 `tdl` 只读导出 Telegram 群组/频道消息与图片截图，用于提炼带引用的要点摘要 |
 | `voice-memo-notion` | 保留语音转录证据并核验已保存的录音笔记 |
 | `walkthrough-video` | 使用神经网络 TTS、预览校验与单层字幕渲染 1080p 旁白演示视频 |
-| `website-study` | 在电脑和手机上从首次打开开始验证完整体验、键盘和触控操作以及音频播放与混音，一次交付经过验证的版本，并按需迭代至指定的 Council 评分 |
+| `website-study` | 在笔记本电脑上从首次打开开始验证完整体验、鼠标、触控板和键盘操作以及音频播放与混音，一次交付经过验证的版本，并按需迭代至指定的 Council 评分 |
 | `x-search` | 通过已配置的 SocialData 账号搜索公开 X 帖子 |
 
 ## 自动化专用技能
