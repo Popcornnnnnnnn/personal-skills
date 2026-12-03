@@ -27,7 +27,6 @@ flowchart LR
 | `mac-app-replacement` | Replace apps and verify cleanup of confirmed obsolete copies |
 | `notes` | Keep a complete canonical source article and preserve human judgment |
 | `notion-writing` | Write and file in Notion, and verify authorized whole-page trash or restore |
-| `project-audit` | Review a whole project for defects and propose evidence-backed fixes |
 | `shop-search` | Search JD, Taobao/Tmall, Xianyu, and SMZDM in parallel via `shop-research-mcp` and BrowserOS neo with top-N SKU verification |
 | `social-publish` | Prepare truthful platform-specific launch packages and a pre-publish Notion review gate |
 | `telegram-digest` | Export Telegram group/channel transcripts and shared images read-only via `tdl` for cited key-point digests |

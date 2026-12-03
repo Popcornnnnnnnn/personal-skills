@@ -27,7 +27,6 @@ flowchart LR
 | `mac-app-replacement` | 替换应用并核验已确认废弃副本的清理情况 |
 | `notes` | 保留完整的规范源文章与人工判断 |
 | `notion-writing` | 编写和归档 Notion 文档，并核验经授权的整页移入回收站或恢复操作 |
-| `project-audit` | 对整个项目进行缺陷审计并提出有证据支撑的修复方案 |
 | `shop-search` | 通过 `shop-research-mcp` 与 BrowserOS neo 并行搜索京东、淘宝/天猫、闲鱼与什么值得买，并支持头部商品 SKU 核验 |
 | `social-publish` | 准备如实的各平台发布物料与发布前 Notion 审核门控 |
 | `telegram-digest` | 通过 `tdl` 只读导出 Telegram 群组/频道消息与图片截图，用于提炼带引用的要点摘要 |
