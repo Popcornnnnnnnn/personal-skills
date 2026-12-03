@@ -320,16 +320,17 @@ makeSlide("CHAPTER TWO: APPLE VISION", "{img2}")
             self.assertIn("APPLE VISION", all_text)
 
             # Verify reading_receipt passes legacy state.py's EXACT validate_reading() function!
-            legacy_scripts = Path.home() / ".cc-switch/skills/saved-content-review/scripts"
-            if (legacy_scripts / "state.py").is_file():
-                sys.path.insert(0, str(legacy_scripts))
-                import state as legacy_state  # type: ignore
+            legacy_scripts = ROOT.parent / "saved-content-review/scripts"
+            sys.path.insert(0, str(legacy_scripts))
+            try:
+                import state as legacy_state
 
-                ok = legacy_state.validate_reading(
+                self.assertTrue(legacy_state.validate_reading(
                     {"key": "douyin:9999999999999999999", "reading_receipt": str(rcpt_path)},
                     required=True,
-                )
-                self.assertTrue(ok)
+                ))
+            finally:
+                sys.path.remove(str(legacy_scripts))
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
