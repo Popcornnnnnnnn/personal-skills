@@ -23,7 +23,7 @@ flowchart LR
 | `english-learning` | Teach related vocabulary and file daily English reviews in Notion |
 | `google-flow` | Drive Google Flow and Google Flow Music in BrowserOS neo with login, credit, download, and local depth-map prep checks |
 | `iphone-wireless` | Drive a physical iPhone over Wi-Fi via `iphone-wireless`, local Appium, and `wdio-mcp` |
-| `learn` | Propose evidence-backed lessons and separate saving from rule application |
+| `learn` | Capture lessons into rules, skills, or concise notes with a fast diff-first flow and an optional deep review mode |
 | `linkget` | Use the installed CLI's help to choose a command, verify the result, and report recurring problems. |
 | `mac-app-replacement` | Replace apps and verify cleanup of confirmed obsolete copies |
 | `notes` | Keep a complete canonical source article and preserve human judgment |

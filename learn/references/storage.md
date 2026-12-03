@@ -1,4 +1,6 @@
-# Local evidence and publication contract
+# Local evidence and publication contract (Optional Structured Archive)
+
+> Optional: used only when persisting into a structured local archive or running a deep multi-session review. Everyday `Record` captures edit the approved rule, skill, or note directly without creating archive files.
 
 Use a private local store selected by the user. The author's default is `~/.local/share/workflow-notes`; actual Notion destinations and owner context stay in the local profile. The store is not uploaded or synchronized by this package.
 

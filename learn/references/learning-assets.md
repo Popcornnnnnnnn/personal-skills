@@ -2,15 +2,16 @@
 
 | Outcome | Use when | Proposed result |
 | --- | --- | --- |
-| Case | A concrete episode, correction, blocker or result needs a traceable record | Concise case plus separate evidence; causes may be unknown |
-| Knowledge note | A useful explanation, discovery, decision rationale or tradeoff is reusable without prescribing behavior | Neutral scoped learning note; no automatic Good practice label |
-| Rule candidate | A short supported constraint, stable preference or invariant should influence future behavior | Prefer a targeted change to an appropriate existing rule; state project/directory/global scope |
-| Skill candidate | A reusable multistep workflow has clear triggers, inputs, outputs and acceptance | Prefer updating a matching skill; otherwise propose a narrowly named new skill |
+| **Rule** | A short supported constraint, stable preference, or invariant should guide future sessions | Targeted edit to the appropriate existing project or global rule file; state scope explicitly |
+| **Skill** | A reusable multi-step workflow has clear triggers, inputs, outputs, and verification | Targeted update to a matching skill, or a narrowly named new skill |
+| **Note / Case** | A useful explanation, tradeoff, or concrete incident/blocker is worth keeping without prescribing behavior | Concise neutral note or traceable case; causes may stay undetermined and no automatic `Good practice` label is added |
 
-Search the relevant existing assets before recommending creation. Explain whether the lesson is new, an edge case of an existing asset, conflicting with one, or only a local case. Preserve the user's existing writing/filing conventions. A single event may justify a case without a universal rule; repetition alone does not prove a root cause or justify a new skill.
+## Scoping and reuse rules
 
-A skill recommendation describes when it should run, what it should do, required tools/context, boundaries and how to verify its output. A concrete application proposal stages its actual files and diff. Do not create or install it in a discoverable skill location until that action is explicitly approved. Use the skill-creation workflow available in the execution environment when appropriate, without assuming another harness has Codex-specific tools.
+- Search existing rules and skills before proposing anything new. State whether the lesson is new, an edge case of an existing asset, or conflicting with one.
+- Keep project-specific conventions inside that project's rule file; promote to global rules only when the constraint applies across repositories.
+- Respect the active host and repository conventions (for example, a centralized rule-sync repo or skill manager) rather than hardcoding another harness's config paths.
+- A single incident may justify a note or case without warranting a global rule or a new skill.
+- When proposing a rule or skill change, show the exact text or diff and target file before editing.
 
-For rule or skill changes inspect the real host conventions and current files. Do not hardcode Antigravity paths or RPC/UI mechanisms for another harness. Shared configuration changes retain the applicable fresh-read, backup, concurrency and validation procedure. If the approved baseline changed, reconcile before applying rather than overwriting it.
-
-The workflow draws on Google's [learn command documentation](https://antigravity.google/docs/commands/learn): distill, classify, prefer an existing asset, propose, and apply only within real human approval. This implementation also supports neutral knowledge and unresolved cases. Owner-specific assignments and historical exceptions are local configuration.
+Inspired by Google Antigravity's [learn command](https://antigravity.google/docs/commands/learn) (distill, classify, prefer existing assets, propose before writing), extended for cross-harness rule/skill setups plus optional neutral notes and deep reviews.

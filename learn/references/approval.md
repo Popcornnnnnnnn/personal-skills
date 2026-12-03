@@ -1,6 +1,8 @@
-# Proposal, approval and persistence
+# Proposal, approval and persistence (Deep Audit / Structured Archive)
 
-## New capture, in either mode
+> Applies to opt-in structured archive records and authorized historical backfills. Everyday fast `Record` captures use the lightweight chat diff-and-approval flow in [SKILL.md](../SKILL.md) without JSON staging or SHA-256 approval files.
+
+## New capture, in structured archive mode
 
 Invocation authorizes investigation and preparation of a concrete proposal, not formal learning writes. Before approval, use proposals/<proposal-id>/, or the explicitly assigned worker’s pending work area, for draft content and sanitized evidence. These files are unapproved staging: exclude them from canonical indexes, pattern counts, future active instructions and Notion. Do not append a canonical case revision or canonical evidence object first and merely hide it from the reader.
 
