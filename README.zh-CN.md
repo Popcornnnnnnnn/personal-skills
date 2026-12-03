@@ -11,7 +11,7 @@ flowchart LR
     B["本地私有配置 (~/.config/personal-skills/profiles/)"] -->|"按需加载"| C
 ```
 
-## 技能列表（23 个技能包）
+## 技能列表（24 个技能包）
 
 | 技能 | 方法 |
 | --- | --- |
@@ -21,6 +21,7 @@ flowchart LR
 | `delivery` | 选择直接推送或通过 PR 交付，并完成验证、处理评审发现与结果核验 |
 | `doubao-search` | 查询飞书企业知识并标注来源核验情况 |
 | `english-learning` | 讲解关联词汇并将每日英语复习归档到 Notion |
+| `favorites-engine` | 面向每日收藏处理的高速确定性插件/CLI/MCP 引擎：SQLite WAL 账本、零 LLM 空列表快通道、BrowserOS neo 持久助手、4fps Apple Vision OCR 与 Notion REST 直写回读 |
 | `google-flow` | 通过 BrowserOS neo 驱动 Google Flow 与 Google Flow Music，并校验登录、额度、下载及本地深度图预处理结果 |
 | `iphone-wireless` | 通过 `iphone-wireless`、本地 Appium 与 `wdio-mcp` 无线控制真机 iPhone |
 | `learn` | 默认通过轻量 diff 提案将经验教训沉淀为规则、技能或笔记，并支持按需开启深度证据复盘 |

@@ -11,7 +11,7 @@ flowchart LR
     B["Private Local Profile (~/.config/personal-skills/profiles/)"] -->|"Loaded on Demand"| C
 ```
 
-## Skills (23 Packages)
+## Skills (24 Packages)
 
 | Skill | Method |
 | --- | --- |
@@ -21,6 +21,7 @@ flowchart LR
 | `delivery` | Choose a direct push or PR, then validate, handle review findings, and verify delivery |
 | `doubao-search` | Query Feishu enterprise knowledge and qualify source verification |
 | `english-learning` | Teach related vocabulary and file daily English reviews in Notion |
+| `favorites-engine` | High-speed deterministic plugin/CLI/MCP engine for Daily Favorites Processing: SQLite WAL ledger, Zero-LLM empty gate, BrowserOS neo Saved Helpers, 4fps Apple Vision OCR, and direct Notion REST publishing |
 | `google-flow` | Drive Google Flow and Google Flow Music in BrowserOS neo with login, credit, download, and local depth-map prep checks |
 | `iphone-wireless` | Drive a physical iPhone over Wi-Fi via `iphone-wireless`, local Appium, and `wdio-mcp` |
 | `learn` | Capture lessons into rules, skills, or concise notes with a fast diff-first flow and an optional deep review mode |
