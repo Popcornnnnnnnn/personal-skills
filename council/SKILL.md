@@ -35,6 +35,8 @@ Use the requested round limit or three rounds total. Stop sooner if feedback rep
 
 ## Optional closing joke
 
-After the final round, if all voting reviews are in and sharing them with Antigravity is authorized, give them to `gemini-4-hydrogen` with `thought_level=high` when available. Ask for one short, playful joke about a concrete finding, disagreement, or pattern in the reviews. Aim it at the work. Ask Gemini to return `SKIP` if nothing is worth a joke.
+After the final round, if all voting reviews are in and sharing them with Antigravity is authorized, give them to `gemini-4-hydrogen` with `thought_level=high` when available.
+
+> Write one dry joke in 15 words or fewer. Pick one concrete oddity in the reviews and give it an unexpected comparison or a bit of wordplay. Put the punchline last. Aim at the work. Skip scores, recap, and preamble. Return only the joke, or `SKIP` if nothing lands on its own.
 
 Include a grounded joke under `GEMINI_FLUB` in the final reply only if it is worth sharing. Otherwise omit the heading. Gemini's joke has no effect on voting or pass criteria.
