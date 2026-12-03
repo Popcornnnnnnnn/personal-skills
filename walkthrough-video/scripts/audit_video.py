@@ -5,7 +5,7 @@ Checks:
   1. FFprobe video/audio/subtitle/chapter contract (1080p30 H.264, stereo AAC,
      single soft mov_text track when expected, exact chapters, zero mux errors).
   2. Broadcast SRT caption linter (<=2 lines, <=42 chars/line, <=84 chars/cue,
-     1.0-6.5s cue duration, <=21 cps, no spelled-out numeral leaks, no tiny
+     1.0-6.5s cue duration, <=20 cps, no spelled-out numeral leaks, no tiny
      mid-clause flicker gaps).
   3. 1-fps pixel-diff living-motion audit (static_seconds_pct <= 35%,
      longest_static_streak_s <= 4s, plus exact static-streak timestamps).
@@ -13,10 +13,12 @@ Checks:
   5. EBU R128 integrated loudness (-19.0 to -16.0 LUFS) and true peak (<= -1.0 dBTP).
   6. Optional numeric-token grounding check against a source Markdown document.
   7. Visual inspection sheets: 18-frame desktop sheet + 9-frame 390px phone sheet
-     with a realistic 2-line caption overlay in the bottom 220px zone.
+     with a realistic 2-line caption overlay in the bottom 220px zone, plus
+     optional chapter handoffs (`handoffs.jpg`) and custom `--spotcheck` sheet
+     (`spotcheck.jpg`).
 
 Run with:
-  uv run --with pillow --with numpy python3 scripts/audit_video.py <video.mp4> --out-dir <dir> [--source <brief.md>] [--expect-soft-cc] [--strict]
+  uv run --with pillow --with numpy python3 scripts/audit_video.py <video.mp4> --out-dir <dir> [--source <brief.md>] [--expect-soft-cc] [--spotcheck label=12.5,94.0] [--strict]
 """
 
 from __future__ import annotations
@@ -223,6 +225,7 @@ def lint_srt(cues: list[dict[str, Any]]) -> dict[str, Any]:
     max_cue_chars = 0
     max_dur = 0.0
     max_cps = 0.0
+    under_1_0s: list[int] = []
     over_6_5s: list[int] = []
     over_42_line: list[int] = []
     over_2_lines: list[int] = []
@@ -250,12 +253,14 @@ def lint_srt(cues: list[dict[str, Any]]) -> dict[str, Any]:
             sp = has_atomic_split(lines[0], lines[1])
             if sp:
                 atomic_splits.append({"cue": cue["index"], "kind": "intra-cue", "detail": sp})
+        if dur < 1.0:
+            under_1_0s.append(cue["index"])
         if dur > 6.5:
             over_6_5s.append(cue["index"])
         if dur > 7.5:
             issues.append(f"cue {cue['index']} lasts {dur:.2f}s (> 7.5s hard limit)")
-        if cps > 22.0 and len(text) > 18:
-            warnings.append(f"cue {cue['index']} fast reading speed ({cps:.1f} cps)")
+        if cps > 20.0:
+            warnings.append(f"cue {cue['index']} fast reading speed ({cps:.1f} cps > 20.0 cps)")
         m = SPOKEN_NUMERAL_LEAKS.search(text)
         if m:
             spoken_leaks.append({"cue": cue["index"], "match": m.group(0), "text": text})
@@ -280,6 +285,8 @@ def lint_srt(cues: list[dict[str, Any]]) -> dict[str, Any]:
         warnings.append(f"{len(over_42_line)} cue(s) exceed 42 chars/line (max {max_line_len}): {over_42_line[:8]}")
     if max_cue_chars > 90:
         issues.append(f"max subtitle cue length is {max_cue_chars} chars (> 90 hard limit)")
+    if under_1_0s:
+        warnings.append(f"{len(under_1_0s)} cue(s) shorter than 1.0s: {under_1_0s[:8]}")
     if over_6_5s:
         warnings.append(f"{len(over_6_5s)} cue(s) exceed 6.5s: {over_6_5s[:8]}")
     if spoken_leaks:
@@ -299,6 +306,7 @@ def lint_srt(cues: list[dict[str, Any]]) -> dict[str, Any]:
         "max_cue_duration_s": round(max_dur, 2),
         "max_cps": round(max_cps, 1),
         "cues_over_42_chars": len(over_42_line),
+        "cues_under_1_0s": len(under_1_0s),
         "cues_over_6_5s": len(over_6_5s),
         "cues_over_2_lines": len(over_2_lines),
         "spoken_numeral_leaks": spoken_leaks,
@@ -338,10 +346,10 @@ def audit_loudness(video: Path) -> dict[str, Any]:
     issues: list[str] = []
     if integrated is None:
         issues.append("could not measure EBU R128 integrated loudness")
-    elif integrated < -20.5 or integrated > -15.0:
-        issues.append(f"integrated loudness {integrated:.1f} LUFS outside [-20.5, -15.0] band (target -18)")
-    if true_peak is not None and true_peak > -0.5:
-        issues.append(f"true peak {true_peak:.1f} dBFS exceeds -0.5 dBTP ceiling")
+    elif integrated < -19.0 or integrated > -16.0:
+        issues.append(f"integrated loudness {integrated:.1f} LUFS outside [-19.0, -16.0] band (target -18 to -16)")
+    if true_peak is not None and true_peak > -1.0:
+        issues.append(f"true peak {true_peak:.1f} dBFS exceeds -1.0 dBTP ceiling")
 
     return {
         "integrated_lufs": integrated,
@@ -515,19 +523,47 @@ def build_sheets_and_safezone(video: Path, duration_s: float, out_dir: Path) -> 
     }
 
 
-def build_handoffs_sheet(video: Path, chapters: list[dict[str, Any]], out_dir: Path) -> str | None:
-    if not chapters:
+def parse_spotcheck_spec(spec: str, duration_s: float) -> list[tuple[str, float]]:
+    if not spec or not spec.strip():
+        raise ValueError("--spotcheck requires at least one timestamp (seconds or label=seconds)")
+    entries: list[tuple[str, float]] = []
+    for raw_item in spec.split(","):
+        item = raw_item.strip()
+        if not item:
+            raise ValueError(f"empty entry in --spotcheck spec: {spec!r}")
+        if "=" in item:
+            label, raw_ts = item.split("=", 1)
+            label = label.strip()
+            if not label:
+                raise ValueError(f"empty label in --spotcheck entry: {item!r}")
+        else:
+            label, raw_ts = f"S{len(entries) + 1:02d}", item
+        try:
+            ts = float(raw_ts.strip())
+        except ValueError as exc:
+            raise ValueError(f"invalid timestamp in --spotcheck entry {item!r}") from exc
+        if not math.isfinite(ts):
+            raise ValueError(f"non-finite timestamp in --spotcheck entry {item!r}")
+        if ts < 0.0 or ts > duration_s:
+            raise ValueError(
+                f"timestamp {ts:.2f}s in --spotcheck entry {item!r} is outside [0.00, {duration_s:.2f}]"
+            )
+        entries.append((label, round(ts, 2)))
+    return entries
+
+
+def build_labeled_sheet(video: Path, items: list[tuple[str, float]], out_path: Path) -> str | None:
+    if not items:
         return None
-    n = len(chapters)
+    n = len(items)
     cols = 3
     rows = math.ceil(n / cols)
     tw, th = 640, 360
     sheet = Image.new("RGB", (tw * cols, th * rows), (12, 14, 18))
     draw = ImageDraw.Draw(sheet)
-    with tempfile.TemporaryDirectory(prefix="audit-handoffs-") as td:
-        for i, ch in enumerate(chapters):
-            t = round(ch["start_s"] + (0.75 if ch["start_s"] > 0 else 2.5), 2)
-            fp = Path(td) / f"h_{i:02d}.png"
+    with tempfile.TemporaryDirectory(prefix="audit-labeled-") as td:
+        for i, (tag, t) in enumerate(items):
+            fp = Path(td) / f"item_{i:02d}.png"
             run_cmd(
                 [
                     "ffmpeg",
@@ -547,10 +583,26 @@ def build_handoffs_sheet(video: Path, chapters: list[dict[str, Any]], out_dir: P
             im = Image.open(fp).convert("RGB").resize((tw, th), Image.Resampling.LANCZOS)
             sheet.paste(im, (c * tw, r * th))
             draw.rectangle([c * tw + 8, r * th + 8, c * tw + 290, r * th + 32], fill=(0, 0, 0))
-            draw.text((c * tw + 14, r * th + 13), f"Ch{i+1:02d} {t:05.1f}s - {ch['title'][:24]}", fill=(240, 244, 248))
-    out_path = out_dir / "handoffs.jpg"
+            draw.text((c * tw + 14, r * th + 13), tag[:40], fill=(240, 244, 248))
     sheet.save(out_path, quality=88)
     return str(out_path)
+
+
+def build_handoffs_sheet(video: Path, chapters: list[dict[str, Any]], out_dir: Path) -> str | None:
+    if not chapters:
+        return None
+    items = []
+    for i, ch in enumerate(chapters):
+        t = round(ch["start_s"] + (0.75 if ch["start_s"] > 0 else 2.5), 2)
+        items.append((f"Ch{i+1:02d} {t:05.1f}s - {ch['title'][:24]}", t))
+    return build_labeled_sheet(video, items, out_dir / "handoffs.jpg")
+
+
+def build_spotcheck_sheet(video: Path, entries: list[tuple[str, float]], out_dir: Path) -> str | None:
+    if not entries:
+        return None
+    items = [(f"{label[:22]} {ts:05.1f}s", ts) for label, ts in entries]
+    return build_labeled_sheet(video, items, out_dir / "spotcheck.jpg")
 
 
 def extract_numeric_tokens(text: str) -> set[str]:
@@ -589,6 +641,7 @@ def main() -> int:
     parser.add_argument("--srt", type=Path, default=None, help="Optional SRT path (else extracts embedded mov_text)")
     parser.add_argument("--source", type=Path, default=None, help="Optional source Markdown for numeric grounding check")
     parser.add_argument("--expect-soft-cc", action="store_true", help="Require 1 soft mov_text subtitle stream")
+    parser.add_argument("--spotcheck", type=str, default=None, help="Comma-separated seconds or label=seconds to render spotcheck.jpg")
     parser.add_argument("--strict", action="store_true", help="Exit non-zero if any hard gate issue is found")
     args = parser.parse_args()
 
@@ -598,6 +651,13 @@ def main() -> int:
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     probe = audit_ffprobe(args.video, expect_soft_cc=args.expect_soft_cc)
+    spotcheck_entries: list[tuple[str, float]] = []
+    if args.spotcheck is not None:
+        try:
+            spotcheck_entries = parse_spotcheck_spec(args.spotcheck, probe["duration_s"])
+        except ValueError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
     (args.out_dir / "ffprobe.json").write_text(json.dumps(probe["raw"], indent=2), encoding="utf-8")
 
     out_srt = args.out_dir / "subtitles.srt"
@@ -610,6 +670,9 @@ def main() -> int:
     handoffs_path = build_handoffs_sheet(args.video, probe["chapters"], args.out_dir)
     if handoffs_path:
         visuals["handoffs_sheet"] = handoffs_path
+    spotcheck_path = build_spotcheck_sheet(args.video, spotcheck_entries, args.out_dir)
+    if spotcheck_path:
+        visuals["spotcheck_sheet"] = spotcheck_path
     grounding = check_source_grounding(cues, args.source)
     outro_tail_s = round(probe["duration_s"] - cues[-1]["end"], 2) if cues else 0.0
     if cues and outro_tail_s < 1.4:
@@ -657,6 +720,8 @@ def main() -> int:
             "hard_issues": all_issues,
             "desktop_sheet": visuals["desktop_sheet"],
             "phone_sheet": visuals["phone_sheet"],
+            **({"handoffs_sheet": visuals["handoffs_sheet"]} if "handoffs_sheet" in visuals else {}),
+            **({"spotcheck_sheet": visuals["spotcheck_sheet"]} if "spotcheck_sheet" in visuals else {}),
         },
         indent=2,
     ))
