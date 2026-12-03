@@ -9,7 +9,7 @@ Drive **Google Flow** (`https://flow.google.com/`) for AI video, images, storybo
 
 ## Routing and account safety
 
-- Follow `agent-browser` and `browseros-neo`: operate inside **BrowserOS neo** using the user's authenticated profile in a task-owned tab (`tabs` action `"new"` or `browser.open(...)`).
+- Follow `browseros-neo`: operate inside **BrowserOS neo** using the user's authenticated profile in a task-owned tab (`tabs` action `"new"` or `browser.open(...)`).
 - Never install or invoke unofficial Playwright/CDP scraper MCPs that automate consumer Google logins via `navigator.webdriver` workarounds, and never export cookies, credentials, or session storage.
 - Never change billing, upgrade/cancel subscriptions, enable marketing/research opt-ins, or publish creations publicly unless the user explicitly asks.
 

@@ -4,7 +4,7 @@ Verify the intended live account and selected collection/folders before any scan
 
 ## Xiaohongshu
 
-Use the existing login in BrowserOS neo. Confirm the intended profile and active Favorites tab before collection. Follow `agent-browser` for browser selection and task-tab cleanup.
+Use the existing login in BrowserOS neo. Confirm the intended profile and active Favorites tab before collection. Follow the shared browser rules and `browseros-neo` for browser selection and task-tab cleanup.
 
 Enumerate virtualized cards and available pages. Deduplicate stable note IDs and record the displayed total, accessible unique count, pagination endpoint, and inaccessible records separately. The endpoint does not explain a count gap. Keep canonical note URLs in the inventory and any required access parameters in scoped execution evidence.
 

@@ -11,12 +11,11 @@ flowchart LR
     B["Private Local Profile (~/.config/personal-skills/profiles/)"] -->|"Loaded on Demand"| C
 ```
 
-## Skills (24 Packages)
+## Skills
 
 | Skill | Method |
 | --- | --- |
-| `agent-auth` | Automate SMS/email OTPs, desktop WeChat quick-login, Keychain TOTP, and Chrome-to-iPhone QR logins under 3-tier guardrails |
-| `agent-browser` | Choose direct reading or Neo; preserve login and task-tab boundaries |
+| `agent-reach` | Route public-source research through native search, Agent Reach, or BrowserOS neo as needed |
 | `council` | Get independent perspectives on demand, with optional scoring, a usability guide, and a closing joke when the reviews inspire one |
 | `delivery` | Choose a direct push or PR, then validate, handle review findings, and verify delivery |
 | `google-flow` | Drive Google Flow and Google Flow Music in BrowserOS neo with login, credit, download, and local depth-map prep checks |
