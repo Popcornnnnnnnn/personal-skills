@@ -1,52 +1,92 @@
 #!/usr/bin/env python3
-"""Run the two local product-search backends without starting an MCP server."""
+"""Unified domestic shopping CLI wrapper delegating to shop-research-mcp (BrowserOS neo)."""
 
-import argparse
+from __future__ import annotations
+
 import json
 import os
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 
-# Ensure execution in dedicated python environment containing cn_scraper_mcp
-settings_path = Path.home() / '.config/personal-skills/settings.json'
-SETTINGS = json.loads(settings_path.read_text()).get('shop_search', {}) if settings_path.exists() else {}
-VENV_PYTHON = os.environ.get('PERSONAL_SKILLS_SHOP_PYTHON', SETTINGS.get('python', ''))
-if sys.executable != VENV_PYTHON and os.path.exists(VENV_PYTHON):
+SINGLE_PLATFORMS = {"jd", "taobao", "tmall", "xianyu", "goofish", "smzdm", "all"}
+SUBCOMMANDS = {"search", "detail", "reviews", "status", "resume"}
+
+
+def _load_settings() -> dict:
+    settings_path = Path.home() / ".config/personal-skills/settings.json"
+    if not settings_path.is_file():
+        return {}
     try:
-        import cn_scraper_mcp
-    except ImportError:
-        os.execv(VENV_PYTHON, [VENV_PYTHON, os.path.abspath(__file__)] + sys.argv[1:])
+        data = json.loads(settings_path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    shop_cfg = data.get("shop_search")
+    return shop_cfg if isinstance(shop_cfg, dict) else {}
 
 
+def resolve_shop_research_bin() -> str | None:
+    """Resolve an explicitly configured or PATH-installed shop-research executable."""
+    candidates: list[str] = []
+    env_bin = os.environ.get("SHOP_RESEARCH_BIN", "").strip()
+    if env_bin:
+        candidates.append(env_bin)
 
-def main():
-    parser = argparse.ArgumentParser(description="Search JD or Taobao product listings")
-    parser.add_argument("platform", choices=("jd", "taobao"))
-    parser.add_argument("keyword")
-    parser.add_argument("--limit", type=int, default=10)
-    args = parser.parse_args()
+    cfg = _load_settings()
+    cfg_bin = str(cfg.get("shop_research_bin") or "").strip()
+    if cfg_bin:
+        candidates.append(cfg_bin)
 
-    try:
-        from cn_scraper_mcp.validation import validate_keyword, validate_limit
-        keyword = validate_keyword(args.keyword)
-        limit = validate_limit(args.limit)
-        if args.platform == "jd":
-            bridge = SETTINGS.get('jd_client_dir')
-            if not bridge or not (Path(bridge).expanduser() / 'client.py').is_file():
-                raise RuntimeError('Configure an existing JD bridge before using the explicit legacy route')
-            sys.path.insert(0, str(Path(bridge).expanduser()))
-            from client import search
+    which_bin = shutil.which("shop-research")
+    if which_bin:
+        candidates.append(which_bin)
 
-            result = search(keyword, limit)
-        else:
-            from cn_scraper_mcp.engines.taobao import TaobaoEngine
+    for raw in candidates:
+        p = Path(raw).expanduser()
+        if p.is_file() and os.access(p, os.X_OK):
+            return str(p)
+    return None
 
-            result = TaobaoEngine().search(keyword, limit=limit)
-        print(json.dumps(result, ensure_ascii=False))
-    except Exception as exc:
-        print(json.dumps({"platform": args.platform, "error": "Search backend unavailable or failed (" + type(exc).__name__ + "); inspect the configured backend privately"}, ensure_ascii=False))
+
+def translate_argv(argv: list[str]) -> list[str]:
+    """Translate shorthand `<platform> <keyword> [flags]` into `shop-research` CLI args."""
+    if not argv or argv[0] in ("-h", "--help"):
+        return ["--help"]
+    first = argv[0].lower()
+    if first in SUBCOMMANDS:
+        return [first, *argv[1:]]
+    if first in SINGLE_PLATFORMS:
+        if len(argv) < 2:
+            return ["search", "--help"]
+        keyword = argv[1]
+        rest = argv[2:]
+        return ["search", keyword, "--platforms", first, *rest]
+    return argv
+
+
+def main(argv: list[str] | None = None) -> int:
+    raw_args = list(sys.argv[1:] if argv is None else argv)
+    bin_path = resolve_shop_research_bin()
+    if not bin_path:
+        print(
+            json.dumps(
+                {
+                    "status": "error",
+                    "error": (
+                        "shop-research CLI is not configured. Install shop-research-mcp and set "
+                        "shop_search.shop_research_bin in ~/.config/personal-skills/settings.json "
+                        "or SHOP_RESEARCH_BIN."
+                    ),
+                },
+                ensure_ascii=False,
+            )
+        )
         return 1
-    return 0
+
+    cmd = [bin_path, *translate_argv(raw_args)]
+    proc = subprocess.run(cmd)
+    return proc.returncode
 
 
 if __name__ == "__main__":

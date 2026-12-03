@@ -1,20 +1,62 @@
 ---
 name: shop-search
-description: "Search JD and Taobao/Tmall using the author's Neo-first browser preference and an explicitly configured signed-search backend; report prices as observed leads."
+description: "Fast unified product search and SKU price verification across Chinese domestic platforms (JD, Taobao/Tmall, Xianyu/Goofish, and SMZDM) via shop-research-mcp and BrowserOS neo. Use for comparing prices, checking deals/subsidies, and verifying exact SKUs without adding to cart or purchasing."
 ---
 
-# JD and Taobao search
+# Domestic Shopping Search (JD, Taobao/Tmall, Xianyu, SMZDM)
 
-Search only the named platform, or both when comparison is requested without a platform choice. This is a search workflow; do not add items to a cart or purchase. Treat observed prices as leads to verify on the linked product page before a purchase decision.
+Read-only shopping research across Chinese domestic platforms powered by `shop-research-mcp` over BrowserOS neo. Never add items to a cart, start checkout, or bypass a login/CAPTCHA challenge.
 
-For JD, follow `agent-browser`, using BrowserOS neo by default. Read rendered search results and return product names, displayed prices and source links. Report login/verification or incomplete coverage honestly. Do not silently change browser profiles.
+## Entrypoints
 
-Taobao/Tmall can use the optional `scripts/search.py` adapter when `cn_scraper_mcp` and its legitimate signed-in backend are configured. Run it with the configured Python interpreter, for example `python3 scripts/search.py taobao "关键词" --limit 10`. The adapter validates query/limit and prints JSON; it does not export or import cookies.
+Use the `shop-research` MCP tools directly when available (`search_products`, `get_product_detail`, `get_product_reviews`, `compare_products`, `runtime_status`, `resume_collection`), or run the bundled CLI wrapper `scripts/search.py` (which delegates to the configured `shop-research` binary):
 
-The author's optional legacy JD adapter requires an explicitly configured existing bridge and an explicit request to use it. Its installation location comes from local settings; absence is an error rather than permission to start a browser bridge, extract credentials or install a backend. Browser operations continue to follow the current browser choice.
+```sh
+# 1. Check Neo endpoint & risk-latch status
+python3 scripts/search.py status
 
-Inspect the configured backend before relying on its coverage. A backend error or suspicious price must remain visible in the result. Installation, login changes, opening individual product pages beyond the requested scope and purchases are separate actions.
+# 2. Fast parallel search across all domestic platforms + top-N exact SKU check
+python3 scripts/search.py search "WD SN850X 4TB" \
+  --platforms jd,taobao,xianyu,smzdm \
+  --min-price 1000 \
+  --exclude 硬盘盒,散热片,马甲 \
+  --limit 8 \
+  --verify-top 3 \
+  --sku-filter 4TB
+
+# 3. Inspect one product's exact SKU matrix, promo/subsidy notes, and reviews
+python3 scripts/search.py detail "https://item.jd.com/100012345678.html" --sku-filter 4TB
+
+# 4. Single-platform shorthand
+python3 scripts/search.py jd "SN850X 4TB" --limit 10
+
+# 5. Clear risk latch only after the user resolves login/CAPTCHA in BrowserOS neo
+python3 scripts/search.py resume
+```
+
+## Recommended 4-Step Research Flow
+
+1. **Choose platforms deliberately:**
+   - Default to all four (`jd,taobao,xianyu,smzdm`) when comparing domestic prices broadly, or only the platform(s) the user named.
+   - `smzdm` surfaces recent after-coupon deal leads, historical-low context, and Pinduoduo/subsidy pointers without scraping hostile app-only walls.
+   - `xianyu` gives the live secondary-market floor.
+2. **Search with concrete model queries and anti-noise filters:**
+   - Prefer specific candidate model names over vague category terms (for example, `SN850X 4TB` and `NM790 4TB` rather than only `4TB SSD`).
+   - Set `--min-price` to filter out bait accessories (cables, empty enclosures, heatsinks) and pass `--exclude` for irrelevant variants.
+3. **Verify exact SKUs on top finalists before quoting final prices:**
+   - Search-card prices on JD and Taobao/Tmall often show the cheapest SKU in a multi-variant listing and omit checkout subsidies.
+   - Use `--verify-top 2..5` with `--sku-filter` (or `detail` on the top 2–5 finalists) to confirm the exact variant price, stock status, and visible subsidy/coupon notes (national subsidy, 10-Billion Subsidy, PLUS/88VIP, store vouchers).
+4. **Report a scannable comparison with honest coverage:**
+   - Show: **Model / Verified SKU · Platform & Store Tier · Price (+ Promo/Subsidy Note) · Freshness · Direct Link**.
+   - Distinguish search-card leads from verified SKU prices.
+   - If a platform trips `RiskBlockedError` (login wall or CAPTCHA), stop retrying that platform, report the exact retained Neo tab/blocker honestly, present any partial results from unaffected platforms, and only run `resume` after the user clears the challenge in BrowserOS neo.
+
+## Safety & Credential Boundaries
+
+- All browser access goes through the configured BrowserOS neo loopback MCP endpoint; never silently switch to daily Chrome, extract cookies, or revive legacy scraping bridges unless the user explicitly asks.
+- Never attempt to solve or bypass a CAPTCHA, verification slider, or login gate.
+- Keep detail verification bounded (at most 5 finalists per search unless the user asks for deeper comparison).
 
 ## Local owner context
 
-If `~/.config/personal-skills/profiles/shop-search/SKILL.md` exists, read it once for this task's private destinations, environment and established constraints. Keep that profile local. Verify changing facts live; a saved profile does not grant new access or authorize an unrelated action. Without a configured profile, resolve the required inputs from the current request and authorized tools; never invent the author's account or destination.
+If `~/.config/personal-skills/profiles/shop-search/SKILL.md` exists, read it once for this task's private destinations, environment, and local constraints. Keep that profile local and never copy private paths or identifiers into public skill files.

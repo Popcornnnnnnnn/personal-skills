@@ -17,7 +17,7 @@ Each harness discovers skills from its own user and project locations. Many also
 | --- | --- |
 | `voice_memo_notion` | Official `origin`; `keychain_account` for Keychain use; optional `keychain_service` and a checked price estimate |
 | `saved_content_review.accounts` | Intended `xhs`, `douyin`, and `bilibili` account identities |
-| `shop_search` | Optional `python` interpreter and existing `jd_client_dir` |
+| `shop_search` | Configured `shop_research_bin` (pointing to `shop-research-mcp`'s `shop-research` CLI) and optional `neo_url` |
 
 ## Per-Skill External Dependencies
 
@@ -26,7 +26,7 @@ Each harness discovers skills from its own user and project locations. Many also
 - **`iphone-wireless`:** Requires macOS with full Xcode, a pre-signed WebDriverAgent runner with Wi-Fi debugging enabled ("Connect via network" in Xcode), `appium` (`xcuitest` driver), `@wdio/mcp`, and `~/.local/bin/iphone-wireless`.
 - **`linkget`:** Requires the local `linkget` CLI (`brew install Popcornnnnnnnn/tap/linkget`) and its runtime tools (`gallery-dl`, `yt-dlp`, `ffmpeg`, `exiftool`, `deno`); full X Articles also require saved `x.com` sessions (`linkget auth x`) or an authenticated BrowserOS neo / Chrome reader.
 - **`notion-trash`:** Optional separate credentialed supplement with guarded trash/restore verification.
-- **`shop-search`:** Needs a configured `cn_scraper_mcp` runtime (or explicit legacy JD bridge); no cookies ship in this repository.
+- **`shop-search`:** Requires `shop-research-mcp` (`shop-research` CLI or MCP server) and a running **BrowserOS neo** loopback MCP connection; no cookies ship in this repository.
 - **`voice-memo-notion`:** Needs authorized audio access, Python `requests`, `ffmpeg`/`ffprobe`, and a configured transcription service (local planning vs task-authorized upload).
 - **`learn`:** Zero external dependencies for default fast capture (`Record`); optional `jsonschema` only for structured local archive validation (`Review`).
 - **`english-learning`:** Python 3 collector (`scripts/collect.py`), optional image generation, authorized Notion connector, and private destination IDs in its profile.

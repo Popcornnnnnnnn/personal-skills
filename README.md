@@ -32,7 +32,7 @@ flowchart LR
 | `notion-writing` | File readable documents while preserving identity, content, and state |
 | `project-audit` | Review a whole project for defects and propose evidence-backed fixes |
 | `saved-content-review` | Track source coverage and verified archives, with scheduled TikTok archiving and individually authorized manual TikTok cleanup |
-| `shop-search` | Search JD and Taobao through explicitly configured routes |
+| `shop-search` | Search JD, Taobao/Tmall, Xianyu, and SMZDM in parallel via `shop-research-mcp` and BrowserOS neo with top-N SKU verification |
 | `social-publish` | Prepare truthful platform-specific launch packages and a pre-publish Notion review gate |
 | `telegram-digest` | Export Telegram group/channel transcripts and shared images read-only via `tdl` for cited key-point digests |
 | `voice-memo-notion` | Preserve transcript evidence and verify saved recording notes |

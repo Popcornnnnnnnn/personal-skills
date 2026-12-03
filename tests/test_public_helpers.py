@@ -76,6 +76,25 @@ class PublicHelperTests(unittest.TestCase):
         self.assertTrue(any('machine-specific home' in item for item in errors))
         self.assertTrue(any('unresolved' in item for item in errors))
 
+    def test_shop_search_fresh_install_and_argv_translation(self):
+        module = load('shop_search_cli', 'shop-search/scripts/search.py')
+        with patch.dict(os.environ, {}, clear=True), patch.object(module.shutil, 'which', return_value=None):
+            self.assertIsNone(module.resolve_shop_research_bin())
+            buf = io.StringIO()
+            with patch.object(sys, 'stdout', buf):
+                rc = module.main(['status'])
+            self.assertEqual(rc, 1)
+            payload = json.loads(buf.getvalue())
+            self.assertEqual(payload['status'], 'error')
+        self.assertEqual(
+            module.translate_argv(['jd', 'SN850X 4TB', '--limit', '5']),
+            ['search', 'SN850X 4TB', '--platforms', 'jd', '--limit', '5'],
+        )
+        self.assertEqual(
+            module.translate_argv(['search', 'SN850X 4TB', '--platforms', 'all']),
+            ['search', 'SN850X 4TB', '--platforms', 'all'],
+        )
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -32,7 +32,7 @@ flowchart LR
 | `notion-writing` | 编写结构清晰的文档，同时保留原页面身份、内容与状态 |
 | `project-audit` | 对整个项目进行缺陷审计并提出有证据支撑的修复方案 |
 | `saved-content-review` | 记录来源覆盖率和已核验归档，支持配置收集时间及仅归档的 TikTok 收藏处理 |
-| `shop-search` | 通过明确配置的渠道搜索京东与淘宝商品 |
+| `shop-search` | 通过 `shop-research-mcp` 与 BrowserOS neo 并行搜索京东、淘宝/天猫、闲鱼与什么值得买，并支持头部商品 SKU 核验 |
 | `social-publish` | 准备如实的各平台发布物料与发布前 Notion 审核门控 |
 | `telegram-digest` | 通过 `tdl` 只读导出 Telegram 群组/频道消息与图片截图，用于提炼带引用的要点摘要 |
 | `voice-memo-notion` | 保留语音转录证据并核验已保存的录音笔记 |
