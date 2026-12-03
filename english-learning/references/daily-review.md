@@ -1,8 +1,8 @@
 # Daily English review and filing
 
-Help the user learn from their own English and the subjects they discussed or worked on that day. Run on request or when the authorized Daily English Review automation calls this skill at 8 p.m. Asia/Shanghai. Keep the schedule in the automation. Do not correct unrelated chats. Prioritize thorough coverage and useful teaching over minimizing cost; avoid padding, unnecessary images, or repeated lessons.
+Help the user learn from their own English and the subjects they discussed or worked on that day. Use within the authorized Daily English Review automation, including a specifically requested rerun. Keep the schedule in the automation. Do not correct unrelated chats. Prioritize thorough coverage and useful teaching over minimizing cost; avoid padding, unnecessary images, or repeated lessons.
 
-A requested or authorized scheduled review can save the lesson, short relevant quotations, corrections, and English-learning material to the configured private Notion destination below. It does not authorize storing full transcripts, publishing, contacting anyone, changing history, or granting access.
+An authorized Daily English Review run can save the lesson, short relevant quotations, corrections, and English-learning material to the configured private Notion destination below. It does not authorize storing full transcripts, publishing, contacting anyone, changing history, or granting access.
 
 ## Run from any agent
 

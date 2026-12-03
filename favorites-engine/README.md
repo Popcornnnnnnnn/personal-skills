@@ -2,6 +2,8 @@
 
 A self-contained **Antigravity Plugin + Cross-Agent Skill + CLI + stdio MCP Server** that accelerates Daily Favorites Processing by moving deterministic plumbing out of the LLM loop while preserving every audit, readback, and safety invariant.
 
+The [Daily Favorites Processing automation skill](../automation-skills/daily-favorites-processing/SKILL.md) is the workflow entry. This package provides its CLI and MCP operations.
+
 ## What Is Inside
 
 | Module | What It Solves |

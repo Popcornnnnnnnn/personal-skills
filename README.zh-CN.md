@@ -20,8 +20,6 @@ flowchart LR
 | `council` | 按需获取独立意见，提供可选评分与可用性指南；评审里有值得调侃的发现时，结尾可附个短笑话 |
 | `delivery` | 选择直接推送或通过 PR 交付，并完成验证、处理评审发现与结果核验 |
 | `doubao-search` | 查询飞书企业知识并标注来源核验情况 |
-| `english-learning` | 讲解关联词汇并将每日英语复习归档到 Notion |
-| `favorites-engine` | 面向每日收藏处理的高速确定性插件/CLI/MCP 引擎：SQLite WAL 账本、零 LLM 空列表快通道、BrowserOS neo 持久助手、4fps Apple Vision OCR 与 Notion REST 直写回读 |
 | `google-flow` | 通过 BrowserOS neo 驱动 Google Flow 与 Google Flow Music，并校验登录、额度、下载及本地深度图预处理结果 |
 | `iphone-wireless` | 通过 `iphone-wireless`、本地 Appium 与 `wdio-mcp` 无线控制真机 iPhone |
 | `learn` | 默认通过轻量 diff 提案将经验教训沉淀为规则、技能或笔记，并支持按需开启深度证据复盘 |
@@ -30,7 +28,6 @@ flowchart LR
 | `notes` | 保留完整的规范源文章与人工判断 |
 | `notion-writing` | 编写和归档 Notion 文档，并核验经授权的整页移入回收站或恢复操作 |
 | `project-audit` | 对整个项目进行缺陷审计并提出有证据支撑的修复方案 |
-| `saved-content-review` | 记录来源覆盖率和已核验归档，支持配置收集时间及仅归档的 TikTok 收藏处理 |
 | `shop-search` | 通过 `shop-research-mcp` 与 BrowserOS neo 并行搜索京东、淘宝/天猫、闲鱼与什么值得买，并支持头部商品 SKU 核验 |
 | `social-publish` | 准备如实的各平台发布物料与发布前 Notion 审核门控 |
 | `telegram-digest` | 通过 `tdl` 只读导出 Telegram 群组/频道消息与图片截图，用于提炼带引用的要点摘要 |
@@ -38,6 +35,13 @@ flowchart LR
 | `walkthrough-video` | 使用神经网络 TTS、预览校验与单层字幕渲染 1080p 旁白演示视频 |
 | `website-study` | 在电脑和手机上从首次打开开始验证完整体验、键盘和触控操作以及音频播放与混音，一次交付经过验证的版本，并按需迭代至指定的 Council 评分 |
 | `x-search` | 通过已配置的 SocialData 账号搜索公开 X 帖子 |
+
+## 自动化专用技能
+
+- [每日英语复习](automation-skills/daily-english-review/SKILL.md) 回顾当天的英语使用并核验学习记录。
+- [每日收藏处理](automation-skills/daily-favorites-processing/SKILL.md) 核验收藏清单、归档内容并处理已授权的清理。
+
+对应定时任务直接从仓库读取这些技能。请勿将其安装到通用智能体技能目录。
 
 ## 安装与使用
 

@@ -5,11 +5,6 @@
   "description": "High-speed deterministic engine for Daily Favorites Processing: SQLite WAL ledger, Zero-LLM empty fast-gate, BrowserOS neo Saved Helpers, change-gated 4fps Apple Vision OCR, and direct Notion REST publishing with incremental dedup cache.",
   "version": "0.1.0",
   "logo": "logo.svg",
-  "suggestedPrompts": [
-    "Run a fast favorites micro-probe across my configured platforms",
-    "Sync my Notion Reading Inbox dedup cache and show the compiled favorites brief",
-    "Analyze this local video at 4fps with change-gated Apple Vision OCR"
-  ],
   "license": "MIT",
   "keywords": [
     "favorites",

@@ -29,7 +29,13 @@ def release_files(root):
 def check(root):
     errors = []
     files = release_files(root)
-    skills = sorted(p for p in files if p.name == 'SKILL.md' and len(p.relative_to(root).parts) == 2)
+    def is_skill_manifest(path):
+        parts = path.relative_to(root).parts
+        return path.name == 'SKILL.md' and (
+            len(parts) == 2 or (len(parts) == 3 and parts[0] == 'automation-skills')
+        )
+
+    skills = sorted(p for p in files if is_skill_manifest(p))
     if not skills:
         errors.append('No skill manifests found')
     for p in files:
