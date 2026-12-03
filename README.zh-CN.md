@@ -28,8 +28,7 @@ flowchart LR
 | `linkget` | 查看已安装的 Linkget 命令行帮助来选择命令，核验结果并反馈反复出现的问题 |
 | `mac-app-replacement` | 替换应用并核验已确认废弃副本的清理情况 |
 | `notes` | 保留完整的规范源文章与人工判断 |
-| `notion-trash` | 保护选定的移入回收站/恢复操作并核验结果 |
-| `notion-writing` | 编写结构清晰的文档，同时保留原页面身份、内容与状态 |
+| `notion-writing` | 编写和归档 Notion 文档，并核验经授权的整页移入回收站或恢复操作 |
 | `project-audit` | 对整个项目进行缺陷审计并提出有证据支撑的修复方案 |
 | `saved-content-review` | 记录来源覆盖率和已核验归档，支持配置收集时间及仅归档的 TikTok 收藏处理 |
 | `shop-search` | 通过 `shop-research-mcp` 与 BrowserOS neo 并行搜索京东、淘宝/天猫、闲鱼与什么值得买，并支持头部商品 SKU 核验 |

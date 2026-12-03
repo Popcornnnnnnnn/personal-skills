@@ -28,8 +28,7 @@ flowchart LR
 | `linkget` | Use the installed CLI's help to choose a command, verify the result, and report recurring problems. |
 | `mac-app-replacement` | Replace apps and verify cleanup of confirmed obsolete copies |
 | `notes` | Keep a complete canonical source article and preserve human judgment |
-| `notion-trash` | Guard selected trash/restore actions and verify the result |
-| `notion-writing` | File readable documents while preserving identity, content, and state |
+| `notion-writing` | Write and file in Notion, and verify authorized whole-page trash or restore |
 | `project-audit` | Review a whole project for defects and propose evidence-backed fixes |
 | `saved-content-review` | Track source coverage and verified archives, with scheduled TikTok archiving and individually authorized manual TikTok cleanup |
 | `shop-search` | Search JD, Taobao/Tmall, Xianyu, and SMZDM in parallel via `shop-research-mcp` and BrowserOS neo with top-N SKU verification |
