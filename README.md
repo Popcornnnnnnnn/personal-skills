@@ -19,7 +19,6 @@ flowchart LR
 | `agent-browser` | Choose direct reading or Neo; preserve login and task-tab boundaries |
 | `council` | Get independent perspectives on demand, with optional scoring, a usability guide, and a closing joke when the reviews inspire one |
 | `delivery` | Choose a direct push or PR, then validate, handle review findings, and verify delivery |
-| `doubao-search` | Query Feishu enterprise knowledge and qualify source verification |
 | `google-flow` | Drive Google Flow and Google Flow Music in BrowserOS neo with login, credit, download, and local depth-map prep checks |
 | `iphone-wireless` | Drive a physical iPhone over Wi-Fi via `iphone-wireless`, local Appium, and `wdio-mcp` |
 | `learn` | Capture lessons into rules, skills, or concise notes with a fast diff-first flow and an optional deep review mode |

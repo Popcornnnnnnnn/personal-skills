@@ -19,7 +19,6 @@ flowchart LR
 | `agent-browser` | 选择直接读取或使用 Neo；保持登录态与任务标签页边界 |
 | `council` | 按需获取独立意见，提供可选评分与可用性指南；评审里有值得调侃的发现时，结尾可附个短笑话 |
 | `delivery` | 选择直接推送或通过 PR 交付，并完成验证、处理评审发现与结果核验 |
-| `doubao-search` | 查询飞书企业知识并标注来源核验情况 |
 | `google-flow` | 通过 BrowserOS neo 驱动 Google Flow 与 Google Flow Music，并校验登录、额度、下载及本地深度图预处理结果 |
 | `iphone-wireless` | 通过 `iphone-wireless`、本地 Appium 与 `wdio-mcp` 无线控制真机 iPhone |
 | `learn` | 默认通过轻量 diff 提案将经验教训沉淀为规则、技能或笔记，并支持按需开启深度证据复盘 |
