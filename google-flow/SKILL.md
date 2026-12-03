@@ -15,7 +15,7 @@ Drive **Google Flow** (`https://flow.google.com/`) for AI video, images, storybo
 
 ## Preflight before generating
 
-1. If `~/.config/personal-skills/profiles/google-flow/SKILL.md` exists, read it once for the authorized Google account and standing credit rules.
+1. If `~/.config/personal-skills/profiles/google-flow/SKILL.md` exists, read it once for the owner's BrowserOS neo profile, authorized Google account, and standing credit/privacy preferences. Keep that profile strictly local and out of Git, verify live credit counts and available models directly in the UI on every run, and resolve account/credit expectations from the current request when no profile is configured.
 2. Open the target studio (`https://flow.google.com/` or `https://www.flowmusic.app/`) and check sign-in status:
    - In **Google Flow**, open `Account details` to confirm the active email, plan badge (`PRO` / `ULTRA` / Free), and current **Google Flow credits** balance + reset date. When multiple Google accounts are signed in, open the intended `/u/<N>/` index or use `Account details` -> `Switch account`.
    - In **Google Flow Music**, open `Settings menu` (or `https://www.flowmusic.app/settings`) to confirm the active email/handle, plan tier (`Free` / `Starter` / `Plus` / `Member`), and available **credits**. To switch Google accounts in Flow Music, use `Settings menu` -> `Log out` and sign back in — never click `Connect another Google account` unless the user wants to link accounts.
@@ -40,7 +40,7 @@ Drive **Google Flow** (`https://flow.google.com/`) for AI video, images, storybo
 
 ## Reference-video remake workflow (Depth Map + Omni 1.2 Flash)
 
-Use the packaged helper [scripts/flow_video_prep.py](scripts/flow_video_prep.py) (`uv run` + `ffmpeg`/`ffprobe`) together with **BrowserOS neo** to remake viral/reference videos into new character casts without tripping Flow's live-action/copyright moderation or installing unofficial scraper CLIs.
+Use the packaged helper [scripts/flow_video_prep.py](scripts/flow_video_prep.py) (`uv run` + `ffmpeg`/`ffprobe`) together with **BrowserOS neo** to remake viral/reference videos without tripping Flow's live-action/copyright moderation or installing unofficial scraper CLIs. Establish the intended visual style and subject treatment before the first paid generation—do not default to stylized or cartoon character swaps when the reference video is non-character or editorial.
 
 1. **Inspect and trim to `<= 15s`**:
    - Run `python3 scripts/flow_video_prep.py probe <input.mp4>` to verify resolution, FPS, audio, and whether `duration_sec <= 15` (`fits_flow_15s`). Trim longer clips into `<= 15s` segments with `prep` first.
@@ -58,9 +58,9 @@ Use the packaged helper [scripts/flow_video_prep.py](scripts/flow_video_prep.py)
    - Explicitly state that character reference images lock **face/appearance and outfit only**, while motion, framing, cuts, lighting, and stage follow the reference video.
    - Keep prompts concise and direct; heavy stacks of negative rules ("must", "strictly forbid") increase validation failures and stiffen motion.
 6. **Draft-first cost gate, audio remux, and QA contact sheet**:
-   - Check and report the displayed credit cost and remaining Flow credits before submitting. Run a **`360p` (`x1`, ~20 credits for 15s)** draft first.
+   - Check and report the displayed credit cost and remaining Flow credits before submitting. Run a single `<= 15s` **`360p` (`x1`, ~20 credits for 15s)** draft clip first.
    - Download the result via BrowserOS neo, restore original audio with `python3 scripts/flow_video_prep.py remux --video <gen.mp4> --audio-from <orig.mp4> -o <final.mp4>`, and render a 6-frame side-by-side comparison sheet with `python3 scripts/flow_video_prep.py compare --original <orig.mp4> --generated <final.mp4> -o <compare.png>`.
-   - Visually inspect `<compare.png>` before confirming a **`720p` (60 credits)** re-render or **`1080p` download upscale (+5 credits)**.
+   - Visually inspect `<compare.png>` before committing credits to remaining clips in a multi-clip (`> 15s`) remake, a **`720p` (60 credits)** re-render, or a **`1080p` download upscale (+5 credits)**; use Preflight's batch confirmation whenever the user needs to approve the draft style or direction before continuing.
 7. **Cross-harness fallback**: If the current agent session lacks direct `browseros-neo` MCP tools, delegate the BrowserOS neo UI upload, generation, and download steps to an enabled harness that has `browseros-neo` connected (or connect `browseros-neo` MCP first) rather than falling back to non-BrowserOS scrapers.
 
 ## Google Flow Music workflow (`https://www.flowmusic.app/`)
@@ -82,7 +82,3 @@ Use the packaged helper [scripts/flow_video_prep.py](scripts/flow_video_prep.py)
 ## Tab hygiene
 
 - Record tabs created during the task and close all task-created tabs at completion (using `tabs` / `page.close()`), unless a tab is intentionally kept open for a pending human handoff or explicit user inspection.
-
-## Local owner context
-
-If `~/.config/personal-skills/profiles/google-flow/SKILL.md` exists, read it once at the start of the task for the owner's BrowserOS neo profile, authorized account, and standing credit/privacy preferences. Keep that profile strictly local and out of Git; verify live credit counts and available models directly in the UI on every run.
