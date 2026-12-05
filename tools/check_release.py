@@ -11,7 +11,7 @@ PATTERNS = {
     'private Notion destination': re.compile(r'https://(?:app\.)?notion\.(?:com|so)/(?:p/)?[0-9a-f-]{32,}'),
     'account-specific ASR endpoint': re.compile(r'https://ws-[a-z0-9]+\.cn-[a-z0-9-]+\.maas\.aliyuncs\.com'),
 }
-MANUAL_ONLY = {'agent-reach', 'mac-app-replacement'}
+MANUAL_ONLY = {'agent-reach', 'mac-app'}
 SKIP = {'.git', '.local', '__pycache__', 'node_modules', '.venv'}
 
 

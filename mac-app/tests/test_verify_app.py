@@ -1,4 +1,4 @@
-"""Offline unit tests for mac-app-replacement/scripts/verify_app.py using fictional fixtures."""
+"""Offline unit tests for mac-app/scripts/verify_app.py using fictional fixtures."""
 from __future__ import annotations
 
 import importlib.util

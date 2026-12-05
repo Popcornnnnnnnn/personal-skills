@@ -1,6 +1,6 @@
 ---
 disable-model-invocation: true
-name: mac-app-replacement
+name: mac-app
 description: "Install or replace a macOS app and verify cleanup of confirmed obsolete copies with the same bundle identity. Use for app replacement, not routine builds."
 ---
 
@@ -17,4 +17,4 @@ Use the repository's existing build and installation flow. Inspect scripts for U
 
 ## Local owner context
 
-If `~/.config/personal-skills/profiles/mac-app-replacement/SKILL.md` exists, read it once for this task's private destinations, environment and established constraints. Keep that profile local. Verify changing facts live; a saved profile does not grant new access or authorize an unrelated action. Without a configured profile, resolve the required inputs from the current request and authorized tools; never invent the author's account or destination.
+If `~/.config/personal-skills/profiles/mac-app/SKILL.md` exists, read it once for this task's private destinations, environment and established constraints. Keep that profile local. Verify changing facts live; a saved profile does not grant new access or authorize an unrelated action. Without a configured profile, resolve the required inputs from the current request and authorized tools; never invent the author's account or destination.

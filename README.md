@@ -22,7 +22,7 @@ flowchart LR
 | `iphone-wireless` | Drive a physical iPhone over Wi-Fi via `iphone-wireless`, local Appium, and `wdio-mcp` |
 | `learn` | Capture lessons into rules, skills, or concise notes with a fast diff-first flow and an optional deep review mode |
 | `linkget` | Use the installed CLI's help to choose a command, verify the result, and report recurring problems. |
-| `mac-app-replacement` | Replace apps and verify cleanup of confirmed obsolete copies |
+| `mac-app` | Replace apps and verify cleanup of confirmed obsolete copies |
 | `notion-writing` | Write and file in Notion, and verify authorized whole-page trash or restore |
 | `shop-search` | Search JD, Taobao/Tmall, Xianyu, and SMZDM in parallel via `shop-research-mcp` and BrowserOS neo with top-N SKU verification |
 | `social-publish` | Prepare truthful platform-specific launch packages and a pre-publish Notion review gate |
