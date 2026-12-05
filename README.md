@@ -16,7 +16,7 @@ flowchart LR
 | Skill | Method |
 | --- | --- |
 | `agent-reach` | Route public-source research through native search, Agent Reach, or BrowserOS neo as needed |
-| `council` | Get independent perspectives on demand, with optional scoring, a usability guide, and a closing joke when the reviews inspire one |
+| `council` | Get four independent model reviews on demand, with optional scoring, a usability guide, and a closing joke when the reviews inspire one |
 | `delivery` | Choose a direct push or PR, then validate, handle review findings, and verify delivery |
 | `google-flow` | Drive Google Flow and Google Flow Music in BrowserOS neo with login, credit, download, and local depth-map prep checks |
 | `iphone-wireless` | Drive a physical iPhone over Wi-Fi via `iphone-wireless`, local Appium, and `wdio-mcp` |
