@@ -15,7 +15,6 @@ flowchart LR
 
 | 技能 | 方法 |
 | --- | --- |
-| `agent-reach` | 按任务选择原生搜索、Agent Reach 或 BrowserOS neo 读取信息源 |
 | `council` | 按需获取三个模型各自独立的评审意见，提供可选评分与可用性指南；评审里有值得调侃的发现时，结尾可附个短笑话 |
 | `delivery` | 选择直接推送或通过 PR 交付，并完成验证、处理评审发现与结果核验 |
 | `google-flow` | 通过 BrowserOS neo 驱动 Google Flow 与 Google Flow Music，并校验登录、额度、下载及本地深度图预处理结果 |

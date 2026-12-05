@@ -22,7 +22,6 @@ Each harness discovers skills from its own user and project locations. Many also
 ## Per-Skill External Dependencies
 
 - **`council`:** In T3 Code, enable Antigravity, Command Code over ACP (`cmd acp`), and CodeBuddy Code over ACP. The three equal reviewers and their high-effort options are listed in the [Council skill](../council/SKILL.md). Each reviewer uses the host’s configured access.
-- **`agent-reach`:** Uses the native search tools first. The optional public-web fallback requires the separate Agent Reach CLI. Run `agent-reach channels` to inspect its current capabilities.
 - **`google-flow`:** Requires a separately installed **BrowserOS neo** connection and active browser login sessions for `flow.google.com` and `flowmusic.app`. Optional reference-video prep in `google-flow/scripts/flow_video_prep.py` uses `ffmpeg`/`ffprobe` and `uv` (downloading `torch`, `transformers`, `numpy`, `pillow`, and `Depth-Anything-V2` weights on first `depth` run).
 - **`iphone-wireless`:** Requires macOS with full Xcode, a pre-signed WebDriverAgent runner with Wi-Fi debugging enabled ("Connect via network" in Xcode), `appium` (`xcuitest` driver), `@wdio/mcp`, and `~/.local/bin/iphone-wireless`.
 - **`linkget`:** Requires the local `linkget` CLI (`brew install Popcornnnnnnnn/tap/linkget`) and its runtime tools (`gallery-dl`, `yt-dlp`, `ffmpeg`, `exiftool`, `deno`); full X Articles also require saved `x.com` sessions (`linkget auth x`) or an authenticated BrowserOS neo / Chrome reader.

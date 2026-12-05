@@ -9,4 +9,4 @@ Run `python3 scripts/search.py 'search terms'` from this skill directory. It ret
 
 The helper reads `SOCIALDATA_API_KEY` or, on macOS, Keychain coordinates from the private profile `~/.config/personal-skills/profiles/x-search/keychain.json` (`service` and `account`). Never print or commit the key. If configuration is missing, explain the setup needed.
 
-Report 402 (balance) and 429 (rate limit) distinctly. A successful empty result is not proof that no matching posts exist. If coverage matters and the user has not restricted the source, check another available search method such as agent-reach and identify the source. Cite individual post URLs and distinguish results from inference.
+Report 402 (balance) and 429 (rate limit) distinctly. A successful empty result is not proof that no matching posts exist. If coverage matters and the user has not restricted the source, check another available search method and identify the source. Cite individual post URLs and distinguish results from inference.
