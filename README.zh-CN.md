@@ -23,7 +23,6 @@ flowchart LR
 | `learn` | 默认通过轻量 diff 提案将经验教训沉淀为规则、技能或笔记，并支持按需开启深度证据复盘 |
 | `linkget` | 查看已安装的 Linkget 命令行帮助来选择命令，核验结果并反馈反复出现的问题 |
 | `mac-app-replacement` | 替换应用并核验已确认废弃副本的清理情况 |
-| `notes` | 保留完整的规范源文章与人工判断 |
 | `notion-writing` | 编写和归档 Notion 文档，并核验经授权的整页移入回收站或恢复操作 |
 | `shop-search` | 通过 `shop-research-mcp` 与 BrowserOS neo 并行搜索京东、淘宝/天猫、闲鱼与什么值得买，并支持头部商品 SKU 核验 |
 | `social-publish` | 准备如实的各平台发布物料与发布前 Notion 审核门控 |
