@@ -8,14 +8,13 @@ disable-model-invocation: true
 
 ## Reviewers
 
-Use four equal votes and `high` reasoning. Honor any lineup the user requests.
+Use three equal votes and `high` reasoning. Honor any lineup the user requests.
 
 | Provider | Model ID | T3 Code option |
 | --- | --- | --- |
 | Antigravity | `gemini-4-neon` | `thought_level=high` |
 | Command Code | `deepseek/deepseek-v4.1-flash-fast` | `effort=high` |
 | CodeBuddy Code | `glm-5.3-flash` | `thought_level=high` |
-| Antigravity | `claude-opus-5-5` | `thought_level=high` |
 
 In T3 Code, resolve the lineup with `orchestrator_capabilities` and pass settings in `target.options`. Follow host delegation rules. Report missing coverage and ask before substituting a model or lowering effort.
 

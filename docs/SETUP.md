@@ -21,7 +21,7 @@ Each harness discovers skills from its own user and project locations. Many also
 
 ## Per-Skill External Dependencies
 
-- **`council`:** Requires a host that can delegate to Codex, Gemini, Command Code over ACP, and CodeBuddy Code over ACP. In T3 Code, enable the Codex, Antigravity, Command Code (`cmd acp`), and CodeBuddy Code providers. Council defaults to primary (`2x`) reviewers GPT-6.2 Sol and Gemini 4 Neon plus supporting (`1x`) reviewers DeepSeek V4.1 Flash Fast (`deepseek/deepseek-v4.1-flash-fast`) and GLM-5.3 Flash (`glm-5.3-flash`). Each reviewer uses the host’s configured access.
+- **`council`:** In T3 Code, enable Antigravity, Command Code over ACP (`cmd acp`), and CodeBuddy Code over ACP. The three equal reviewers and their high-effort options are listed in the [Council skill](../council/SKILL.md). Each reviewer uses the host’s configured access.
 - **`agent-reach`:** Uses the native search tools first. The optional public-web fallback requires the separate Agent Reach CLI. Run `agent-reach channels` to inspect its current capabilities.
 - **`google-flow`:** Requires a separately installed **BrowserOS neo** connection and active browser login sessions for `flow.google.com` and `flowmusic.app`. Optional reference-video prep in `google-flow/scripts/flow_video_prep.py` uses `ffmpeg`/`ffprobe` and `uv` (downloading `torch`, `transformers`, `numpy`, `pillow`, and `Depth-Anything-V2` weights on first `depth` run).
 - **`iphone-wireless`:** Requires macOS with full Xcode, a pre-signed WebDriverAgent runner with Wi-Fi debugging enabled ("Connect via network" in Xcode), `appium` (`xcuitest` driver), `@wdio/mcp`, and `~/.local/bin/iphone-wireless`.
