@@ -26,7 +26,7 @@ USER_AGENT = "FavoritesEngine/0.1"
 TZ_DEFAULT = ZoneInfo("Asia/Shanghai")
 
 # Human-owned Reading Inbox fields that automation MUST leave untouched.
-HUMAN_OWNED_FIELDS = frozenset({"Tags", "My Notes", "Next", "Reading Status", "Topic", "Read On"})
+HUMAN_OWNED_FIELDS = frozenset({"Tags", "My Notes", "Next", "Reading Status", "Topic", "Read On", "Last read", "Times read", "Mark as read"})
 
 
 def _rich_text_segments(text: str, max_chunk: int = 1900) -> list[dict[str, Any]]:
