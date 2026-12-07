@@ -88,7 +88,7 @@ class PublicHelperTests(unittest.TestCase):
         (skill / 'SKILL.md').write_text(
             '---\nname: sample\ndescription: "Fixture skill"\n---\n'
             f'See [bad anchor](references/used.md#does-not-exist) and host {fake_ip}.\n'
-            + ('x' * 9500) + '\n'
+            + ('x' * 10200) + '\n'
         )
         (skill / 'references' / 'used.md').write_text('# Real Heading\n\nOk.\n')
         (skill / 'references' / 'orphan.md').write_text('# Orphan\n\nNever linked.\n')
@@ -102,6 +102,19 @@ class PublicHelperTests(unittest.TestCase):
         self.assertIn('stale skill `ghost`', joined)
         self.assertIn('unexpected top-level keys', joined)
         self.assertIn('max_skill_md budget', joined)
+        self.assertIn('avg_md_per_skill budget', joined)
+
+    def test_release_check_budgets_are_pinned(self):
+        module = load('release_check_budgets', 'tools/check_release.py')
+        self.assertEqual(
+            module.FILE_BYTE_BUDGETS,
+            {
+                'agents_md': 2200,
+                'max_skill_md': 9000,
+                'max_reference_md': 11000,
+                'avg_md_per_skill': 10000,
+            },
+        )
 
     def test_release_check_preserves_learn_implicit_invocation_policy(self):
         module = load('release_check_learn', 'tools/check_release.py')

@@ -60,9 +60,10 @@ flowchart LR
 
 ```sh
 python3 tools/check_release.py
+python3 tools/check_release.py --run-tests
 ```
 
-- 本地权威技能保持软链接状态（`~/.cc-switch/skills/<skill>` → 本仓库检出目录），在通过发布与隐私检查后直接同步至 GitHub。
-- 离线单元测试覆盖 `tests/`、`english-learning/tests/`、`google-flow/scripts/`、`social-publish/tests/` 与 `saved-content-review/scripts/`（这些测试不覆盖需要实时认证的线上服务）。
+- 本地权威技能保持软链接状态（`~/.cc-switch/skills/<skill>` → 本仓库检出目录，可用 `python3 tools/check_release.py --check-links` 校验），在通过发布与隐私检查后直接同步至 GitHub。
+- `--run-tests` 会自动发现并运行仓库内全部离线单元测试套件（不覆盖需要实时认证的线上服务）。
 
 </details>

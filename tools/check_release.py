@@ -32,12 +32,12 @@ MANUAL_ONLY = {'mac-app'}
 IMPLICIT_DISABLED = {'learn'}
 SKIP = {'.git', '.local', '__pycache__', 'node_modules', '.venv'}
 
-# Enforced under --strict-hygiene (and pinned in tests after pruning)
+# Enforced by default in check() and pinned in tests/test_public_helpers.py
 FILE_BYTE_BUDGETS: dict[str, int] = {
     'agents_md': 2200,
     'max_skill_md': 9000,
     'max_reference_md': 11000,
-    'total_md': 155000,
+    'avg_md_per_skill': 10000,
 }
 
 
@@ -162,7 +162,7 @@ def _check_readme_sync(root: Path, skills: list[Path], errors: list[str]) -> Non
                 errors.append(f'{readme_name}: missing automation skill link `{auto_rel}`')
 
 
-def check(root: Path, strict_hygiene: bool = False) -> tuple[list[str], int, int]:
+def check(root: Path, strict_hygiene: bool = True) -> tuple[list[str], int, int]:
     root = Path(root).resolve()
     errors: list[str] = []
     files = release_files(root)
@@ -234,11 +234,14 @@ def check(root: Path, strict_hygiene: bool = False) -> tuple[list[str], int, int
         errors.append('Missing license')
 
     if strict_hygiene:
-        total_md_bytes = sum(p.stat().st_size for p in md_files)
-        if total_md_bytes > FILE_BYTE_BUDGETS['total_md']:
-            errors.append(
-                f'Total tracked markdown {total_md_bytes} bytes exceeds budget {FILE_BYTE_BUDGETS["total_md"]}'
-            )
+        if skills:
+            total_md_bytes = sum(p.stat().st_size for p in md_files)
+            avg_per_skill = total_md_bytes / len(skills)
+            if avg_per_skill > FILE_BYTE_BUDGETS['avg_md_per_skill']:
+                errors.append(
+                    f'Average markdown per skill ({avg_per_skill:.0f} bytes across {len(skills)} skills) '
+                    f'exceeds avg_md_per_skill budget {FILE_BYTE_BUDGETS["avg_md_per_skill"]}'
+                )
         agents_md = root / 'AGENTS.md'
         if agents_md.is_file():
             ab = agents_md.stat().st_size
@@ -337,7 +340,7 @@ def check_cc_switch_links(root: Path, cc_switch_dir: Path | None = None) -> list
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description='Verify personal-skills release tree, hygiene, tests, and links.')
     parser.add_argument('root', nargs='?', default=None, help='Repository root path (default: repo root).')
-    parser.add_argument('--strict-hygiene', action='store_true', help='Enforce markdown context-window byte budgets.')
+    parser.add_argument('--strict-hygiene', action='store_true', help='Compatibility flag (strict byte-budget hygiene is enabled by default).')
     parser.add_argument('--stats', action='store_true', help='Print tracked markdown file size statistics.')
     parser.add_argument('--json', action='store_true', help='Output JSON (with --stats).')
     parser.add_argument('--run-tests', action='store_true', help='Discover and run all tracked unit test suites.')
@@ -370,7 +373,7 @@ def main(argv: list[str] | None = None) -> int:
         print('PASS: all installed tracked CC Switch skill symlinks point cleanly to this checkout.')
         return 0
 
-    errors, skills, files = check(root, strict_hygiene=args.strict_hygiene)
+    errors, skills, files = check(root, strict_hygiene=True)
     if errors:
         print('\n'.join(errors))
         return 1

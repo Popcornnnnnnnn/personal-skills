@@ -60,9 +60,10 @@ Their scheduled tasks load these entries directly from the repository. Keep thes
 
 ```sh
 python3 tools/check_release.py
+python3 tools/check_release.py --run-tests
 ```
 
-- Authoritative local skills stay symlinked (`~/.cc-switch/skills/<skill>` → this checkout) and sync directly to GitHub after passing release and privacy checks.
-- Offline unit tests cover `tests/`, `english-learning/tests/`, `google-flow/scripts/`, `social-publish/tests/`, and `saved-content-review/scripts/` (these do not test live authenticated services).
+- Authoritative local skills stay symlinked (`~/.cc-switch/skills/<skill>` → this checkout; verify via `python3 tools/check_release.py --check-links`) and sync directly to GitHub after passing release and privacy checks.
+- `--run-tests` discovers and executes all offline unit test suites across the repository (these do not test live authenticated services).
 
 </details>

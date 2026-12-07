@@ -13,6 +13,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run release, privacy, link, and schema checks
-        run: python3 tools/check_release.py --strict-hygiene
+        run: python3 tools/check_release.py
       - name: Run all offline unit test suites
         run: python3 tools/check_release.py --run-tests
