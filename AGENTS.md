@@ -1,29 +1,15 @@
 # Working agreements
 
-This collection publishes personal methods, not private account configuration. Preserve the explicitly personal defaults, task scope, source attribution and meaningful safety/acceptance rules. A user's current instruction and established project rules take priority. Adding a new capability or background service needs a concrete authorized purpose.
+Public repository of reusable personal methods (never private account configuration). User instructions and project rules always take priority.
 
-Keep credentials, account/destination identities, local owner profiles, recordings, learning records, caches, backups and execution evidence outside Git and public discussions. Public examples must use fictional data. Read only the selected private profile when actual local configuration is needed; never include that profile in a release or turn historical receipts into new authorization.
+## Executable checks (run before finishing)
 
-Preserve supported invocation policy and product-specific metadata. Keep each skill's purpose clear, supporting references discoverable and helper dependencies explicit. Do not broaden permissions, bypass host approvals, silently change a browser/account, or imply that installing instructions executed a workflow. Run relevant offline checks; live calls, uploads, messages and cleanup require their task-specific authorization.
+- `python3 tools/check_release.py --strict-hygiene` — enforces frontmatter, invocation locks (`mac-app`, `learn`), `README.md`/`README.zh-CN.md` sync, relative links/anchors, orphan references, privacy/secret patterns, and markdown byte budgets.
+- `python3 tools/check_release.py --run-tests` — runs all offline unit test suites across the repo.
+- `python3 tools/check_release.py --check-links` — verifies local `~/.cc-switch/skills/<skill>` symlinks point to this checkout without copy drift (local Mac only).
 
-Before editing a linked live checkout, inspect concurrent changes and preserve the active installation. Develop publication changes in an isolated checkout, verify the private profile and old entry points, and deploy only reviewed changes. Keep actual account configuration local. Native manager updates and Git authoring are different operations; protect uncommitted edits in either workflow.
+## Irreducible guardrails
 
-## Authoritative source and sync procedure
-
-On the author's primary Mac, the active local personal skills (linked through the local skill manager to this checkout, plus private bindings under `~/.config/personal-skills/profiles/<skill>/`) are the authoritative source. Whenever a task adds, revises, renames, or deletes any personal skill locally:
-
-1. Apply the corresponding public method update, new sanitized package, rename, or deletion in this repository in the same task.
-2. Keep private identifiers, Notion URLs/UUIDs, account IDs, and host-specific paths strictly inside `~/.config/personal-skills/profiles/<skill>/` (owner-only permissions), never in this public repository.
-3. Keep `~/.cc-switch/skills/<skill>` symlinked to this checkout without unlinked copy drift, and remove broken or retired symlinks across local agent harness directories.
-4. Update `README.md`, run `python3 tools/check_release.py` and relevant offline tests, check `git diff` for private leaks, and commit and push to GitHub so the remote repository stays synchronized.
-
-Use English for commits, Issues and PRs. Use the existing GitHub Issue for continuing work. Keep development/review receipts out of reader documentation. Before public exposure, review the full reachable history and repository discussions, including old pull-request references. Remain private if that history is not safely prepared.
-
-## Code Review Rules
-
-- Check assumptions against the request, current source and actual installation; findings need precise evidence and practical impact.
-- Prefer the smallest complete change. Flag unrelated work and unnecessary abstractions, dependencies or automation.
-- Preserve concurrent work, private context, file permissions, existing app switches and authorization boundaries.
-- Compare claims with proportionate tests and readback. Distinguish structure checks, offline behavior, installation, live service execution and publication readiness.
-- Check fresh-install behavior without an owner profile: missing configuration must remain missing rather than selecting the author's account or implying a standing grant.
-- Do not invent findings, require stylistic rewrites or execute a skill simply because it is included in a review.
+- **Public/private boundary:** Keep credentials, Notion IDs/URLs, account identities, local profiles, recordings, caches, and receipts strictly outside Git—store private bindings in `~/.config/personal-skills/profiles/<skill>/` (owner-only permissions) and use fictional data in public examples. Fresh installs without an owner profile must keep missing config missing (never default to the author's account).
+- **Authoritative sync:** When creating, revising, renaming, or deleting a personal skill locally, update this repo in the same task, keep `~/.cc-switch/skills/<skill>` symlinked cleanly (removing retired/broken symlinks), update `README.md` + `README.zh-CN.md`, run the checks above, inspect `git diff` for leaks, and push.
+- **Safety & review discipline:** Preserve concurrent edits, host approvals, and existing invocation restrictions. Use English for commits, Issues, and PRs; keep execution receipts out of reader docs. Never broaden permissions, silently switch browsers/accounts, or treat installing a skill as executing it.

@@ -1,55 +1,34 @@
 # Study brief
 
-Write the replay before building. Use the same steps to compare the reference, candidate, and final handoff.
+Write the replay brief before building; run the exact same steps against reference, candidate, and final handoff.
 
 ## Scope
 
-- Reference URL, in-scope journeys, and destination views
-- Required scene order, transitions, defining behaviors, and where the design can adapt
-- Allowed assets, visual fidelity, distribution scope, and intended preview surface
-- Agreed laptop viewport sizes, browser, mouse or trackpad and keyboard inputs, and relevant motion or sound settings
-- Candidate URL or file and identifier for the exact version tested
+Record: reference URL, in-scope journeys/destination views, required scene order/transitions/defining behaviors, adaptable areas, allowed assets/fidelity/preview surface, agreed laptop viewports + browser + inputs (mouse/trackpad/keyboard) + motion/sound settings, and exact tested candidate version/URL.
 
 ## Universal replay
 
-Keep beats in visitor order from cold arrival to the ending (using equivalent section progress when sites differ in length). For each beat, record the starting state, exact visitor input, expected visible or audible response, settle/return state, reference evidence, and candidate result (`pass`, `fail`, or `unverified` with evidence).
+Keep beats in cold-arrival visitor order, logging starting state, exact input, expected visible/audible response, settle/return state, reference evidence, and candidate result (`pass` | `fail` | `unverified`).
 
-- **Verify test-surface input and frame delivery first:** Confirm the surface actually drives a known transition with the required input (changing document scroll position directly can bypass wheel handlers) and calibrate input distance before relying on fixed step counts. Label keyboard, mouse, trackpad, and browser-driven input separately. If a required input or audio path is unsupported, use an authorized surface that supports it or mark the check `unverified`.
-- **Confirm settled states and active rendering:** A loaded asset or nonblank frame can precede the settled UI—check each reference capture for the intended scene and state. Before rating motion smoothness or timing, verify frame delivery; if a background tab stalls, rerun in an active task-owned tab where permitted, switch to a supported surface, or record motion timing as `unverified` (a settled frame can still support composition checks).
-- **Test boundaries and realistic follow-through:** At transitions where controls appear, test short steps on both sides of the boundary—both when a control first looks usable and after motion settles. Replay defining handoffs with typical visitor input as well as short steps, pausing midway to verify position cues, next actions, subject/background contrast, and clean clearing of outgoing labels. For consecutive handoffs, continue from each actual landing from cold arrival; use chapter shortcuts or direct links only to isolate differences, recording both starting states if outcomes diverge.
-- **Check destination views at laptop width:** Open destination views at the narrowest agreed laptop viewport and verify artwork, copy, and fixed controls stay legible and usable at entry and after scrolling.
+- **Calibrate input & active rendering first:** Confirm the test surface delivers real `wheel`/pointer events (direct scroll-position jumps can bypass handlers) and active frames (background tabs can stall—rerun in an active task-owned tab or mark motion timing `unverified`). Label keyboard/mouse/trackpad/browser inputs separately.
+- **Boundaries & follow-through:** Test short steps on both sides of transitions (when controls first appear and after motion settles) plus realistic follow-through from cold arrival, pausing midway for cues, contrast, and label clearing. Open destination views at the narrowest agreed laptop width.
 
-| Moment | Action to replay | Evidence to capture |
+| Moment | Action to replay | Evidence |
 | --- | --- | --- |
-| First use and composition | Open cold, inspect focal subject and controls, and start the primary action | Crop, hierarchy, first feedback, fixed and moving layers |
-| Pointer | Move or drag with the mouse or trackpad, release or leave, repeat, and resume scrolling | Response, delay, settling, and recovery |
-| Scroll handoff and ending | Travel through each scene, reverse, and repeat the same input at the end (following any visible progress rail from start to last stop) | Layer order, pin/release, crops/jumps/skipped beats, rail travel, and end behavior (stop, advance, or loop) |
-| Navigation and recovery | Use each visible entry (including while moving when actionable); cycle `Tab` and `Shift+Tab` inside every modal, trigger its close actions, then test `Tab`, `Back`, and direct links | Real destinations with matching labels/symbols, focus trapped inside open modal, restored scene and opener focus after closing, and no hidden layers intercepting input |
-| Sound (if present) | Observe arrival and first gesture, replay scene changes and cues, then test mute/volume | Trigger, playback, layers, cue timing, fades, and control effect |
+| First use & composition | Open cold, inspect focal subject/controls, start primary action | Crop, hierarchy, first feedback, fixed/moving layers |
+| Pointer | Move/drag with mouse or trackpad, release/leave, repeat, resume scroll | Response, delay, settling, recovery |
+| Scroll handoff & ending | Traverse every scene, reverse, repeat input at end (follow progress rail) | Layer order, pin/release, jumps/skips, rail travel, end behavior (stop/advance/loop) |
+| Navigation & recovery | Use visible entries; cycle `Tab`/`Shift+Tab` inside every modal, close it; test `Tab`, `Back`, direct links | Real destinations, modal focus trap, restored scene & opener focus, no hidden layer interception |
+| Sound (if present) | Observe arrival & first gesture, replay cues, test mute/volume | Trigger, playback, layers, cue timing, fades, control effect |
 
-## Conditional modules (apply only when present)
+## Conditional modules
 
-### Scroll-driven, Canvas, or 3D scenes & looping finales
-- Confirm actual `wheel` or pointer event delivery when a scene depends on it.
-- When an exhibit loops from finale back to arrival on continued downward scroll, start at the finale, scroll past the last stop to verify arrival without a route change, then reverse back to the finale. Pause at matching handoff points in both directions to compare overlap, landmarks, and visible controls. Record any separate return button as its own action.
+- **Scroll/Canvas/3D & looping finales:** Verify real `wheel`/pointer delivery. For looping finales, start at finale, scroll past last stop to verify arrival without route change, reverse back to finale, and compare landmarks/controls at matching handoffs in both directions.
+- **Galleries & overlapping controls:** Test mouse/trackpad/keyboard controls at entry and after settling; confirm horizontal travel, actionable overlapping buttons, and resumed page scroll on exit.
+- **Sound & spatial audio:** Track **control state**, **measured playback/mute**, and **audible listening comparison** separately under identical inputs/pauses (settled ambience, gesture cue, release). Preserve stereo/spatial channels before comparing width/location; label listening `unverified` if surface lacks audio.
 
-### Galleries and overlapping controls
-- Try the supported mouse, trackpad, and keyboard controls when they first appear and after motion settles. Verify horizontal travel and that overlapping buttons remain actionable. If the gallery pins or intercepts scrolling, check that ordinary page scrolling resumes when the interaction ends.
+## Handoff & independent review
 
-### Sound & spatial audio
-- Record **control state**, **measured playback or mute** (e.g., rendered signal), and **audible listening comparison** separately; check cues against triggers on the laptop.
-- For listening comparisons, record both sites from the same verified state with identical inputs and pauses, covering settled ambience, cue during gesture/hold, and release; compare each cue against its own ambient level and across both mixes. Label listening `unverified` when the surface cannot deliver audio, and note any partial-mix recording.
-- For stereo or spatial audio, verify the capture preserves channels before comparing width or location; repeat cues whose timing or levels vary and report the spread.
-
-## Ready to hand over
-
-- Run the complete replay on the frozen handoff build from the visitor's entry point. Fix material gaps and re-verify the affected action, return state, and adjacent handoffs.
-- Open the exact preview or file on the intended device or an agreed authorized surface. Preserve reusable source, allowed assets, and build instructions.
-- If a required check remains blocked, state which input or evidence is missing alongside what was verified independently.
-
-## Independent review and iteration
-
-- Share the replay, supported input surfaces, acceptance priorities, and the same frozen build with every reviewer. Ask which checkpoints they reached and how; retest disputed blockers with matching input and starting state, and report single-surface scope when a blocker only appears on one surface.
-- When scoring is requested, set the rubric and required coverage upfront. Summarize comparable scores from matched coverage, report individual votes and gaps, and keep partial checks visible as `unverified`.
-- For `Council N`, omit the target score and earlier scores from blind briefs. Every authorized voter must reach `N/10` on the same build in the same round with required checks verified and blockers resolved. Fix verified defects, rerun the replay, and request a fresh review after material changes; honor the user's round limit or Council default, and report unmet or unverified targets accurately.
-- After a consequential fix or check, save the symptom, evidence, confirmed cause or limit, and a short reusable replay. Keep project-specific assets and scores in that study's own records.
+- Replay the full journey from cold arrival on the frozen handoff build; fix material gaps and re-verify adjacent handoffs. Verify on the intended device/surface and report any missing checks.
+- Share identical replay, surfaces, priorities, and frozen build with all reviewers; retest disputed blockers under matching inputs. For `Council N`, omit target/prior scores from blind briefs—every authorized voter must reach `N/10` on the same build in the same round with blockers resolved; honor round limits and report unmet/unverified targets honestly.
+- After a consequential fix, save symptom, evidence, cause, and a short reusable replay in that study's records.

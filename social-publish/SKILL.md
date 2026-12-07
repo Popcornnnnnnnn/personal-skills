@@ -5,70 +5,40 @@ description: "Prepare platform-specific publishing packages and a Notion pre-pub
 
 # Social Publish
 
-Create platform-native publishing packages for Reddit, X, Product Hunt, LINUX DO, and RedNote (Xiaohongshu), plus any user-requested launch channels, with a standardized Notion pre-publish review gate. Do not turn one generic announcement into lightly edited copies across platforms.
+Create platform-native publishing packages for Reddit, X, Product Hunt, LINUX DO, RedNote (Xiaohongshu), and any requested launch channel, gated by a standardized Notion pre-publish review page. Never recycle one generic announcement across platforms.
 
-## Boundaries
+## Boundaries & storage
 
-- Prepare local packages and the Notion pre-publish review page first. Never publish, submit, schedule, or automate engagement on any platform without explicit per-channel user authorization after review.
+- **Review first:** Prepare local packages and the Notion pre-publish review page first. Never publish, submit, schedule, or automate engagement on any channel without explicit per-channel user approval after review.
 - **Manual-only channels:** Never automate logins, uploads, drafts, or posting on RedNote (Xiaohongshu) or Douyin, and leave mobile-app TikTok posting to the user when attaching trending sounds.
-- Keep promotional material out of the product repository unless the user explicitly asks otherwise.
-- Do not invent experience, adoption, metrics, endorsements, comparisons, availability, pricing, or product behavior.
-
-## Storage
-
-Use the caller's selected campaign directory, keeping promotional assets separate from product source by default. Reuse an existing campaign directory and keep one subdirectory per platform:
-
-```text
-<campaign>/
-  README.md
-  reddit/
-  x/
-  product-hunt/
-  linux-do/
-  xiaohongshu/
-```
-
-For Reddit, add one subdirectory per community when the angles or rules differ. For RedNote (Xiaohongshu), use `xiaohongshu/` for a single note or `xiaohongshu/<note-slug>/` when preparing multiple notes in one batch.
+- Keep promotional assets outside the product repo by default, organized in the caller's campaign directory (`README.md`, `reddit/<community>/`, `x/`, `product-hunt/`, `linux-do/`, `xiaohongshu/` or `xiaohongshu/<note-slug>/`). Never invent metrics, adoption, pricing, or product behavior.
 
 ## Pre-publish Notion review gate
 
-Before publishing any campaign live, create or update a Notion pre-publish review page (following the `notion-writing` skill) so the user can inspect every asset and line of copy in one place:
-
-1. **Channel readiness matrix:** Separate **agent-publishable channels** (which stay paused until explicit per-channel user approval in chat), **channels waiting on user sign-in or onboarding**, and **manual-only channels** (RedNote/Xiaohongshu, Douyin, and mobile-app TikTok when attaching trending sounds).
-2. **Complete copy & notes:** Include exact titles, post bodies, threads, hashtags, links, pinned comments, and fact-only Product Hunt Maker notes per channel.
-3. **Uploaded media:** Upload and embed all promotional videos and images directly into the Notion page so they can be previewed inline, keeping local filesystem paths and internal session IDs out of reader-facing text.
-4. **Compliance & rollout gates:** Surface storefront availability limits, account eligibility rules, non-affiliation notices, and platform anti-automation rules.
+Before any live publish, build or update a Notion pre-publish review page (via `notion-writing`) containing:
+1. **Channel readiness matrix:** Separate **agent-publishable** (paused pending per-channel chat approval), **waiting on sign-in/onboarding**, and **manual-only** channels (RedNote, Douyin, mobile TikTok with trending sounds).
+2. **Complete copy & notes:** Exact titles, bodies, threads, hashtags, links, pinned comments, and fact-only Product Hunt Maker notes.
+3. **Uploaded media:** Native Notion uploads for inline preview (zero local paths or session IDs in reader text).
+4. **Compliance gates:** Storefront availability, account eligibility, non-affiliation notices, and anti-automation rules.
 
 ## Workflow
 
-1. Establish source truth from the repository, release page, supplied material, real photos/metrics, or another authoritative source. For a product or tool, record the canonical product URL, availability, platform support, pricing, and important limits in campaign metadata even when a target platform forbids external links in the post itself.
-2. Read the target platform reference below. For Reddit, research the exact community before drafting; for RedNote (Xiaohongshu), select the note pillar and media carrier before writing.
-3. Verify any time-sensitive rules, field limits, media requirements, flairs, disclosure flags, recurring threads, and account gates against current first-party guidance or the live community.
-4. Draft for the destination's native format and reason for caring. Do not start from a universal launch post.
-5. For editable prose (English or Chinese), use the separately installed `humanizer` skill in embedded mode when available. Preserve technical identifiers, required URLs, factual limits, required disclosures, approved copy, and handwritten LINUX DO intros (LINUX DO requires any AI-written or AI-polished intro text to be posted as screenshots).
-6. Recheck facts, character limits, link and anti-diversion rules, media dimensions, on-image text, and community fit after editing. For RedNote packages, run `python3 scripts/check_xiaohongshu.py <package-dir>` from this skill directory (with `--ocr` on macOS once visual assets are rendered).
-7. Save the complete local package and assemble the **Notion pre-publish review page** with final copy, uploaded media, readiness status, and compliance notes. State clearly that nothing was published, and publish on agent-publishable channels only after explicit per-channel user approval.
+1. **Source truth:** Gather verified facts from the repo, release page, or real media; record canonical URL, platform support, pricing, and limits in campaign metadata even when a platform forbids external links in copy.
+2. **Platform prep:** Read the target reference below (research the exact Reddit community; pick RedNote pillar + carrier) and verify time-sensitive limits, flairs, and account gates live.
+3. **Draft & polish:** Write natively for each audience. Apply `humanizer` (embedded mode) to editable prose while preserving technical IDs, URLs, limits, disclosures, and handwritten LINUX DO intros (LINUX DO requires screenshots for AI-written/polished intros).
+4. **Validate:** Recheck facts, limits, anti-diversion rules, and asset crops. For RedNote, run `python3 scripts/check_xiaohongshu.py <package-dir>` (add `--ocr` on macOS after rendering slides).
+5. **Deliver for review:** Save local packages + Notion review page, explicitly stating nothing was published.
 
 ## Platform routing
 
-- Reddit: read [references/reddit.md](references/reddit.md). Community rules and account eligibility control whether a draft is actually ready.
-- X: read [references/x.md](references/x.md). Default to one concise standard post; add a thread only when each post contributes something distinct.
-- Product Hunt: read [references/product-hunt.md](references/product-hunt.md). Prepare listing fields and factual Maker notes, but do not generate a ready-to-paste Maker comment.
-- LINUX DO: read [references/linux-do.md](references/linux-do.md). Use `#开源推广` (full open source + repo backlink + 5-item `开源推广发帖模板` all `是`) or `#公益推广`, attach a required primary category tag (`类版块组`) before `#开源推广`, keep handwritten intros verbatim (or screenshot AI-written/polished text), and save as a draft without submitting.
-- RedNote (Xiaohongshu / 小红书): read [references/xiaohongshu.md](references/xiaohongshu.md). Keep external links, CLI install strings, QR codes, and contact hooks out of both copy and slides; record the exact AIGC disclosure action and leave upload/scheduling manual.
-- Other requested launch channels (for example Douyin, TikTok, Hacker News, V2EX, or Jike): capture exact copy, media, storefront limits, and manual-only constraints in the Notion pre-publish review page before any live step.
+- **Reddit:** [references/reddit.md](references/reddit.md) — community rules & account eligibility govern readiness.
+- **X:** [references/x.md](references/x.md) — default to one concise post; thread only when each post adds distinct value.
+- **Product Hunt:** [references/product-hunt.md](references/product-hunt.md) — listing fields + fact-only Maker notes; never generate a ready-to-paste Maker comment.
+- **LINUX DO:** [references/linux-do.md](references/linux-do.md) — `#开源推广` (full open source + repo backlink + 5-item template all `是`) or `#公益推广`, primary category tag (`类版块组`) before `#开源推广`, handwritten intro verbatim (or screenshot AI text), save as draft only.
+- **RedNote (Xiaohongshu):** [references/xiaohongshu.md](references/xiaohongshu.md) — zero external URLs/CLI commands/QR/contact hooks in copy or slides; record exact `AI创作声明` action; manual upload/scheduling only.
+- **Other channels** (Douyin, TikTok, HN, V2EX, Jike): record exact copy, media, storefront limits, and manual-only boundaries on the Notion review page.
 
-## Shared asset rules
+## Shared asset rules & local profile
 
-- Prefer real interface screenshots, authentic photos, and truthful product or concept visuals. Never fabricate UI.
-- Use one strong asset before adding a gallery. Every additional image must explain a different part of the product or story.
-- Keep text sparse, legible at feed size, and inside safe margins. Inspect the final image for crop, spelling, hierarchy, product fidelity, and platform-restricted text or codes.
-- Put assets inside the relevant platform directory. Duplication across platform folders is acceptable when it makes each package self-contained.
-
-## Completion standard
-
-A package is ready for review only when it is platform-specific, fact-checked, within current limits, self-contained, explicit about unresolved account, disclosure, or community choices, and summarized in the Notion pre-publish review page with uploaded media. List the package path, Notion review link, and readiness of each channel without implying publication.
-
-## Local owner context
-
-If `~/.config/personal-skills/profiles/social-publish/SKILL.md` exists, read it once for this task's private destinations, environment and established constraints. Keep that profile local. Verify changing facts live; a saved profile does not grant new access or authorize an unrelated action. Without a configured profile, resolve the required inputs from the current request and authorized tools; never invent the author's account or destination.
+- Prefer real UI screenshots and authentic photos (never fabricate UI). One strong asset beats filler; each added image must explain a distinct point with sparse, feed-legible text inside safe margins. Store assets inside each platform folder for self-containment.
+- If `~/.config/personal-skills/profiles/social-publish/SKILL.md` exists, read it once for local destinations and constraints (keep local; never invent an account or destination without a profile).
