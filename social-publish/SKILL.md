@@ -1,11 +1,11 @@
 ---
 name: social-publish
-description: "Prepare platform-specific publishing packages and a Notion pre-publish review page (scripts, uploaded media, and channel readiness) for Reddit, X, Product Hunt, TikTok, and RedNote/Douyin. Never publish without explicit per-channel authorization or automate manual-only channels."
+description: "Prepare platform-specific publishing packages and a Notion pre-publish review page (scripts, uploaded media, and channel readiness) for Reddit, X, Product Hunt, LINUX DO, TikTok, and RedNote/Douyin. Never publish without explicit per-channel authorization or automate manual-only channels."
 ---
 
 # Social Publish
 
-Create platform-native publishing packages for Reddit, X, Product Hunt, and RedNote (Xiaohongshu), plus any user-requested launch channels, with a standardized Notion pre-publish review gate. Do not turn one generic announcement into lightly edited copies across platforms.
+Create platform-native publishing packages for Reddit, X, Product Hunt, LINUX DO, and RedNote (Xiaohongshu), plus any user-requested launch channels, with a standardized Notion pre-publish review gate. Do not turn one generic announcement into lightly edited copies across platforms.
 
 ## Boundaries
 
@@ -24,6 +24,7 @@ Use the caller's selected campaign directory, keeping promotional assets separat
   reddit/
   x/
   product-hunt/
+  linux-do/
   xiaohongshu/
 ```
 
@@ -44,7 +45,7 @@ Before publishing any campaign live, create or update a Notion pre-publish revie
 2. Read the target platform reference below. For Reddit, research the exact community before drafting; for RedNote (Xiaohongshu), select the note pillar and media carrier before writing.
 3. Verify any time-sensitive rules, field limits, media requirements, flairs, disclosure flags, recurring threads, and account gates against current first-party guidance or the live community.
 4. Draft for the destination's native format and reason for caring. Do not start from a universal launch post.
-5. For editable prose (English or Chinese), use the separately installed `humanizer` skill in embedded mode when available. Preserve technical identifiers, required URLs, factual limits, required disclosures, and approved copy.
+5. For editable prose (English or Chinese), use the separately installed `humanizer` skill in embedded mode when available. Preserve technical identifiers, required URLs, factual limits, required disclosures, approved copy, and handwritten LINUX DO intros (LINUX DO requires any AI-written or AI-polished intro text to be posted as screenshots).
 6. Recheck facts, character limits, link and anti-diversion rules, media dimensions, on-image text, and community fit after editing. For RedNote packages, run `python3 scripts/check_xiaohongshu.py <package-dir>` from this skill directory (with `--ocr` on macOS once visual assets are rendered).
 7. Save the complete local package and assemble the **Notion pre-publish review page** with final copy, uploaded media, readiness status, and compliance notes. State clearly that nothing was published, and publish on agent-publishable channels only after explicit per-channel user approval.
 
@@ -53,6 +54,7 @@ Before publishing any campaign live, create or update a Notion pre-publish revie
 - Reddit: read [references/reddit.md](references/reddit.md). Community rules and account eligibility control whether a draft is actually ready.
 - X: read [references/x.md](references/x.md). Default to one concise standard post; add a thread only when each post contributes something distinct.
 - Product Hunt: read [references/product-hunt.md](references/product-hunt.md). Prepare listing fields and factual Maker notes, but do not generate a ready-to-paste Maker comment.
+- LINUX DO: read [references/linux-do.md](references/linux-do.md). Use `#开源推广` (full open source + repo backlink + 5-item `开源推广发帖模板` all `是`) or `#公益推广`, attach a required primary category tag (`类版块组`) before `#开源推广`, keep handwritten intros verbatim (or screenshot AI-written/polished text), and save as a draft without submitting.
 - RedNote (Xiaohongshu / 小红书): read [references/xiaohongshu.md](references/xiaohongshu.md). Keep external links, CLI install strings, QR codes, and contact hooks out of both copy and slides; record the exact AIGC disclosure action and leave upload/scheduling manual.
 - Other requested launch channels (for example Douyin, TikTok, Hacker News, V2EX, or Jike): capture exact copy, media, storefront limits, and manual-only constraints in the Notion pre-publish review page before any live step.
 
