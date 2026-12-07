@@ -18,6 +18,7 @@ Checks:
      (`spotcheck.jpg`).
 
 Run with:
+  python3 scripts/audit_video.py --srt <draft.srt> [--source <brief.md>] [--strict]
   uv run --with pillow --with numpy python3 scripts/audit_video.py <video.mp4> --out-dir <dir> [--source <brief.md>] [--expect-soft-cc] [--spotcheck label=12.5,94.0] [--strict]
 """
 
@@ -27,15 +28,54 @@ import argparse
 import json
 import math
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 from typing import Any
 
-import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+
+IGNORED_FFPROBE_SUBSTRINGS = (
+    "Unsupported codec with id 98314",
+    "UDTA parsing failed retrying raw",
+)
+FFPROBE_REPEAT_RE = re.compile(r"^Last message repeated \d+ times?$", re.IGNORECASE)
+
+
+def linear_percentile(values: list[float], pct: float) -> float:
+    """Compute linear-interpolated percentile matching numpy.percentile(..., method='linear')."""
+    if not values:
+        return 0.0
+    ordered = sorted(float(v) for v in values)
+    if len(ordered) == 1:
+        return ordered[0]
+    pos = (pct / 100.0) * (len(ordered) - 1)
+    lo = math.floor(pos)
+    hi = math.ceil(pos)
+    if lo == hi:
+        return ordered[lo]
+    return ordered[lo] + (ordered[hi] - ordered[lo]) * (pos - lo)
+
+
+def filter_ffprobe_stderr(stderr: str) -> list[str]:
+    """Drop known benign ffprobe warnings and repeat-collapse lines immediately following them."""
+    kept: list[str] = []
+    last_ignored = False
+    for raw_line in stderr.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if any(sub in line for sub in IGNORED_FFPROBE_SUBSTRINGS):
+            last_ignored = True
+            continue
+        if FFPROBE_REPEAT_RE.match(line):
+            if last_ignored:
+                continue
+            kept.append(line)
+            continue
+        last_ignored = False
+        kept.append(line)
+    return kept
 
 
 SPOKEN_NUMERAL_LEAKS = re.compile(
@@ -143,13 +183,7 @@ def audit_ffprobe(video: Path, expect_soft_cc: bool) -> dict[str, Any]:
     chapters = data.get("chapters", [])
 
     issues: list[str] = []
-    stderr_lines = [
-        ln.strip()
-        for ln in proc.stderr.splitlines()
-        if ln.strip()
-        and "Unsupported codec with id 98314" not in ln
-        and "UDTA parsing failed retrying raw" not in ln
-    ]
+    stderr_lines = filter_ffprobe_stderr(proc.stderr)
     if stderr_lines:
         issues.append(f"ffprobe warnings: {' | '.join(stderr_lines)}")
     if not v_streams:
@@ -178,6 +212,18 @@ def audit_ffprobe(video: Path, expect_soft_cc: bool) -> dict[str, Any]:
     elif len(s_streams) > 1:
         issues.append(f"found {len(s_streams)} subtitle streams; expected <= 1")
 
+    parsed_chapters = [
+        {
+            "title": (c.get("tags") or {}).get("title", ""),
+            "start_s": round(float(c.get("start_time", 0.0)), 3),
+            "end_s": round(float(c.get("end_time", 0.0)), 3),
+        }
+        for c in chapters
+    ]
+    blank_chapters = [idx + 1 for idx, ch in enumerate(parsed_chapters) if not str(ch["title"]).strip()]
+    if blank_chapters:
+        issues.append(f"chapter(s) missing title: {blank_chapters[:8]}")
+
     duration = float(data.get("format", {}).get("duration", 0.0))
     return {
         "duration_s": round(duration, 3),
@@ -187,14 +233,7 @@ def audit_ffprobe(video: Path, expect_soft_cc: bool) -> dict[str, Any]:
         "subtitle_count": len(s_streams),
         "subtitle_codecs": [s.get("codec_name") for s in s_streams],
         "chapter_count": len(chapters),
-        "chapters": [
-            {
-                "title": (c.get("tags") or {}).get("title", ""),
-                "start_s": round(float(c.get("start_time", 0.0)), 3),
-                "end_s": round(float(c.get("end_time", 0.0)), 3),
-            }
-            for c in chapters
-        ],
+        "chapters": parsed_chapters,
         "warnings": proc.stderr.strip(),
         "issues": issues,
         "raw": data,
@@ -295,7 +334,7 @@ def lint_srt(cues: list[dict[str, Any]]) -> dict[str, Any]:
         warnings.append(f"{len(flicker_gaps)} mid-clause tiny gaps (1-45ms) that may flicker: {flicker_gaps[:8]}")
     if atomic_splits:
         issues.append(f"{len(atomic_splits)} atomic token split(s) across SRT breaks: {atomic_splits[:5]}")
-    pause_p50 = round(float(np.median(gaps)), 3) if gaps else 0.0
+    pause_p50 = round(linear_percentile(gaps, 50), 3) if gaps else 0.0
     if len(cues) >= 15 and pause_p50 < 0.08:
         warnings.append(f"median inter-cue pause is {pause_p50:.3f}s (< 0.08s; narration may feel breathless without sentence pauses)")
 
@@ -313,7 +352,7 @@ def lint_srt(cues: list[dict[str, Any]]) -> dict[str, Any]:
         "atomic_token_splits": atomic_splits,
         "mid_clause_flicker_gaps": len(flicker_gaps),
         "pause_p50_s": pause_p50,
-        "pause_p90_s": round(float(np.percentile(gaps, 90)), 3) if gaps else 0.0,
+        "pause_p90_s": round(linear_percentile(gaps, 90), 3) if gaps else 0.0,
         "pause_max_s": round(max(gaps), 3) if gaps else 0.0,
         "issues": issues,
         "warnings": warnings,
@@ -360,6 +399,9 @@ def audit_loudness(video: Path) -> dict[str, Any]:
 
 
 def audit_motion(video: Path, static_threshold: float = 1.2) -> dict[str, Any]:
+    import numpy as np
+    from PIL import Image
+
     with tempfile.TemporaryDirectory(prefix="audit-motion-") as td:
         out_pat = str(Path(td) / "f_%05d.png")
         run_cmd(
@@ -435,6 +477,9 @@ def audit_motion(video: Path, static_threshold: float = 1.2) -> dict[str, Any]:
 
 
 def build_sheets_and_safezone(video: Path, duration_s: float, out_dir: Path) -> dict[str, Any]:
+    import numpy as np
+    from PIL import Image, ImageDraw
+
     out_dir.mkdir(parents=True, exist_ok=True)
     n_desktop = 18
     # Sample evenly inside [2%, 98%] to avoid pure fade-in/fade-out black frames
@@ -555,6 +600,8 @@ def parse_spotcheck_spec(spec: str, duration_s: float) -> list[tuple[str, float]
 def build_labeled_sheet(video: Path, items: list[tuple[str, float]], out_path: Path) -> str | None:
     if not items:
         return None
+    from PIL import Image, ImageDraw
+
     n = len(items)
     cols = 3
     rows = math.ceil(n / cols)
@@ -635,15 +682,66 @@ def check_source_grounding(cues: list[dict[str, Any]], source_md: Path | None) -
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Audit a 1080p walkthrough video against broadcast gates.")
-    parser.add_argument("video", type=Path, help="Path to MP4 file")
-    parser.add_argument("--out-dir", type=Path, required=True, help="Directory for audit artifacts")
-    parser.add_argument("--srt", type=Path, default=None, help="Optional SRT path (else extracts embedded mov_text)")
+    parser = argparse.ArgumentParser(description="Audit a 1080p walkthrough video (or preflight draft SRT) against broadcast gates.")
+    parser.add_argument("video", type=Path, nargs="?", default=None, help="Path to MP4 file (omit for zero-dependency --srt preflight)")
+    parser.add_argument("--out-dir", type=Path, default=None, help="Directory for audit artifacts (required when auditing a video)")
+    parser.add_argument("--srt", type=Path, default=None, help="Optional SRT path (required when omitting video; else extracts embedded mov_text)")
     parser.add_argument("--source", type=Path, default=None, help="Optional source Markdown for numeric grounding check")
     parser.add_argument("--expect-soft-cc", action="store_true", help="Require 1 soft mov_text subtitle stream")
     parser.add_argument("--spotcheck", type=str, default=None, help="Comma-separated seconds or label=seconds to render spotcheck.jpg")
     parser.add_argument("--strict", action="store_true", help="Exit non-zero if any hard gate issue is found")
     args = parser.parse_args()
+
+    if args.video is None:
+        if args.expect_soft_cc or args.spotcheck is not None:
+            print("ERROR: --expect-soft-cc and --spotcheck require a video file", file=sys.stderr)
+            return 2
+        if args.srt is None:
+            print("ERROR: provide <video.mp4> --out-dir <dir>, or --srt <draft.srt> for preflight", file=sys.stderr)
+            return 2
+        if not args.srt.exists():
+            print(f"ERROR: SRT not found: {args.srt}", file=sys.stderr)
+            return 2
+        srt_text = args.srt.read_text(encoding="utf-8", errors="replace")
+        cues = parse_srt(srt_text) if srt_text else []
+        srt_report = lint_srt(cues)
+        grounding = check_source_grounding(cues, args.source)
+        all_issues = list(srt_report.get("issues", []))
+        preflight_pass = len(all_issues) == 0
+        summary = {
+            "mode": "srt_preflight",
+            "video": None,
+            "video_checked": False,
+            "srt": str(args.srt),
+            "subtitles": srt_report,
+            "source_grounding": grounding,
+            "hard_issues": all_issues,
+            "preflight_pass": preflight_pass,
+        }
+        if args.out_dir is not None:
+            args.out_dir.mkdir(parents=True, exist_ok=True)
+            (args.out_dir / "metrics.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        print(json.dumps(
+            {
+                "mode": "srt_preflight",
+                "video_checked": False,
+                "preflight_pass": preflight_pass,
+                "cue_count": srt_report.get("cue_count"),
+                "srt_max_line_chars": srt_report.get("max_line_chars"),
+                "srt_max_cue_s": srt_report.get("max_cue_duration_s"),
+                "srt_warnings": srt_report.get("warnings", []),
+                "unmatched_source_numbers": grounding.get("unmatched_numeric_tokens", []),
+                "hard_issues": all_issues,
+            },
+            indent=2,
+        ))
+        if args.strict and all_issues:
+            return 1
+        return 0
+
+    if args.out_dir is None:
+        print("ERROR: --out-dir is required when auditing a video file", file=sys.stderr)
+        return 2
 
     if not args.video.exists():
         print(f"ERROR: video not found: {args.video}", file=sys.stderr)
