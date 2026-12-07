@@ -11,6 +11,14 @@ flowchart LR
     B["Private Local Profile (~/.config/personal-skills/profiles/)"] -->|"Loaded on Demand"| C
 ```
 
+## Install with your AI agent
+
+Pick the skills you want and let **Claude Code, Codex, Cursor, or any coding agent** install them cleanly (preserving `SKILL.md` frontmatter and setting up any local profile under `~/.config/personal-skills/`):
+
+```text
+Inspect https://github.com/Popcornnnnnnnn/personal-skills and docs/SETUP.md. Ask me which skills I want to install, install only those into my agent's skills directory (keeping automation-skills out of shared skill dirs and preserving SKILL.md frontmatter), and help me configure any required local profile under ~/.config/personal-skills/ if needed.
+```
+
 ## Skills
 
 | Skill | Method |
@@ -38,6 +46,9 @@ flowchart LR
 
 Their scheduled tasks load these entries directly from the repository. Keep these entries out of shared agent skill directories.
 
+<details>
+<summary><strong>Manual installation &amp; maintenance notes (for agents or manual setup)</strong></summary>
+
 ## Install & Use
 
 - **Install selectively:** Each folder is a self-contained package (`SKILL.md` + optional scripts/assets). Installing a skill does not install external CLIs, sign into accounts, or enable schedules.
@@ -53,3 +64,5 @@ python3 tools/check_release.py
 
 - Authoritative local skills stay symlinked (`~/.cc-switch/skills/<skill>` → this checkout) and sync directly to GitHub after passing release and privacy checks.
 - Offline unit tests cover `tests/`, `english-learning/tests/`, `google-flow/scripts/`, `social-publish/tests/`, and `saved-content-review/scripts/` (these do not test live authenticated services).
+
+</details>

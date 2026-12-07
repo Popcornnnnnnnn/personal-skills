@@ -11,6 +11,14 @@ flowchart LR
     B["本地私有配置 (~/.config/personal-skills/profiles/)"] -->|"按需加载"| C
 ```
 
+## 让 AI Agent 帮你安装
+
+不用手动拷贝目录和核对依赖——直接把下面这段话发给 **Claude Code、Codex、Cursor 或任意编程 Agent**，按需挑选并安装技能：
+
+```text
+查看 https://github.com/Popcornnnnnnnn/personal-skills 和 docs/SETUP.md。先问我需要安装哪些技能，只把选中的技能安装到我当前 Agent 的技能目录中（不要把 automation-skills 装进通用技能目录，保留 SKILL.md frontmatter），如有需要再帮我配置 ~/.config/personal-skills/ 下的本地私有配置。
+```
+
 ## 技能列表
 
 | 技能 | 方法 |
@@ -38,6 +46,9 @@ flowchart LR
 
 对应定时任务直接从仓库读取这些技能。请勿将其安装到通用智能体技能目录。
 
+<details>
+<summary><strong>手动安装与维护说明（供 Agent 或手动排查参考）</strong></summary>
+
 ## 安装与使用
 
 - **按需安装：** 每个目录都是一个独立的技能包（`SKILL.md` + 可选的 `scripts/` 或资源）。安装技能不会自动安装外部 CLI、登录账号或启用定时任务。
@@ -53,3 +64,5 @@ python3 tools/check_release.py
 
 - 本地权威技能保持软链接状态（`~/.cc-switch/skills/<skill>` → 本仓库检出目录），在通过发布与隐私检查后直接同步至 GitHub。
 - 离线单元测试覆盖 `tests/`、`english-learning/tests/`、`google-flow/scripts/`、`social-publish/tests/` 与 `saved-content-review/scripts/`（这些测试不覆盖需要实时认证的线上服务）。
+
+</details>
