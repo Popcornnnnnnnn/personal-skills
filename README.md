@@ -23,7 +23,7 @@ Inspect https://github.com/Popcornnnnnnnn/personal-skills and docs/SETUP.md. Ask
 
 | Skill | Method |
 | --- | --- |
-| `council` | Get three independent model reviews on demand, with optional scoring, a usability guide, and a closing joke when the reviews inspire one |
+| `council` | Get three independent model reviews on demand, with optional scoring, usability and spec/drift review guides, and a closing joke when the reviews inspire one |
 | `delivery` | Choose a direct push or PR, then validate, handle review findings, and verify delivery |
 | `google-flow` | Drive Google Flow and Google Flow Music in BrowserOS neo with login, credit, download, and local depth-map prep checks |
 | `iphone-wireless` | Drive a physical iPhone over Wi-Fi via `iphone-wireless`, local Appium, and `wdio-mcp` |

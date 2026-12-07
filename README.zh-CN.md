@@ -23,7 +23,7 @@ flowchart LR
 
 | 技能 | 方法 |
 | --- | --- |
-| `council` | 按需获取三个模型各自独立的评审意见，提供可选评分与可用性指南；评审里有值得调侃的发现时，结尾可附个短笑话 |
+| `council` | 按需获取三个模型各自独立的评审意见，提供可选评分、可用性与设计文档/漂移评审指南；评审里有值得调侃的发现时，结尾可附个短笑话 |
 | `delivery` | 选择直接推送或通过 PR 交付，并完成验证、处理评审发现与结果核验 |
 | `google-flow` | 通过 BrowserOS neo 驱动 Google Flow 与 Google Flow Music，并校验登录、额度、下载及本地深度图预处理结果 |
 | `iphone-wireless` | 通过 `iphone-wireless`、本地 Appium 与 `wdio-mcp` 无线控制真机 iPhone |

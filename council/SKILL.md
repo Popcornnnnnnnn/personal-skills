@@ -20,7 +20,7 @@ In T3 Code, resolve the lineup with `orchestrator_capabilities` and pass setting
 
 ## Review
 
-1. Adapt the question to the problem. Give everyone the same goal, constraints, and authorized evidence. For usability, use the [UX reference](references/ux-review.md).
+1. Adapt the question to the problem. Give everyone the same goal, constraints, and authorized evidence. For usability, use the [UX reference](references/ux-review.md). For design docs, specs, or READMEs, use the [spec review reference](references/spec-review.md).
 2. Run independent, read-only reviews in parallel when supported. Ask for conclusions, evidence, and what would change the answer.
 3. Verify findings and report who reviewed, key findings, disagreements, and gaps. A verified blocker counts even if only one reviewer finds it. Follow project rules and authorization for changes or PR updates.
 
