@@ -76,6 +76,44 @@ class PublicHelperTests(unittest.TestCase):
         self.assertTrue(any('machine-specific home' in item for item in errors))
         self.assertTrue(any('unresolved' in item for item in errors))
 
+    def test_release_check_enforces_anchors_orphans_readme_secrets_and_budgets(self):
+        module = load('release_check_strict', 'tools/check_release.py')
+        package = self.home / 'strict_release'
+        skill = package / 'sample'
+        (skill / 'references').mkdir(parents=True)
+        (skill / 'agents').mkdir(parents=True)
+        (package / 'LICENSE').write_text('MIT')
+        (package / 'README.md').write_text('# Skills\n\n| `ghost` | missing |\n')
+        fake_ip = '.'.join(['47', '92', '10', '20'])
+        (skill / 'SKILL.md').write_text(
+            '---\nname: sample\ndescription: "Fixture skill"\n---\n'
+            f'See [bad anchor](references/used.md#does-not-exist) and host {fake_ip}.\n'
+            + ('x' * 9500) + '\n'
+        )
+        (skill / 'references' / 'used.md').write_text('# Real Heading\n\nOk.\n')
+        (skill / 'references' / 'orphan.md').write_text('# Orphan\n\nNever linked.\n')
+        (skill / 'agents' / 'openai.yaml').write_text('bad_key:\n  foo: bar\n')
+        errors, _, _ = module.check(package, strict_hygiene=True)
+        joined = '\n'.join(errors)
+        self.assertIn('broken markdown anchor', joined)
+        self.assertIn(fake_ip, joined)
+        self.assertIn('orphan.md', joined)
+        self.assertIn('missing top-level skill `sample`', joined)
+        self.assertIn('stale skill `ghost`', joined)
+        self.assertIn('unexpected top-level keys', joined)
+        self.assertIn('max_skill_md budget', joined)
+
+    def test_release_check_preserves_learn_implicit_invocation_policy(self):
+        module = load('release_check_learn', 'tools/check_release.py')
+        package = self.home / 'learn_release'
+        skill = package / 'learn'
+        (skill / 'agents').mkdir(parents=True)
+        (package / 'LICENSE').write_text('MIT')
+        (skill / 'SKILL.md').write_text('---\nname: learn\ndescription: "Capture lessons"\n---\nBody.\n')
+        (skill / 'agents' / 'openai.yaml').write_text('policy:\n  allow_implicit_invocation: true\n')
+        errors, _, _ = module.check(package)
+        self.assertTrue(any('allow_implicit_invocation: false' in e for e in errors))
+
     def test_shop_search_fresh_install_and_argv_translation(self):
         module = load('shop_search_cli', 'shop-search/scripts/search.py')
         with patch.dict(os.environ, {}, clear=True), patch.object(module.shutil, 'which', return_value=None):
