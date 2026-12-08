@@ -10,6 +10,10 @@ disable-model-invocation: true
 
 Use three equal votes and `high` reasoning. Honor any lineup the user requests.
 
+When `~/.local/bin/pick-model` is available, run `pick-model council` first to resolve three distinct model families—keeping Antigravity (`gemini-4-neon`, `thought_level=high`) as the primary vote and preferring active free/promo quotas for the remaining two slots before falling back to the baseline below. If a promo hits quota/429, mark it with `pick-model cooldown <id> --until tomorrow` and use the next candidate from `pick-model council`.
+
+Baseline fallback lineup (when `pick-model` is unavailable or no promos are active):
+
 | Provider | Model ID | T3 Code option |
 | --- | --- | --- |
 | Antigravity | `gemini-4-neon` | `thought_level=high` |
