@@ -15,7 +15,7 @@ An explicit user choice to push directly or waive review overrides workflow defa
 ## Before either path
 
 - Read the task and project rules. Verify the target repo, branch, and publication scope.
-- Check `git status`, preserve unrelated changes, and stage only task files. Check the diff for secrets or private data.
+- Check `git status` and check the diff for secrets or private data. In agent-managed repos where the user does not hand-edit files, own your delivery end-to-end (verify, commit, and push completed work so no dirty tree is left behind). If you encounter prior-agent uncommitted changes in an owned repo that are clean, safe, and pass checks, commit and push them rather than asking the user to review or triage diffs; ask only if changes are broken, conflicting, or cross an approval/risk gate. Otherwise preserve unrelated human edits and stage only task files.
 - Reuse an existing GitHub Issue or PR and verify ownership before taking over. Open a new Issue only for substantive bugs, features, or tracked follow-up.
 
 ## Direct push
