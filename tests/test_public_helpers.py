@@ -146,6 +146,78 @@ class PublicHelperTests(unittest.TestCase):
             ['search', 'SN850X 4TB', '--platforms', 'all'],
         )
 
+    def test_x_search_usage_logging_balance_and_stats(self):
+        module = load('x_search_cli', 'x-search/scripts/search.py')
+        log_file = self.home / 'x-search-usage.jsonl'
+        responses = [
+            {'balance_usd': 10.0},
+            {
+                'tweets': [
+                    {
+                        'id_str': '12345',
+                        'user': {'screen_name': 'opencode', 'name': 'OpenCode'},
+                        'tweet_created_at': 'Tue Dec 08 09:00:00 +0000 2026',
+                        'full_text': 'Released v2',
+                        'favorite_count': 42,
+                    }
+                ],
+                'next_cursor': 'cur-2',
+            },
+            {'balance_usd': 9.9998},
+            {'balance_usd': 9.9998},
+            {'balance_usd': 9.9998},
+        ]
+
+        class FakeResp:
+            def __init__(self, payload):
+                self._payload = payload
+            def read(self):
+                return json.dumps(self._payload).encode('utf-8')
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+
+        def fake_urlopen(req, timeout=30):
+            return FakeResp(responses.pop(0))
+
+        env = {'SOCIALDATA_API_KEY': 'test-key-not-secret', 'X_SEARCH_USAGE_LOG': str(log_file)}
+        with patch.dict(os.environ, env, clear=True), patch.object(module.urllib.request, 'urlopen', side_effect=fake_urlopen):
+            out = io.StringIO()
+            with patch.object(sys, 'stdout', out):
+                rc = module.main(['from:opencode', '--caller', 'mint'])
+            self.assertEqual(rc, 0)
+            payload = json.loads(out.getvalue())
+            self.assertEqual(len(payload['posts']), 1)
+            self.assertEqual(payload['posts'][0]['url'], 'https://x.com/opencode/status/12345')
+
+            # Verify JSONL usage log recorded exact cost delta without leaking key
+            raw_log = log_file.read_text(encoding='utf-8')
+            self.assertNotIn('test-key-not-secret', raw_log)
+            rec = json.loads(raw_log.strip())
+            self.assertEqual(rec['caller'], 'mint')
+            self.assertEqual(rec['status'], 200)
+            self.assertEqual(rec['posts_count'], 1)
+            self.assertEqual(rec['cost_usd'], 0.0002)
+
+            # Verify --balance --json
+            bal_out = io.StringIO()
+            with patch.object(sys, 'stdout', bal_out):
+                rc_bal = module.main(['--balance', '--json'])
+            self.assertEqual(rc_bal, 0)
+            self.assertEqual(json.loads(bal_out.getvalue())['balance_usd'], 9.9998)
+
+            # Verify --stats --json
+            stats_out = io.StringIO()
+            with patch.object(sys, 'stdout', stats_out):
+                rc_stats = module.main(['--stats', '--json'])
+            self.assertEqual(rc_stats, 0)
+            stats = json.loads(stats_out.getvalue())
+            self.assertEqual(stats['balance_usd'], 9.9998)
+            self.assertTrue(stats['balance_live'])
+            self.assertEqual(stats['today']['calls'], 1)
+            self.assertEqual(stats['today']['by_caller']['mint']['cost_usd'], 0.0002)
+
 
 if __name__ == '__main__':
     unittest.main()
