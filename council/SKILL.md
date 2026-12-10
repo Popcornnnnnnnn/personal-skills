@@ -8,9 +8,9 @@ disable-model-invocation: true
 
 ## Reviewers
 
-Use three equal votes and `high` reasoning. Honor any lineup the user requests.
+Use equal votes across distinct model families (minimum 3 seats, auto-expanding to 4–5+ seats when additional active free/promo/burn-down families are available) with `high` reasoning. Honor any lineup or seat count the user requests.
 
-When `~/.local/bin/pick-model` is available, run `pick-model council` first (or `pick-model council --complex` for complex tasks, architecture, or plan discussions so approved heavyweight models like `codex / gpt-6.2-astra` join in parallel) to resolve three distinct model families—keeping Antigravity (`gemini-4-neon`, `thought_level=high`) as the primary vote and preferring active free/promo quotas for the remaining two slots before falling back to the baseline below. If a promo hits quota/429, mark it with `pick-model cooldown <id> --until tomorrow` and use the next candidate from `pick-model council`.
+When `~/.local/bin/pick-model` is available, run `pick-model council` first (or `pick-model council --complex` for complex tasks, architecture, or plan discussions so approved heavyweight models like `cursor / grok-4.7` and `codex / gpt-6.2-astra` lead alongside `antigravity_2 / gemini-4-neon`; pass `--count N` to cap/expand seats) to resolve distinct model families—keeping Antigravity (`gemini-4-neon`, `thought_level=high`) as Seat 1 and seating active free/promo/burn-down quotas across Seats 2–5 before falling back to baseline only when fewer than 3 seats are filled. If a promo hits quota/429, mark it with `pick-model cooldown <id> --until tomorrow` and use the next candidate from `pick-model council`.
 
 Baseline fallback lineup (when `pick-model` is unavailable or no promos are active):
 
