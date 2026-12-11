@@ -34,6 +34,7 @@ Inspect https://github.com/Popcornnnnnnnn/personal-skills and docs/SETUP.md. Ask
 | `shop-search` | Search JD, Taobao/Tmall, Xianyu, and SMZDM in parallel via `shop-research-mcp` and BrowserOS neo with top-N SKU verification |
 | `social-publish` | Prepare truthful platform-specific launch packages and a pre-publish Notion review gate |
 | `telegram-digest` | Export Telegram group/channel transcripts and shared images read-only via `tdl` for cited key-point digests |
+| `ui-vault` | Query the local `ui-vault` CLI for curated Design DNA and clean-room interactive UI recipes during frontend work |
 | `voice-memo-notion` | Preserve transcript evidence and verify saved recording notes |
 | `walkthrough-video` | Render narrated 1080p walkthrough videos with neural TTS, preview checks, and single-layer subtitles |
 | `x-search` | Search public X posts through a configured SocialData account |

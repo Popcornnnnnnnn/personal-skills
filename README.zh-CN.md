@@ -34,6 +34,7 @@ flowchart LR
 | `shop-search` | 通过 `shop-research-mcp` 与 BrowserOS neo 并行搜索京东、淘宝/天猫、闲鱼与什么值得买，并支持头部商品 SKU 核验 |
 | `social-publish` | 准备如实的各平台发布物料与发布前 Notion 审核门控 |
 | `telegram-digest` | 通过 `tdl` 只读导出 Telegram 群组/频道消息与图片截图，用于提炼带引用的要点摘要 |
+| `ui-vault` | 做前端与 UI 设计时按需调用本地 `ui-vault` CLI，检索站点 Design DNA 与零版权可运行交互配方 |
 | `voice-memo-notion` | 保留语音转录证据并核验已保存的录音笔记 |
 | `walkthrough-video` | 使用神经网络 TTS、预览校验与单层字幕渲染 1080p 旁白演示视频 |
 | `x-search` | 通过已配置的 SocialData 账号搜索公开 X 帖子 |
