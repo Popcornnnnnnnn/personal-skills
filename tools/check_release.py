@@ -316,7 +316,7 @@ def run_all_tests(root: Path) -> int:
 
 def check_skill_links(root: Path, links_dir: Path | None = None) -> list[str]:
     root = Path(root).resolve()
-    link_root = (links_dir or (Path.home() / '.cc-switch' / 'skills')).resolve()
+    link_root = (links_dir or (Path.home() / '.local/share/agentctl/skills')).resolve()
     if not link_root.is_dir():
         return [f'Skill link directory not found: {link_root}']
     files = release_files(root)
