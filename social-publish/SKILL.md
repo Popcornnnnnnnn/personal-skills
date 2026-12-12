@@ -5,17 +5,15 @@ description: "Prepare platform-specific publishing packages and a Notion pre-pub
 
 # Social Publish
 
-Create platform-native publishing packages for Reddit, X, Product Hunt, LINUX DO, RedNote (Xiaohongshu), and any requested launch channel, gated by a standardized Notion pre-publish review page. Never recycle one generic announcement across platforms.
+## Approval and storage
 
-## Boundaries & storage
-
-- **Review first:** Prepare local packages and the Notion pre-publish review page first. Never publish, submit, schedule, or automate engagement on any channel without explicit per-channel user approval after review.
+- Prepare distinct local packages for each audience and a Notion review page. Publishing, submitting, scheduling or automating engagement requires explicit user approval for each channel after review.
 - **Manual-only channels:** Never automate logins, uploads, drafts, or posting on RedNote (Xiaohongshu) or Douyin, and leave mobile-app TikTok posting to the user when attaching trending sounds.
 - Keep promotional assets outside the product repo by default, organized in the caller's campaign directory (`README.md`, `reddit/<community>/`, `x/`, `product-hunt/`, `linux-do/`, `xiaohongshu/` or `xiaohongshu/<note-slug>/`). Never invent metrics, adoption, pricing, or product behavior.
 
 ## Pre-publish Notion review gate
 
-Before any live publish, build or update a Notion pre-publish review page (via `notion-writing`) containing:
+Use `notion-writing` to prepare the review before publication. Include all four items.
 1. **Channel readiness matrix:** Separate **agent-publishable** (paused pending per-channel chat approval), **waiting on sign-in/onboarding**, and **manual-only** channels (RedNote, Douyin, mobile TikTok with trending sounds).
 2. **Complete copy & notes:** Exact titles, bodies, threads, hashtags, links, pinned comments, and fact-only Product Hunt Maker notes.
 3. **Uploaded media:** Native Notion uploads for inline preview (zero local paths or session IDs in reader text).

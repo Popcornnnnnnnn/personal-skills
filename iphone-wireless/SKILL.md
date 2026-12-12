@@ -5,33 +5,18 @@ description: "Default workflow for wireless real-iPhone automation using WebDriv
 
 # iPhone Wireless
 
-Operate a physical iPhone over Wi-Fi using Appium + `wdio-mcp` backed by an on-demand WebDriverAgent (`xcodebuild test-without-building`) runner managed by `~/.local/bin/iphone-wireless`.
-
-## Default routing
-
-- Use this wireless `wdio-mcp` workflow by default for physical iPhone tasks.
-- Switch to USB-only `iphone_use` only when the user explicitly requests `iphone_use`, a wired USB workflow, or the `iphone_use` live sidebar preview.
+Use Wi-Fi by default. Use USB-only `iphone_use` only on explicit request for that tool, a wired workflow or its live sidebar preview.
 
 ## Preflight
 
 1. Read `~/.config/personal-skills/profiles/iphone-wireless/SKILL.md` once at the start of the task if it exists for this Mac's device settings and local preferences.
 2. Run `~/.local/bin/iphone-wireless start` before every automation task. Use `~/.local/bin/iphone-wireless status` only for a read-only status check.
-   - Reuses a healthy Wi-Fi WDA + Appium pair immediately when already running.
-   - Otherwise cold-starts WDA over Wi-Fi, detects the current LAN WDA URL dynamically, and starts Appium (`127.0.0.1:4723`) with `--default-capabilities` preconfigured (`appium:webDriverAgentUrl`, `appium:skipLogCapture: true`, zero idle/animation wait).
-3. Copy the returned `session_args` object directly for `start_session`.
+   The launcher reuses or starts WDA and Appium on Wi-Fi, detects the device URL and sets the server defaults.
 
 ## `wdio-mcp` workflow
 
-1. **Start session (flat args only):**
-   Call `wdio-mcp` tool `start_session` with ONLY the flat primitive fields from `session_args`:
-   - `platform`: `"ios"`
-   - `deviceName`: from `session_args`
-   - `platformVersion`: from `session_args`
-   - `udid`: from `session_args`
-   - `noReset`: `true`
-   - `autoAcceptAlerts`: `false`
-   - **Do NOT pass nested `capabilities` or `appiumConfig` objects** when invoking `wdio-mcp` through lazy MCP wrappers that stringify nested records (Appium `--default-capabilities` already supplies them).
-   - **Never combine `appium:usePreinstalledWDA` with `appium:webDriverAgentUrl`**, including via server defaults. The launcher already supplies the URL. Omit `appium:usePreinstalledWDA` entirely to protect the installed WDA runner.
+1. **Start session.** Pass only the flat primitive fields from `session_args` to `start_session` (`platform: "ios"`, `deviceName`, `platformVersion`, `udid`, `noReset: true`, `autoAcceptAlerts: false`). Omit nested `capabilities` and `appiumConfig`.
+   **Never combine `appium:usePreinstalledWDA` with `appium:webDriverAgentUrl`**, including server defaults. The launcher sets the URL. Omit `appium:usePreinstalledWDA` to protect the installed runner.
 2. **Observe and act:**
    - Call `snapshot` to read the accessibility tree and element refs (`[ref=eN]`).
    - Act using refs (`click_element`, `set_value`, `perform_actions`, `scroll`, or `enable_tools` for mobile-specific tools like `tap_element`, `swipe`, `list_apps`, `get_app_state`, `hide_keyboard`).
