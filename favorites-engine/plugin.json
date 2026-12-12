@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "favorites-engine",
   "displayName": "Favorites Engine",
-  "description": "High-speed deterministic engine for Daily Favorites Processing: SQLite WAL ledger, Zero-LLM empty fast-gate, BrowserOS neo Saved Helpers, change-gated 4fps Apple Vision OCR, and direct Notion REST publishing with incremental dedup cache.",
+  "description": "High-speed deterministic engine for Daily Favorites Processing: SQLite WAL ledger, Zero-LLM empty fast-gate, change-gated 4fps Apple Vision OCR, and direct Notion REST publishing with incremental dedup cache.",
   "version": "0.1.0",
   "logo": "logo.svg",
   "license": "MIT",
@@ -13,7 +13,6 @@
     "sqlite",
     "ocr",
     "apple-vision",
-    "browseros-neo",
     "mcp"
   ]
 }

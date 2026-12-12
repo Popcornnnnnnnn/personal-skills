@@ -11,7 +11,6 @@ from . import __version__
 from .config import load_config
 from .fast_gate import build_worklist, probe_bilibili_cli
 from .micro_capture import run_micro_probe
-from .neo_helpers import build_parallel_probe_script
 from .notion_client import NotionRestClient, verify_local_writing_skill
 from .sqlite_ledger import SQLiteLedger
 from .vision_ocr import analyze_video_change_gated_4fps
@@ -31,17 +30,6 @@ TOOLS = [
         "name": "favorites_probe_bilibili",
         "description": "Deterministically probe scoped Bilibili favorite folders via authenticated bili CLI in <1s.",
         "inputSchema": {"type": "object", "properties": {}},
-    },
-    {
-        "name": "favorites_neo_probe_script",
-        "description": "Generate a ready-to-run parallel BrowserOS neo `run` script for XHS, Douyin, and TikTok favorites (optionally registering Saved Helpers in Neo).",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "save_helpers": {"type": "boolean", "default": False},
-                "close_tabs": {"type": "boolean", "default": True},
-            },
-        },
     },
     {
         "name": "favorites_plan_worklist",
@@ -153,15 +141,6 @@ def _dispatch_tool(
             expected_account=cfg.accounts.get("bilibili", ""),
             tz=tz,
         )
-    if name == "favorites_neo_probe_script":
-        return {
-            "script": build_parallel_probe_script(
-                accounts=cfg.accounts,
-                tiktok_account=cfg.tiktok_account,
-                close_tabs=bool(arguments.get("close_tabs", True)),
-                save_helpers=bool(arguments.get("save_helpers", False)),
-            )
-        }
     if name == "favorites_plan_worklist":
         brief = ledger.compile_agent_brief(
             accounts=cfg.accounts,

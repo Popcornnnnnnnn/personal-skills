@@ -1,10 +1,10 @@
 # Platform coverage and cleanup evidence
 
-Verify the intended live account and selected collection/folders before any scan or cleanup. Account IDs and allowed folders are local configuration, not examples to copy from this package. Prefer configured query/refresh interfaces, using BrowserOS neo for required authenticated page interaction.
+Verify the intended live account and selected collection/folders before any scan or cleanup. Account IDs and allowed folders are local configuration, not examples to copy from this package. Prefer configured query/refresh interfaces, using Chrome for required authenticated page interaction.
 
 ## Xiaohongshu
 
-Use the existing login in BrowserOS neo. Confirm the intended profile and active Favorites tab before collection. Follow the shared browser rules and `browseros-neo` for browser selection and task-tab cleanup.
+Use the existing login in Chrome. Confirm the intended profile and active Favorites tab before collection. Follow the shared browser rules and `chrome-handoff` for browser selection and task-tab cleanup.
 
 Enumerate virtualized cards and available pages. Deduplicate stable note IDs and record the displayed total, accessible unique count, pagination endpoint, and inaccessible records separately. The endpoint does not explain a count gap. Keep canonical note URLs in the inventory and any required access parameters in scoped execution evidence.
 
@@ -16,7 +16,7 @@ Save the inventory with source links, summaries, and reading coverage. Apply the
 
 Verify the selected favorites/video view and wait for actual records or a positive empty-state message. Collections, music, likes and other tabs are separate scopes. Preserve stable content IDs and access limitations; loading or blocked pages do not prove emptiness.
 
-If a public media lookup exposes no media while the exact post plays in the authorized Neo session, do not label the account expired. When the installed downloader documents a content-only page-data input, pass only that post's stable ID and rendered media fields through that supported input. Verify the page URL, loaded player and source identity first; retain the original lookup error and acquisition/readback receipts. Do not export authentication, unrelated page state or invent a private API fallback. If the supported bridge is unavailable, retain the item with the exact access gap.
+If a public media lookup exposes no media while the exact post plays in the authorized Chrome session, do not label the account expired. When the installed downloader documents a content-only page-data input, pass only that post's stable ID and rendered media fields through that supported input. Verify the page URL, loaded player and source identity first; retain the original lookup error and acquisition/readback receipts. Do not export authentication, unrelated page state or invent a private API fallback. If the supported bridge is unavailable, retain the item with the exact access gap.
 
 ## Bilibili
 
@@ -24,7 +24,7 @@ Verify the current account and exact owned folder memberships. Process only the 
 
 ## TikTok Favorites
 
-Use the owner profile's `tiktok.json` for the authorized account and first collection day. Confirm the signed-in Profile handle and selected Favorites → Posts tab in Neo. Keep Collections, Liked and uploads out of scope. Record the displayed Posts total, stable numeric IDs and canonical creator post URLs. Compare unique cards to the displayed total and retain a count gap if pagination ends or access fails early. An empty collection needs explicit no-posts evidence.
+Use the owner profile's `tiktok.json` for the authorized account and first collection day. Confirm the signed-in Profile handle and selected Favorites → Posts tab in Chrome. Keep Collections, Liked and uploads out of scope. Record the displayed Posts total, stable numeric IDs and canonical creator post URLs. Compare unique cards to the displayed total and retain a count gap if pagination ends or access fails early. An empty collection needs explicit no-posts evidence.
 
 Open a post from Favorites when direct navigation fails. Confirm that the open player or photo carousel belongs to the selected ID before reading. For video, inspect duration, audio and visual carriers. Fetch only caption URLs exposed for the exact post and check the whole track against the video's timeline and relevant visuals. Use the existing reading and recognition rules for gaps. For media archival, use the configured full-original route and verify every item. If only the browser player is available and the installed tools cannot obtain the exact source media, retain it with the precise gap.
 

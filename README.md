@@ -3,7 +3,7 @@
 **English** · [简体中文](README.zh-CN.md)
 
 Personal working methods and reusable workflows for coding agents ([MIT License](LICENSE)).
-Defaults reflect explicit preferences—BrowserOS neo for web tasks, compact desktop UIs, explicit human authorization, and readback-verified completion—while user requests and project rules always take priority.
+Defaults reflect explicit preferences—Chrome for web tasks, compact desktop UIs, explicit human authorization, and readback-verified completion—while user requests and project rules always take priority.
 
 ```mermaid
 flowchart LR
@@ -25,13 +25,13 @@ Inspect https://github.com/Popcornnnnnnnn/personal-skills and docs/SETUP.md. Ask
 | --- | --- |
 | `council` | Get independent reviews from three or more model families on demand, with optional scoring, usability and spec/drift review guides, and a closing joke when the reviews inspire one |
 | `delivery` | Choose a direct push or PR, then validate, handle review findings, and verify delivery |
-| `google-flow` | Drive Google Flow and Google Flow Music in BrowserOS neo with login, credit, download, and local depth-map prep checks |
+| `google-flow` | Drive Google Flow and Google Flow Music in Chrome with login, credit, download, and local depth-map prep checks |
 | `iphone-wireless` | Control a real iPhone over Wi-Fi with Appium, flat session arguments and manual permission handling |
 | `learn` | Capture lessons into rules, skills, or concise notes with a fast diff-first flow and an optional deep review mode |
 | `linkget` | Use the installed CLI's help to choose a command, verify the result, and report recurring problems. |
 | `mac-app` | Replace apps and verify cleanup of confirmed obsolete copies |
 | `notion-writing` | Write and file in Notion, and verify authorized whole-page trash or restore |
-| `shop-search` | Search JD, Taobao/Tmall, Xianyu, and SMZDM in parallel via `shop-research-mcp` and BrowserOS neo with top-N SKU verification |
+| `shop-search` | Search JD, Taobao/Tmall, Xianyu, and SMZDM in parallel using Chrome or a supported shopping connector with top-N SKU verification |
 | `social-publish` | Prepare verified copy and a Notion review before approval for each channel |
 | `telegram-digest` | Export Telegram group/channel transcripts and shared images read-only via `tdl` for cited key-point digests |
 | `ui-vault` | Query the local `ui-vault` CLI for curated Design DNA and clean-room interactive UI recipes during frontend work |

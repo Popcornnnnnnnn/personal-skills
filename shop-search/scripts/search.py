@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified domestic shopping CLI wrapper delegating to shop-research-mcp (BrowserOS neo)."""
+"""Unified domestic shopping CLI wrapper delegating to the configured shop-research-mcp backend."""
 
 from __future__ import annotations
 

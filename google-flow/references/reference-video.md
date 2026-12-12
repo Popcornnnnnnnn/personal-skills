@@ -10,7 +10,7 @@ Follow the [Flow preflight](../SKILL.md#routing-safety--preflight) for authorize
 
 ## Attach and preview
 
-1. Upload via BrowserOS neo `upload`. In the `+` picker choose **Videos** first and attach `<depth.mp4>`. Verify the duration (e.g. `15s` or `15 秒`) in the prompt footer before adding individual sheets from **Images**. Check it again before submitting to avoid an unintended 8-second image-only job.
+1. Upload via Chrome `browser_file_upload`. In the `+` picker choose **Videos** first and attach `<depth.mp4>`. Verify the duration (e.g. `15s` or `15 秒`) in the prompt footer before adding individual sheets from **Images**. Check it again before submitting to avoid an unintended 8-second image-only job.
 2. Identify characters by clothing or visual features so they can cross positions. Keep the prompt concise. Use images for faces and outfits only. Follow the video for motion, cuts, framing, lighting and staging.
 3. Report the live cost and balance. Within the approved budget, generate one `360p` draft (`x1`, at most 15 seconds). Download and verify the file, restore authorized audio and compare six frames from the matching source segment.
 
@@ -21,4 +21,4 @@ python3 scripts/flow_video_prep.py compare --original orig.mp4 --generated final
 
 Preview the result and inspect the comparison before spending credits on more clips, `720p` or a `1080p` upscale. Example costs are 20 credits for the draft, 60 for HD and 5 extra for upscaling. Verify each price in the UI.
 
-If `browseros-neo` is unavailable, report the blocker. Only use an authorized harness with `browseros-neo`. Never fall back to scrapers.
+If `chrome-handoff` is unavailable, report the blocker. Only use an authorized harness with `chrome-handoff`. Never fall back to scrapers.

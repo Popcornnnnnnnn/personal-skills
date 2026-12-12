@@ -86,9 +86,9 @@ def run_micro_probe(
         },
         "notion_cache": brief["notion_dedup_cache"],
         "next_action": (
-            "Process Bilibili items or run full BrowserOS neo 4-platform sweep"
+            "Process Bilibili items or run full four-platform review"
             if bili["accessible_count"] > 0 or brief["pending_items_count"] > 0
-            else "Bilibili verified empty; run Neo Saved Helpers to check XHS/Douyin/TikTok"
+            else "Bilibili verified empty; use the authorized browser to check XHS/Douyin/TikTok"
         ),
     }
     if notify:

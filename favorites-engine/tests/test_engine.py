@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from engine.fast_gate import build_worklist, is_verified_empty_snapshot
-from engine.neo_helpers import NEO_HELPERS, build_parallel_probe_script
 from engine.notion_client import HUMAN_OWNED_FIELDS, markdown_to_notion_blocks, verify_local_writing_skill
 from engine.sqlite_ledger import SQLiteLedger
 from engine.vision_ocr import analyze_video_change_gated_4fps
@@ -193,7 +192,7 @@ class TestFastGateAndWorklist(unittest.TestCase):
         self.assertEqual(wl_busy["new_work_items"][0]["key"], "douyin:8888888888888888888")
 
 
-class TestNotionMarkdownAndNeoHelpers(unittest.TestCase):
+class TestNotionMarkdown(unittest.TestCase):
     def test_markdown_to_blocks(self) -> None:
         md = (
             "# Heading 1\n\n"
@@ -223,14 +222,6 @@ class TestNotionMarkdownAndNeoHelpers(unittest.TestCase):
             ],
         )
         self.assertIn("Tags", HUMAN_OWNED_FIELDS)
-
-    def test_neo_helpers_contain_no_personal_ids(self) -> None:
-        for name, meta in NEO_HELPERS.items():
-            self.assertIn("async (browser, page, inputs = {})", meta["source"], name)
-        script = build_parallel_probe_script(accounts={"xhs": "demo_xhs", "douyin": "demo_dy"}, tiktok_account="demo_tt")
-        self.assertIn("demo_xhs", script)
-        self.assertIn("Promise.allSettled", script)
-
 
 class TestAppleVision4fpsOCR(unittest.TestCase):
     def test_change_gated_4fps_on_generated_video(self) -> None:

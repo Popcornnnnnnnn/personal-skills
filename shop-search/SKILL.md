@@ -1,18 +1,18 @@
 ---
 name: shop-search
-description: "Fast unified product search and SKU price verification across Chinese domestic platforms (JD, Taobao/Tmall, Xianyu/Goofish, and SMZDM) via shop-research-mcp and BrowserOS neo. Use for comparing prices, checking deals/subsidies, and verifying exact SKUs without adding to cart or purchasing."
+description: "Fast unified product search and SKU price verification across Chinese domestic platforms (JD, Taobao/Tmall, Xianyu/Goofish, and SMZDM) using Chrome or a supported shopping connector. Use for comparing prices, checking deals/subsidies, and verifying exact SKUs without adding to cart or purchasing."
 ---
 
 # Domestic Shopping Search (JD, Taobao/Tmall, Xianyu, SMZDM)
 
-Read-only shopping research across Chinese domestic platforms powered by `shop-research-mcp` over BrowserOS neo. Never add items to a cart, start checkout, or bypass a login/CAPTCHA challenge.
+Read-only shopping research across Chinese domestic platforms using Chrome for direct inspection. Never add items to a cart, start checkout, or bypass a login/CAPTCHA challenge.
 
 ## Entrypoints
 
-Use the `shop-research` MCP tools directly when available (`search_products`, `get_product_detail`, `get_product_reviews`, `compare_products`, `runtime_status`, `resume_collection`), or run the bundled CLI wrapper `scripts/search.py` (which delegates to the configured `shop-research` binary):
+Use `chrome-handoff` for direct read-only searches and SKU verification. Only if the separately installed backend supports the authorized browser, use the `shop-research` MCP tools (`search_products`, `get_product_detail`, `get_product_reviews`, `compare_products`, `runtime_status`, `resume_collection`), or run the bundled CLI wrapper `scripts/search.py` (which delegates to the configured `shop-research` binary):
 
 ```sh
-# 1. Check Neo endpoint & risk-latch status
+# 1. Check the optional backend & risk-latch status
 python3 scripts/search.py status
 
 # 2. Fast parallel search across all domestic platforms + top-N exact SKU check
@@ -30,7 +30,7 @@ python3 scripts/search.py detail "https://item.jd.com/100012345678.html" --sku-f
 # 4. Single-platform shorthand
 python3 scripts/search.py jd "SN850X 4TB" --limit 10
 
-# 5. Clear risk latch only after the user resolves login/CAPTCHA in BrowserOS neo
+# 5. Clear risk latch only after the user resolves login/CAPTCHA in Chrome
 python3 scripts/search.py resume
 
 # 6. Gently refresh homepage cookies on Taobao, JD, and Xianyu and report any expired sessions
@@ -52,11 +52,11 @@ python3 scripts/search.py keepalive
 4. **Report a scannable comparison with honest coverage:**
    - Show: **Model / Verified SKU · Platform & Store Tier · Price (+ Promo/Subsidy Note) · Freshness · Direct Link**.
    - Distinguish search-card leads from verified SKU prices.
-   - If a platform trips `RiskBlockedError` (login wall or CAPTCHA), stop retrying that platform, report the exact retained Neo tab/blocker honestly, present any partial results from unaffected platforms, and only run `resume` after the user clears the challenge in BrowserOS neo.
+   - If a platform trips `RiskBlockedError` (login wall or CAPTCHA), stop retrying that platform, report the exact retained task tab/blocker honestly, present any partial results from unaffected platforms, and only run `resume` after the user clears the challenge in Chrome.
 
 ## Safety & Credential Boundaries
 
-- All browser access goes through the configured BrowserOS neo loopback MCP endpoint; never silently switch to daily Chrome, extract cookies, or revive legacy scraping bridges unless the user explicitly asks.
+- Use the authorized Chrome profile. Do not extract cookies, switch profiles or revive retired scraping bridges.
 - Never attempt to solve or bypass a CAPTCHA, verification slider, or login gate.
 - Keep detail verification bounded (at most 5 finalists per search unless the user asks for deeper comparison).
 

@@ -11,7 +11,6 @@ from zoneinfo import ZoneInfo
 from .config import load_config
 from .fast_gate import build_worklist, probe_bilibili_cli
 from .micro_capture import run_micro_probe
-from .neo_helpers import NEO_HELPERS, build_parallel_probe_script
 from .notion_client import NotionRestClient, verify_local_writing_skill
 from .sqlite_ledger import SQLiteLedger
 from .vision_ocr import analyze_video_change_gated_4fps
@@ -49,12 +48,6 @@ def main(argv: list[str] | None = None) -> int:
 
     # 5. probe-bili
     sub.add_parser("probe-bili", help="Probe scoped Bilibili folders via authenticated bili CLI")
-
-    # 6. neo-script
-    p_neo = sub.add_parser("neo-script", help="Print ready-to-run BrowserOS neo parallel probe script")
-    p_neo.add_argument("--save-helpers", action="store_true", help="Also save versioned helpers into BrowserOS neo")
-    p_neo.add_argument("--keep-tabs", action="store_true", help="Leave opened tabs open instead of closing")
-    p_neo.add_argument("--list-helpers", action="store_true", help="List built-in helper names & hosts as JSON")
 
     # 7. plan-worklist
     p_wl = sub.add_parser("plan-worklist", help="Evaluate before/after probe JSONs into fast-empty or parallel worklist")
@@ -149,18 +142,6 @@ def main(argv: list[str] | None = None) -> int:
                 tz=tz,
             )
         )
-    elif args.cmd == "neo-script":
-        if args.list_helpers:
-            _print_json({k: {"host": v["host"], "description": v["description"]} for k, v in NEO_HELPERS.items()})
-        else:
-            print(
-                build_parallel_probe_script(
-                    accounts=cfg.accounts,
-                    tiktok_account=cfg.tiktok_account,
-                    close_tabs=not args.keep_tabs,
-                    save_helpers=args.save_helpers,
-                )
-            )
     elif args.cmd == "plan-worklist":
         before = json.loads(Path(args.before).read_text(encoding="utf-8"))
         after = json.loads(Path(args.after).read_text(encoding="utf-8")) if args.after else None

@@ -1,18 +1,18 @@
 ---
 name: google-flow
-description: "Use Google Flow (video, images, storyboards, custom creative tools) and Google Flow Music (Lyria songs, remixes, stems, music videos, Spaces) through BrowserOS neo with verified login, credit, and download checks."
+description: "Use Google Flow (video, images, storyboards, custom creative tools) and Google Flow Music (Lyria songs, remixes, stems, music videos, Spaces) through Chrome with verified login, credit, and download checks."
 ---
 
 # Google Flow & Google Flow Music
 
 ## Routing, safety & preflight
 
-- **BrowserOS neo only:** Operate inside an authenticated BrowserOS neo task-owned tab (`tabs` action `"new"` or `browser.open(...)`). Never install unofficial Playwright/CDP scraper MCPs (`gflow-cli`, `navigator.webdriver` workarounds), export cookies/credentials, or change billing/subscriptions/opt-ins/public visibility without explicit permission.
-- **Local profile:** If `~/.config/personal-skills/profiles/google-flow/SKILL.md` exists, read it once for the owner's neo profile, Google account, and credit/privacy preferences (keep local; always verify live credits/models in UI).
+- **Chrome only:** Operate inside an authenticated Chrome task-owned tab (`browser_tabs` with action `new`). Never install unofficial Playwright/CDP scraper MCPs (`gflow-cli`, `navigator.webdriver` workarounds), export cookies/credentials, or change billing/subscriptions/opt-ins/public visibility without explicit permission.
+- **Local profile:** If `~/.config/personal-skills/profiles/google-flow/SKILL.md` exists, read it once for the owner's Chrome profile, Google account, and credit/privacy preferences (keep local; always verify live credits/models in UI).
 - **Verify login & credits:**
   - *Flow:* Check `Account details` for email, plan (`PRO`/`ULTRA`/Free), credits balance, and reset date (switch via `/u/<N>/` or `Account details` -> `Switch account`).
   - *Flow Music* (`https://www.flowmusic.app/`): Verify the account, tier and credits in Settings.
-  - Hand off login/OAuth (`page_out_of_scope`)/CAPTCHA via `request_human_help` / `await_human_help`.
+  - Hand off login/OAuth/CAPTCHA via `browser_request_handoff` / `browser_await_handoff`.
 - Check the live cost before generating. Get user confirmation before large, multi-output (`x2`–`x4`) or high-cost batches. Require permission for uploads and account switches.
 
 ## Load only for the requested workflow
@@ -27,8 +27,8 @@ description: "Use Google Flow (video, images, storyboards, custom creative tools
    - *Video:* `Omni 1.2 Flash` (default), `Veo 3.1 - Lite` (and active radio options), aspect (`16:9`, `9:16`), outputs (`x1`–`x4`).
    - *Image:* `Nano Banana 2.1` (default), `Nano Banana Pro`, `Nano Banana 2 Lite`, aspect (`16:9`..`9:16`), thinking (`Low`/`Medium`/`High`), outputs (`x1`–`x4`).
    - Attach frames/ingredients via `Add ingredients to the prompt box` or `Add media menu`.
-3. Check displayed credit cost before `Start generation`, wait with `waitForSelector`/`waitForText` (no sleep loops), download via BrowserOS neo `download`, and verify non-empty file on disk. Check `More options` -> `Help improve Flow` and `Account details` -> `Visible watermarking` if privacy/clean exports apply.
+3. Check displayed credit cost before `Start generation`, wait using `browser_wait_for` (no sleep loops), download using the visible download control, and verify non-empty file on disk. Check `More options` -> `Help improve Flow` and `Account details` -> `Visible watermarking` if privacy/clean exports apply.
 
 ## Tab hygiene
 
-Track and close all task-created tabs at completion (`tabs` / `page.close()`), unless kept open for pending human handoff or explicit inspection.
+Track and close all task-created tabs at completion (`browser_tabs`, action `close`), unless kept open for pending human handoff or explicit inspection.
