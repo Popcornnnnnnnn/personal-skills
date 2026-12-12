@@ -65,6 +65,28 @@ class PublicHelperTests(unittest.TestCase):
                 module.keychain_key()
         command.assert_not_called()
 
+    def test_skill_links_preserve_uninstalled_packages_and_detect_drift(self):
+        module = load('release_links', 'tools/check_release.py')
+        package = self.home / 'checkout'
+        skill = package / 'sample'
+        skill.mkdir(parents=True)
+        (skill / 'SKILL.md').touch()
+        links = self.home / 'links'
+        links.mkdir()
+        self.assertEqual(module.check_skill_links(package, links), [])
+        ref = links / 'sample'
+        ref.symlink_to(skill)
+        self.assertEqual(module.check_skill_links(package, links), [])
+        ref.unlink()
+        ref.symlink_to(self.home / 'missing')
+        self.assertIn('BROKEN SYMLINK', module.check_skill_links(package, links)[0])
+        ref.unlink()
+        ref.symlink_to(self.home)
+        self.assertIn('DRIFT SYMLINK', module.check_skill_links(package, links)[0])
+        ref.unlink()
+        ref.mkdir()
+        self.assertIn('UNLINKED COPY', module.check_skill_links(package, links)[0])
+
     def test_release_check_finds_private_home_and_broken_reference(self):
         module = load('release_check', 'tools/check_release.py')
         package = self.home / 'release'

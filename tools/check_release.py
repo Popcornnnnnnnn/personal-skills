@@ -314,18 +314,18 @@ def run_all_tests(root: Path) -> int:
     return 1 if failures else 0
 
 
-def check_cc_switch_links(root: Path, cc_switch_dir: Path | None = None) -> list[str]:
+def check_skill_links(root: Path, links_dir: Path | None = None) -> list[str]:
     root = Path(root).resolve()
-    cc_dir = (cc_switch_dir or (Path.home() / '.cc-switch' / 'skills')).resolve()
-    if not cc_dir.is_dir():
-        return [f'CC Switch skills directory not found: {cc_dir}']
+    link_root = (links_dir or (Path.home() / '.cc-switch' / 'skills')).resolve()
+    if not link_root.is_dir():
+        return [f'Skill link directory not found: {link_root}']
     files = release_files(root)
     top_skills = sorted(
         p.parent.name for p in files if _is_skill_manifest(p, root) and len(p.relative_to(root).parts) == 2
     )
     issues: list[str] = []
     for name in top_skills:
-        dst = cc_dir / name
+        dst = link_root / name
         expected = (root / name).resolve()
         if dst.is_symlink():
             if not dst.exists():
@@ -344,7 +344,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument('--stats', action='store_true', help='Print tracked markdown file size statistics.')
     parser.add_argument('--json', action='store_true', help='Output JSON (with --stats).')
     parser.add_argument('--run-tests', action='store_true', help='Discover and run all tracked unit test suites.')
-    parser.add_argument('--check-links', action='store_true', help='Check local ~/.cc-switch/skills symlinks for tracked skills.')
+    parser.add_argument('--check-links', action='store_true', help='Verify local symlinks for installed skills.')
+    parser.add_argument('--links-dir', type=Path, help='Link directory for --check-links (default: ~/.local/share/agentctl/skills).')
     return parser.parse_args(argv)
 
 
@@ -366,11 +367,11 @@ def main(argv: list[str] | None = None) -> int:
         return run_all_tests(root)
 
     if args.check_links:
-        issues = check_cc_switch_links(root)
+        issues = check_skill_links(root, args.links_dir)
         if issues:
             print('\n'.join(issues))
             return 1
-        print('PASS: all installed tracked CC Switch skill symlinks point cleanly to this checkout.')
+        print('PASS: all installed tracked skill symlinks point cleanly to this checkout.')
         return 0
 
     errors, skills, files = check(root, strict_hygiene=True)

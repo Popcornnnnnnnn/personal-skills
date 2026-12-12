@@ -65,7 +65,7 @@ python3 tools/check_release.py
 python3 tools/check_release.py --run-tests
 ```
 
-- Authoritative local skills stay symlinked (`~/.cc-switch/skills/<skill>` → this checkout; verify via `python3 tools/check_release.py --check-links`) and sync directly to GitHub after passing release and privacy checks.
+- Verify installed links with `python3 tools/check_release.py --check-links --links-dir <directory>`. Each selected skill should point to its source in this checkout.
 - `--run-tests` discovers and executes all offline unit test suites across the repository (these do not test live authenticated services).
 
 </details>
