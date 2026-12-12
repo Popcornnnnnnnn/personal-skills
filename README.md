@@ -31,6 +31,7 @@ Inspect https://github.com/Popcornnnnnnnn/personal-skills and docs/SETUP.md. Ask
 | `linkget` | Use the installed CLI's help to choose a command, verify the result, and report recurring problems. |
 | `mac-app` | Replace apps and verify cleanup of confirmed obsolete copies |
 | `notion-writing` | Write and file in Notion, and verify authorized whole-page trash or restore |
+| `pixel-use` | Operate a paired physical Pixel on an isolated display, verify input and transfers, and release the session |
 | `shop-search` | Search JD, Taobao/Tmall, Xianyu, and SMZDM in parallel via `shop-research-mcp` and BrowserOS neo with top-N SKU verification |
 | `social-publish` | Prepare verified copy and a Notion review before approval for each channel |
 | `telegram-digest` | Export Telegram group/channel transcripts and shared images read-only via `tdl` for cited key-point digests |

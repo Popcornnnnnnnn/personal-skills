@@ -31,6 +31,7 @@ flowchart LR
 | `linkget` | 查看已安装的 Linkget 命令行帮助来选择命令，核验结果并反馈反复出现的问题 |
 | `mac-app` | 替换应用并核验已确认废弃副本的清理情况 |
 | `notion-writing` | 编写和归档 Notion 文档，并核验经授权的整页移入回收站或恢复操作 |
+| `pixel-use` | 在独立副屏操作已配对的 Pixel 真机，核对输入和传输结果，完成后释放会话 |
 | `shop-search` | 通过 `shop-research-mcp` 与 BrowserOS neo 并行搜索京东、淘宝/天猫、闲鱼与什么值得买，并支持头部商品 SKU 核验 |
 | `social-publish` | 核实各渠道文案，在 Notion 中审阅后逐渠道确认发布权限 |
 | `telegram-digest` | 通过 `tdl` 只读导出 Telegram 群组/频道消息与图片截图，用于提炼带引用的要点摘要 |

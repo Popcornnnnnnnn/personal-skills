@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel Use"
+  short_description: "Control a paired physical Pixel from a computer"
+  default_prompt: "Use $pixel-use to operate my paired Pixel in a task-owned display, verify the visible result and release the session."
