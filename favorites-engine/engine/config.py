@@ -17,7 +17,7 @@ DEFAULT_ENGINE_CONFIG = Path.home() / ".config/favorites-engine/config.json"
 DEFAULT_PERSONAL_SKILLS_SETTINGS = Path.home() / ".config/personal-skills/settings.json"
 DEFAULT_TIKTOK_PROFILE = Path.home() / ".config/personal-skills/profiles/saved-content-review/tiktok.json"
 DEFAULT_DAILY_BRIEF_CONFIG = Path.home() / ".config/daily-brief-publisher/config.json"
-DEFAULT_NOTION_WRITING_SKILL = Path.home() / ".cc-switch/skills/notion-writing/SKILL.md"
+DEFAULT_NOTION_WRITING_SKILL = Path(__file__).resolve().parents[2] / "notion-writing/SKILL.md"
 DEFAULT_NOTION_PROFILE_SKILL = Path.home() / ".config/personal-skills/profiles/notion-writing/SKILL.md"
 DEFAULT_NOTION_READING_INBOX_REF = Path.home() / ".config/personal-skills/profiles/notion-writing/references/reading-inbox.md"
 

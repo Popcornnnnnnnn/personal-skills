@@ -4,9 +4,9 @@ Per-skill external dependencies and private settings layout for `personal-skills
 
 ## Managing Skills Across Harnesses
 
-[CC Switch](https://github.com/farion1231/cc-switch/blob/main/docs/user-manual/en/3-extensions/3.3-skills.md) manages a main copy of each registered skill and places a link or copy in each selected app's skills folder. With its default storage mode, the main copy is in `~/.cc-switch/skills/`. For packages authored in this repository, link that entry to the checkout and use Git to update the package.
+Keep one source directory per skill. Create a direct symlink only in the user-level directories of the clients you choose. Keep project and bot skills with their owners. A shared discovery directory can expose a package to additional clients.
 
-Each harness discovers skills from its own user and project locations. Many also read `~/.agents/skills/` for shared user skills or `.agents/skills/` for project skills. A skill found through one of those paths can be available independently of the CC Switch matrix. An unmanaged entry is a skill CC Switch detected in an app directory that it does not manage. Review its origin before importing it.
+Use `python3 tools/check_release.py --check-links --links-dir <directory>` to detect broken links, unexpected copies or a different checkout. The check skips packages absent from that directory. The maintainer uses a local `agentctl` registry with a stable link directory under `~/.local/share/agentctl/skills/`. You can use another manager or maintain the links yourself.
 
 ## Private Owner Profiles & Settings
 
