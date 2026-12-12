@@ -233,6 +233,7 @@ class TestNotionMarkdownAndNeoHelpers(unittest.TestCase):
 
 
 class TestAppleVision4fpsOCR(unittest.TestCase):
+    @unittest.skipUnless(sys.platform == "darwin", "Requires macOS AppKit and Vision")
     def test_change_gated_4fps_on_generated_video(self) -> None:
         """Generate a real 6-second 720p video with 2 distinct caption cards and verify 4fps OCR + reading.md compliance."""
         tmp = Path(tempfile.mkdtemp(prefix="fav-ocr-test-"))
