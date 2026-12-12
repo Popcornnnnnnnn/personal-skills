@@ -15,7 +15,7 @@ Operate a physical iPhone over Wi-Fi using Appium + `wdio-mcp` backed by an on-d
 ## Preflight
 
 1. Read `~/.config/personal-skills/profiles/iphone-wireless/SKILL.md` once at the start of the task if it exists for this Mac's device settings and local preferences.
-2. Run `~/.local/bin/iphone-wireless start` (or `~/.local/bin/iphone-wireless status` for a read-only check):
+2. Run `~/.local/bin/iphone-wireless start` before every automation task. Use `~/.local/bin/iphone-wireless status` only for a read-only status check.
    - Reuses a healthy Wi-Fi WDA + Appium pair immediately when already running.
    - Otherwise cold-starts WDA over Wi-Fi, detects the current LAN WDA URL dynamically, and starts Appium (`127.0.0.1:4723`) with `--default-capabilities` preconfigured (`appium:webDriverAgentUrl`, `appium:skipLogCapture: true`, zero idle/animation wait).
 3. Copy the returned `session_args` object directly for `start_session`.
@@ -31,7 +31,7 @@ Operate a physical iPhone over Wi-Fi using Appium + `wdio-mcp` backed by an on-d
    - `noReset`: `true`
    - `autoAcceptAlerts`: `false`
    - **Do NOT pass nested `capabilities` or `appiumConfig` objects** when invoking `wdio-mcp` through lazy MCP wrappers that stringify nested records (Appium `--default-capabilities` already supplies them).
-   - **Never pass `"appium:usePreinstalledWDA": true` together with `"appium:webDriverAgentUrl"`** without a matching `updatedWDABundleId` — `appium-xcuitest-driver` runs `cleanupApps` first and will uninstall a custom-bundle WDA runner from the iPhone.
+   - **Never combine `appium:usePreinstalledWDA` with `appium:webDriverAgentUrl`**, including via server defaults. The launcher already supplies the URL. Omit `appium:usePreinstalledWDA` entirely to protect the installed WDA runner.
 2. **Observe and act:**
    - Call `snapshot` to read the accessibility tree and element refs (`[ref=eN]`).
    - Act using refs (`click_element`, `set_value`, `perform_actions`, `scroll`, or `enable_tools` for mobile-specific tools like `tap_element`, `swipe`, `list_apps`, `get_app_state`, `hide_keyboard`).

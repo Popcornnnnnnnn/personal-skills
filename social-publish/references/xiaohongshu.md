@@ -33,7 +33,7 @@ Under `《人工智能生成合成内容标识办法》` and Xiaohongshu's `AI�
 
 - **Title (`标题`):** `<=20` UTF-16 chars (JS `.length`: CJK=1, ASCII=1, surrogate emoji=2+); front-load hook in first 10–15 chars (mobile cards truncate ~16).
 - **Body (`正文`):** `<=1,000` UTF-16 chars including 3–5 trailing `#话题` tags (leave headroom for interactive topic pills). Plain text only—no Markdown `**bold**` or `[text](https://...)`; break lines every 1–3 sentences.
-- **Anti-AI-slop (`humanizer`):** Ban clichés (`在当今时代`, `众所周知`, `底层逻辑`, `赋能`, `抓手`, `闭环`, `"不是X，而是Y"`, `"不仅…更是…"`, emoji-per-line bullet walls); write concrete first-person prose.
+- Use `humanize-text` when available on editable Chinese prose. Preserve facts and handwritten copy. Ban clichés (`在当今时代`, `众所周知`, `底层逻辑`, `赋能`, `抓手`, `闭环`, `"不是X，而是Y"`, `"不仅…更是…"`, emoji-per-line bullet walls). Write concrete first-person prose.
 
 ## Media, scheduling & monetization guardrails
 

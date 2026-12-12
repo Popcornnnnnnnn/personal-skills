@@ -41,10 +41,11 @@ Inspect https://github.com/Popcornnnnnnnn/personal-skills and docs/SETUP.md. Ask
 
 ## Automation skills
 
-- [Daily English Review](automation-skills/daily-english-review/SKILL.md) reviews the day's English and files the verified lesson.
-- [Daily Favorites Processing](automation-skills/daily-favorites-processing/SKILL.md) verifies collection, archives sources, and handles authorized cleanup.
+The scheduled [Daily English Review](automation-skills/daily-english-review/SKILL.md) loads directly from this repository to review the day's English and verify the saved lesson. Keep it out of shared agent skill directories.
 
-Their scheduled tasks load these entries directly from the repository. Keep these entries out of shared agent skill directories.
+## Inactive reference
+
+[Daily Favorites Processing](automation-skills/daily-favorites-processing/REFERENCE.md) is historical documentation only. It has no automatic trigger. The [Favorites Engine](favorites-engine/README.md) tools remain available for authorized tasks.
 
 <details>
 <summary><strong>Manual installation &amp; maintenance notes (for agents or manual setup)</strong></summary>

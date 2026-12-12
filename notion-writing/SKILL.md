@@ -5,7 +5,7 @@ description: "Use before writing, filing, or organizing in Notion, or when the u
 
 # Notion writing methods
 
-Personal working defaults; user instructions and established project/team schemas take priority. Installing this skill grants no write, delete, or access permission.
+User instructions and established project or team schemas take priority. Verify authorization for the action and destination before any change. Installation grants no write, delete or access permission.
 
 ## Before a write
 
@@ -16,7 +16,7 @@ Personal working defaults; user instructions and established project/team schema
 ## Writing & filing preferences
 
 - Lead with purpose, conclusion, and key points; keep paragraphs scannable using callouts, bullets, comparison tables, and purposeful graphics. Upload durable visuals as native Notion attachments (avoid brittle hotlinked URLs), visually check readability, and fall back to a plain link if upload fails.
-- Default to concise English titles and navigation, and Chinese body prose (keeping code/technical terms in English) unless the user or channel specifies otherwise. Keep local paths, internal IDs, timestamps, and execution receipts out of reader prose. Preserve human edits and source originals; apply `humanizer` to substantial editable prose when available.
+- Default to concise English titles and navigation, and Chinese body prose (keeping code/technical terms in English) unless the user or channel specifies otherwise. Keep local paths, internal IDs, timestamps, and execution receipts out of reader prose. Use `humanize-text` when available for substantial editable Chinese prose. Preserve facts, citations, source originals, handwritten text and human edits.
 - **Video notes:** Read the full substantive transcript or audio (plus relevant visuals) before writing; never present a partial transcript or secondary summary as a finished article.
 - **Dates & layout:** Store entry dates in the dedicated Date property (not in the title—use subject-only titles) and preserve distinct date meanings (review vs. publication vs. capture). Keep distinct destinations separate (reading, journals, recordings, tasks, business docs). Default newly created List views (and similar views) to native List + **Center peek** (`Open pages in: Center peek`; preserve existing views' peek mode unless asked); hide processing metadata where configured while preserving user sort/filter/view state and never inventing deadlines, completions, or positive-practice labels.
 
@@ -28,12 +28,8 @@ Personal working defaults; user instructions and established project/team schema
 
 ## Required reading tracker
 
-- **Standard properties on every user database** (visible / `Always show` in shared page header alongside `Agent`, uncluttered in outer views; standalone non-database pages are exempt):
-  - `Mark as read` (`button`): Increments `Times read` (`let(count, This page.Times read, if(empty(count), 1, count + 1))`) and stamps `Last read` with `Time triggered`.
-  - `Times read` (`number`, plain; description: *"Add one after a careful read of this page."*).
-  - `Last read` (`date`; description: *"Date/time this page was last carefully read."*).
-- **Strictly human-owned:** Leave `Times read` and `Last read` empty on new pages, preserve existing values on edits/migrations, and **never** click `Mark as read` or auto-fill/increment them.
-- **UI wiring:** REST API can add `Times read` and `Last read`, but creating/wiring the `Mark as read` button and page-header visibility require Notion UI configuration and rendered verification.
+- Every user database requires `Mark as read`, `Times read` and `Last read` visible alongside `Agent` in the page header. Standalone pages are exempt. Load [reading button setup](references/reading-button.md) only to configure or verify the tracker.
+- Reading status belongs to the user. Never click the button or populate the count or date. Leave both empty on creation and preserve them during edits and migrations.
 
 ## Safe updates & readback
 
@@ -42,6 +38,4 @@ Personal working defaults; user instructions and established project/team schema
 
 ## Trash or restore a whole page
 
-1. Require explicit user authorization for the exact page (organizing/deduplicating does not authorize trashing). Read the owner profile's `references/page-trash.md` if present.
-2. Inspect exact ID, title, `last_edited_time`, parent, children, and trash state; confirm before affecting out-of-scope children.
-3. Run a guarded tool with exact title + edit timestamp (prefer configured guarded connector, or [scripts/notion_trash.py](scripts/notion_trash.py) via CLI/MCP; ask the user to run `python3 scripts/notion_trash.py setup` locally if setup is needed). Read back the resulting state; use Notion's restore UI if API restore fails; never permanently delete.
+Require explicit authorization for the exact page and action. Organizing or deduplicating grants no trash permission. Follow the [guarded procedure](references/page-trash.md) to check identity and child scope, guard against intervening edits and read back the final state. Never permanently delete.

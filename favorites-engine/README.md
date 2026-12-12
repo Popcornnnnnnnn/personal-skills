@@ -1,8 +1,8 @@
 # Favorites Engine Plugin
 
-A self-contained **Antigravity Plugin + Cross-Agent Skill + CLI + stdio MCP Server** that accelerates Daily Favorites Processing by moving deterministic plumbing out of the LLM loop while preserving every audit, readback, and safety invariant.
+Favorites Engine provides an Antigravity plugin, CLI and stdio MCP server for inventory, archiving and verification.
 
-The [Daily Favorites Processing automation skill](../automation-skills/daily-favorites-processing/SKILL.md) is the workflow entry. This package provides its CLI and MCP operations.
+[Daily Favorites Processing](../automation-skills/daily-favorites-processing/REFERENCE.md) is an inactive historical reference with no automatic trigger. It grants no permission to collect, archive or remove items.
 
 ## What Is Inside
 

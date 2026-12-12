@@ -23,7 +23,7 @@ Use this route only if you cannot/will not link LINUX DO in the project, or for 
 ## AI-generated / AI-polished text rule
 
 - Any **AI-generated or AI-polished** intro text in the post body must be posted as **screenshots**, not raw text.
-- **Preserve handwritten copy:** When the maker supplies handwritten Chinese copy, keep it verbatim—do **not** run `humanizer` or rewrite/polish it unless the edited text will be rendered as screenshots.
+- **Preserve handwritten copy:** Keep the maker's handwritten Chinese copy verbatim. Use `humanize-text` only on a separate editable Chinese draft and render any AI-polished intro as screenshots.
 
 ## Required declaration template (`#开源推广`)
 

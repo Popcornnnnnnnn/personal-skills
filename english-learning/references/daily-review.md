@@ -39,7 +39,7 @@ Teach the user from their own English and the day's work topics within the autho
 ## 4. Save & verify the daily lesson
 
 - **Destination & schema:** Read `~/.config/personal-skills/profiles/english-learning/SKILL.md` if present for workspace, home page, and Daily Lessons DB/data-source IDs. Verify live schema before writing: `Lesson` (subject-only title, e.g. `Mining equipment, SSH tunnels, and clearer requests`—date lives only in `Date`), `Date` (conversation date, default `Asia/Shanghai`), `Topics`, `Patterns` (empty if none qualify), `Agent` (required rich-text property per [notion-writing](../../notion-writing/SKILL.md)—never a body footer), and reading-tracker properties (`Mark as read`, `Times read`, `Last read`—leave empty on new lessons, preserve untouched on updates).
-- Load [notion-writing](../../notion-writing/SKILL.md) (plus its owner profile) before writing; apply `humanizer` to substantial generated prose while keeping quotes/citations intact. Recheck same-date record right before creating and reconcile unknown write outcomes before retrying.
+- Load [notion-writing](../../notion-writing/SKILL.md) (plus its owner profile) before writing. Use `humanize-text` when available only for substantial generated Chinese prose requested by the user. Preserve facts, original wording, quotes and citations. Recheck same-date record right before creating and reconcile unknown write outcomes before retrying.
 - **Structured modules** (match actual evidence; never pad thin days):
   - Brief daily overview (1–2 lines)
   - Multiple illustrated vocabulary modules (`Term | Meaning | Natural example`, verbs/collocations/pronunciation)
