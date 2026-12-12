@@ -10,15 +10,17 @@ disable-model-invocation: true
 
 Use equal votes across distinct model families (minimum 3 seats, auto-expanding to 4–5+ seats when additional active free/promo/burn-down families are available) with `high` reasoning. Honor any lineup or seat count the user requests.
 
-When `~/.local/bin/pick-model` is available, run `pick-model council` first (or `pick-model council --complex` for complex tasks, architecture, or plan discussions so approved heavyweight models like `cursor / grok-4.7` and `codex / gpt-6.2-astra` lead alongside `antigravity_2 / gemini-4-neon`; pass `--count N` to cap/expand seats) to resolve distinct model families—keeping Antigravity (`gemini-4-neon`, `thought_level=high`) as Seat 1 and seating active free/promo/burn-down quotas across Seats 2–5 before falling back to baseline only when fewer than 3 seats are filled. If a promo hits quota/429, mark it with `pick-model cooldown <id> --until tomorrow` and use the next candidate from `pick-model council`.
+Keep Codex `gpt-6.3-astra` in Seat 1 by default, with `reasoningEffort=high` and `serviceTier=default`. Codex `gpt-6.2-sol` is an approved subagent at `serviceTier=default` and shares Astra's model family. Eligible Gemini models can serve as independent reviewers in the remaining seats.
+
+When `~/.local/bin/pick-model` is available, run `pick-model council` for the lineup. The default order for remaining seats is approved free/0× models, then approved expiring paid quota, with baseline candidates only to reach the three-seat minimum. Use `--complex` to request the pool's complex-task ordering for architecture or plan discussions and `--count N` to set the maximum seat count. If a promo hits quota/429, mark it with `pick-model cooldown <id> --until tomorrow` and take the next eligible, distinct-family candidate.
 
 Baseline fallback lineup (when `pick-model` is unavailable or no promos are active):
 
-| Provider | Model ID | T3 Code option |
-| --- | --- | --- |
-| Antigravity | `gemini-4-neon` | `thought_level=high` |
-| Command Code | `deepseek/deepseek-v4.1-flash-fast` | `effort=high` |
-| CodeBuddy Code | `glm-5.3-flash` | `thought_level=high` |
+| Seat | Provider | Model ID | T3 Code options |
+| --- | --- | --- | --- |
+| 1 | Codex | `gpt-6.3-astra` | `reasoningEffort=high`, `serviceTier=default` |
+| 2 | Command Code | `deepseek/deepseek-v4.1-flash-fast` | `effort=high` |
+| 3 | CodeBuddy Code | `glm-5.3-flash` | `thought_level=high` |
 
 In T3 Code, resolve the lineup with `orchestrator_capabilities` and pass settings in `target.options`. Follow host delegation rules. Report missing coverage and ask before substituting a model or lowering effort.
 
