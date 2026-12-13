@@ -1,0 +1,4 @@
+interface:
+  display_name: "Full Send"
+  short_description: "Deliver a task end-to-end autonomously through proof, review, and merge"
+  default_prompt: "Use $full-send to implement, prove, review, and deliver this change end-to-end within authorized boundaries."
