@@ -1,0 +1,4 @@
+interface:
+  display_name: "Office Hours"
+  short_description: "Interactive pre-coding product, premise, and scope session before building"
+  default_prompt: "Use $office-hours to triage this idea by track and scope mode, challenge premises, compare 2-3 approaches, and produce a concise Decision Brief before writing code."

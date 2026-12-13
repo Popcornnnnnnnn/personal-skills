@@ -33,6 +33,7 @@ Inspect https://github.com/Popcornnnnnnnn/personal-skills and docs/SETUP.md. Ask
 | `linkget` | Use the installed CLI's help to choose a command, verify the result, and report recurring problems. |
 | `mac-app` | Replace apps and verify cleanup of confirmed obsolete copies |
 | `notion-writing` | Write and file in Notion, and verify authorized whole-page trash or restore |
+| `office-hours` | Run an interactive pre-coding session (Personal/External/Refactor track + 4 Scope Modes, premise challenge, 2–3 approaches, and a concise Decision Brief) |
 | `pixel-use` | Operate a paired physical Pixel on an isolated display, verify input and transfers, and release the session |
 | `shop-search` | Search JD, Taobao/Tmall, Xianyu, and SMZDM in parallel using Chrome or a supported shopping connector with top-N SKU verification |
 | `social-publish` | Prepare verified copy and a Notion review before approval for each channel |
