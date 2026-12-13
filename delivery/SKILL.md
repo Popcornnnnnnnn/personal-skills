@@ -26,7 +26,7 @@ An explicit user choice to push directly or waive review overrides workflow defa
 
 ## Pull request
 
-1. Validate the candidate and open or update the PR. The current session owns review, fixes, re-review, and authorized merge.
+1. Validate the candidate and open or update the PR. Follow the repo's title convention with a concise, outcome-focused title (why the change matters, not internal mechanics). Open the body with the user-facing problem and brief fix rather than a file/function inventory, and include a short `Verification` section showing observed proof (`Tests kept: none` is valid when no permanent test cleared the repo's bar). The current session owns review, fixes, re-review, and authorized merge.
 2. Run a fresh independent review of the current candidate (one reviewer per round; reviewer must not edit files or spawn subagents). For large, high-impact, or safety-critical changes, prefer a model from a different model family; fall back to another model in the same family only if no usable cross-family model is available.
 3. Track findings with stable IDs (`R1`, `R2`, ...) and a brief ledger (`fixed` / `disagree` / `declined` + evidence). Verify every finding against source before editing—never agree just to end the loop:
    - Block on concrete P0/P1 defects (broken intended behavior, safety/security failures, data loss or corruption, contract mismatches).
@@ -46,4 +46,4 @@ An explicit user choice to push directly or waive review overrides workflow defa
 
 - Write Issue, PR, and commit text in English (preserving quoted source text). Add one `Agent: <harness>/<model>` line to every agent-written Issue/PR body or comment using verified current-turn runtime metadata (or `Unknown` if unverified); keep private host details and session contents out of public text.
 - If blocked on human input, state the blocker, the exact reply or action needed, and what follows, while preserving work. Create watchers, schedules, or cross-chat messages only when explicitly asked.
-- When switching harnesses, record goal, done/remaining work, branch/PR, and new handler in the same task so work continues from one implementation.
+- When switching harnesses or taking over an existing PR, branch, or thread: record goal, done/remaining work, branch/PR, and new handler so work continues cleanly. Treat the handoff as context, not proof—inspect actual code, current `HEAD`, and uncommitted edits and verify independently. Never defend a flawed implementation just because a prior agent wrote it; simplify or rework when needed. Preserve original Git authorship/co-author credit (model attribution never replaces human contributor credit), and never overwrite or close another contributor's PR or branch without authorization.
