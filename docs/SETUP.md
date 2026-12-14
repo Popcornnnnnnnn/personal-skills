@@ -26,6 +26,7 @@ Use `python3 tools/check_release.py --check-links --links-dir <directory>` to de
 - **`iphone-wireless`:** Requires macOS with full Xcode, a pre-signed WebDriverAgent runner with Wi-Fi debugging enabled ("Connect via network" in Xcode), `appium` (`xcuitest` driver), `@wdio/mcp`, and `~/.local/bin/iphone-wireless`.
 - **`linkget`:** Requires the local `linkget` CLI (`brew install Popcornnnnnnnn/tap/linkget`) and its runtime tools (`gallery-dl`, `yt-dlp`, `ffmpeg`, `exiftool`, `deno`); full X Articles also require saved `x.com` sessions (`linkget auth x`) or an authenticated Chrome reader.
 - **`notion-writing`:** Use an authorized Notion connector for writing. The optional bundled helper supports guarded page trash and restore with its own configured Notion credential.
+- **`relay-draft`** uses the Linkget CLI for extraction and the local Relay CLI with v1 pack support for handoff. Check `linkget read --help` and `relay schema`. Keep the source folder available after import.
 - **`shop-search`:** Use authenticated Chrome for read-only checks. Only use the optional CLI when its own browser transport is installed and verified.
 - **`voice-memo-notion`:** Needs authorized audio access, Python `requests`, `ffmpeg`/`ffprobe`, and a configured transcription service (local planning vs task-authorized upload).
 - **`learn`:** Zero external dependencies for default fast capture (`Record`); optional `jsonschema` only for structured local archive validation (`Review`).

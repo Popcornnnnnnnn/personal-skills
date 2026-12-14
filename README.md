@@ -35,6 +35,7 @@ Inspect https://github.com/Popcornnnnnnnn/personal-skills and docs/SETUP.md. Ask
 | `notion-writing` | Write and file in Notion, and verify authorized whole-page trash or restore |
 | `office-hours` | Run an interactive pre-coding session (Personal/External/Refactor track + 4 Scope Modes, premise challenge, 2–3 approaches, and a concise Decision Brief) |
 | `pixel-use` | Operate a paired physical Pixel on an isolated display, verify input and transfers, and release the session |
+| `relay-draft` | Collect source media or combine it with your take in local Relay drafts for manual posting |
 | `shop-search` | Search JD, Taobao/Tmall, Xianyu, and SMZDM in parallel using Chrome or a supported shopping connector with top-N SKU verification |
 | `social-publish` | Prepare verified copy and a Notion review before approval for each channel |
 | `telegram-digest` | Export Telegram group/channel transcripts and shared images read-only via `tdl` for cited key-point digests |
