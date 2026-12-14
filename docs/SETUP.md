@@ -29,7 +29,6 @@ Use `python3 tools/check_release.py --check-links --links-dir <directory>` to de
 - **`shop-search`:** Use authenticated Chrome for read-only checks. Only use the optional CLI when its own browser transport is installed and verified.
 - **`voice-memo-notion`:** Needs authorized audio access, Python `requests`, `ffmpeg`/`ffprobe`, and a configured transcription service (local planning vs task-authorized upload).
 - **`learn`:** Zero external dependencies for default fast capture (`Record`); optional `jsonschema` only for structured local archive validation (`Review`).
-- **[Daily English Review](../automation-skills/daily-english-review/SKILL.md):** Python 3 collector (`english-learning/scripts/collect.py`), optional image generation, authorized Notion connector, and private destination IDs in its profile.
 - **`social-publish`:** Includes an offline Xiaohongshu preflight script (`scripts/check_xiaohongshu.py`; optional `--ocr` uses macOS Vision via `swift`).
 - **`telegram-digest`:** Requires `tdl` (`brew install telegram-downloader`) and a one-time QR login (`tdl login -T qr`); performs read-only exports under `/tmp/telegram-digest/`.
 - **`x-search`:** Python 3 and a SocialData API key (`SOCIALDATA_API_KEY` or macOS Keychain profile).

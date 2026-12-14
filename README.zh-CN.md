@@ -43,10 +43,6 @@ flowchart LR
 | `walkthrough-video` | 使用神经网络 TTS、预览校验与单层字幕渲染 1080p 旁白演示视频 |
 | `x-search` | 通过已配置的 SocialData 账号搜索公开 X 帖子 |
 
-## 自动化专用技能
-
-[每日英语复习](automation-skills/daily-english-review/SKILL.md)由定时任务直接从仓库加载，用于回顾当天的英语使用并核验学习记录。请勿将其安装到通用智能体技能目录。
-
 ## 已停用的流程
 
 [每日收藏处理](automation-skills/daily-favorites-processing/REFERENCE.md)仅保留为历史参考，不会自动触发。[Favorites Engine](favorites-engine/README.md) 工具仍可用于已授权的任务。

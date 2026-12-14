@@ -43,10 +43,6 @@ Inspect https://github.com/Popcornnnnnnnn/personal-skills and docs/SETUP.md. Ask
 | `walkthrough-video` | Render narrated 1080p walkthrough videos with neural TTS, preview checks, and single-layer subtitles |
 | `x-search` | Search public X posts through a configured SocialData account |
 
-## Automation skills
-
-The scheduled [Daily English Review](automation-skills/daily-english-review/SKILL.md) loads directly from this repository to review the day's English and verify the saved lesson. Keep it out of shared agent skill directories.
-
 ## Inactive reference
 
 [Daily Favorites Processing](automation-skills/daily-favorites-processing/REFERENCE.md) is historical documentation only. It has no automatic trigger. The [Favorites Engine](favorites-engine/README.md) tools remain available for authorized tasks.
