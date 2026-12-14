@@ -1,4 +1,0 @@
-interface:
-  display_name: "Relay Draft"
-  short_description: "Collect source media or draft posts for Relay"
-  default_prompt: "Use $relay-draft to collect this source and prepare a local Relay draft with my take, or just the materials if I have no take yet."
