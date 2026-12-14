@@ -10,8 +10,9 @@ Work on the items the user brings into the conversation. Finish at local handoff
 ## Follow the conversation
 
 - Carry forward the source, the user's words and corrections, named destinations and any requested format. Treat 小红书 and 抖音 as examples until chosen. Separate unrelated links into individual drafts. Combine sources when they support one requested piece.
-- If the user is still talking through an idea, gather the material now and wait to finalize. “只提取”, “我自己写” or **no personal take** means extraction only. A link, “挺好的” or a platform name alone supplies no opinion.
-- With a take, write the article. With finished user copy, preserve it verbatim unless asked to edit. When handoff is requested but destinations are missing, finish extraction or the base article first, then ask only which platforms to prepare. Don't ask for an opinion as a prerequisite.
+- If the user is still talking through an idea, gather the material now and wait to finalize. “只提取”, “我自己写” or a bare link with no take means extraction only.
+- For a simple repost where the clip or images speak for themselves, default to a title and media with `"body":""`. A title idea or “有点意思” is enough to pick a tone. Leave the joke to the clip. Skip recaps, explanations and invented reactions. If a caption adds something, keep it to one short line. An empty body is ready for handoff with a title and named destination.
+- Write an article when the user wants to develop their own take. Preserve finished user copy verbatim unless asked to edit. When handoff is requested but destinations are missing, prepare the material first, then ask only which platforms to prepare.
 - An explicit handoff request or this workflow with finished copy and named targets authorizes local import. Honor “先看稿” and “先别放”. For extraction alone, return the materials and wait for the rewrite unless the user wants to edit inside Relay. On follow-up reuse the same files and the latest user text.
 
 ## Gather the source
@@ -28,13 +29,15 @@ linkget read "$source" --folder "$PWD/read-01" --foreground --keep-media --ocr -
 - Reuse existing originals. When needed, fetch missing media with `linkget "$url" --folder "$PWD/media-01" --non-interactive --json` or add `--audio` for a separate audio file. Check readability, duration and counts. Never assume a subtitle read saved a video. Avoid Photos and global setting changes.
 - For missing context use an authorized source reader or supplied files. For X, distinguish quoted posts and keep substantive corrections from replies separate. Report inaccessible parts precisely and proceed with verified material. Preserve attribution and watermarks. Flag unclear reuse rights and keep questionable assets as references.
 
-## Write only when requested
+## Article drafts
 
 Lead with the user's observation. Ground it in a specific moment, quote or product behavior and explain why it matters to them. Retain their register, doubt and disagreements. Use natural Chinese by default. Attribute source claims. Never invent a test, recommendation, metric or personal experience. For example, keep “我好奇断网能不能用” as an open question even if the demo looks smooth.
 
 Save the complete article locally. Derive only requested versions. For 小红书 use a concrete title and readable paragraphs aligned to the image order. For 抖音 connect the opening line to the actual clip or first image and keep the caption easy to say. Keep one argument across versions. Omit generic hooks, forced engagement and unrelated tags. Preserve a long article separately if a shorter caption is useful.
 
-In extraction mode supply original material and a factual index only. No ghostwritten text, translation, hooks or tags. If asked to put materials in Relay for editing, use the source title or a descriptive asset label, empty strings for both `body` and `tags`, and a pack name marked “待改写”. Keep the source text in the local folder. Do not insert filler or pass off the full source as user copy.
+## Extraction only
+
+Supply original material and a factual index only. No ghostwritten text, translation, hooks or tags. If asked to put materials in Relay for editing, use the source title or a descriptive asset label, empty strings for both `body` and `tags`, and a pack name marked “待改写”. Keep the source text in the local folder. Do not insert filler or pass off the full source as user copy.
 
 ## Hand off locally
 
@@ -48,7 +51,7 @@ Check `relay --help` and `relay schema`. Write `pack.json` in the piece folder. 
 
 - `red` and `douyin` take ordered local images or video. Always include `tags` as a string on image and video posts, even when empty. For video, map actual ratios to files in pack-level `videos` and `covers`, then reference those keys in each post's `video` and `cover`. Choose a representative frame from eligible footage if a cover is missing. Keep all assets in place. Relay stores paths only.
 - Text or audio alone cannot fill an image/video slot. Keep the work locally and identify the missing asset or unsupported channel. Never substitute a platform or fake a visual. Complete independent supported drafts and report partial coverage.
-- Omit `id` for a deterministic revision. Reuse the same manifest on retry. For changed media use new filenames because Relay doesn't hash file bytes. Check the previous pack's current copy for human edits before revising. Preserve edits and marks.
+- Omit `id` for a deterministic revision. Reuse the same manifest on retry. For changed media use new filenames because Relay doesn't hash file bytes. For copy-only corrections, check the existing pack's current copy for human edits, edit in Relay and verify the same ID. Sync the local text without reimporting a duplicate. Preserve other fields and marks.
 
 ```sh
 relay validate pack.json --json
