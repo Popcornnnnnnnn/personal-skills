@@ -37,6 +37,7 @@ flowchart LR
 | `pixel-use` | 在独立副屏操作已配对的 Pixel 真机，核对输入和传输结果，完成后释放会话 |
 | `shop-search` | 通过 Chrome 或兼容的购物连接器搜索京东、淘宝/天猫、闲鱼与什么值得买，并支持头部商品 SKU 核验 |
 | `social-publish` | 核实各渠道文案，在 Notion 中审阅后逐渠道确认发布权限 |
+| `swarm` | 使用宿主自带的委派工具，让子 Agent 并行分工、独立证伪、比较方案或分阶段交接 |
 | `telegram-digest` | 通过 `tdl` 只读导出 Telegram 群组/频道消息与图片截图，用于提炼带引用的要点摘要 |
 | `ui-vault` | 做前端与 UI 设计时按需调用本地 `ui-vault` CLI，检索站点 Design DNA 与零版权可运行交互配方 |
 | `voice-memo-notion` | 保留语音转录证据并核验已保存的录音笔记 |
