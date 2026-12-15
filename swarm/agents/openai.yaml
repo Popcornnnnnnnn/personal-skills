@@ -1,4 +1,0 @@
-interface:
-  display_name: "Swarm"
-  short_description: "Coordinate subagents and verify their combined work"
-  default_prompt: "Use $swarm to split this task among subagents, choose a collaboration mode and verify the result."

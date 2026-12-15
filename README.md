@@ -37,7 +37,6 @@ Inspect https://github.com/Popcornnnnnnnn/personal-skills and docs/SETUP.md. Ask
 | `pixel-use` | Operate a paired physical Pixel on an isolated display, verify input and transfers, and release the session |
 | `shop-search` | Search JD, Taobao/Tmall, Xianyu, and SMZDM in parallel using Chrome or a supported shopping connector with top-N SKU verification |
 | `social-publish` | Prepare verified copy and a Notion review before approval for each channel |
-| `swarm` | Coordinate subagents for parallel work, independent challenges, competing solutions or staged handoffs using the host's delegation tools |
 | `telegram-digest` | Export Telegram group/channel transcripts and shared images read-only via `tdl` for cited key-point digests |
 | `ui-vault` | Query the local `ui-vault` CLI for curated Design DNA and clean-room interactive UI recipes during frontend work |
 | `voice-memo-notion` | Preserve transcript evidence and verify saved recording notes |
