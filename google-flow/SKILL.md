@@ -28,7 +28,4 @@ description: "Use Google Flow (video, images, storyboards, custom creative tools
    - *Image:* `Nano Banana 2.1` (default), `Nano Banana Pro`, `Nano Banana 2 Lite`, aspect (`16:9`..`9:16`), thinking (`Low`/`Medium`/`High`), outputs (`x1`–`x4`).
    - Attach frames/ingredients via `Add ingredients to the prompt box` or `Add media menu`.
 3. Check displayed credit cost before `Start generation`, wait using `browser_wait_for` (no sleep loops), download using the visible download control, and verify non-empty file on disk. Check `More options` -> `Help improve Flow` and `Account details` -> `Visible watermarking` if privacy/clean exports apply.
-
-## Tab hygiene
-
-Track and close all task-created tabs at completion (`browser_tabs`, action `close`), unless kept open for pending human handoff or explicit inspection.
+4. Use `browser_keep_tab` only when leaving a page open for pending human handoff or explicit inspection.

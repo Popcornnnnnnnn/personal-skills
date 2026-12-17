@@ -24,7 +24,7 @@ Use `notion-writing` to prepare the review before publication. Include all four 
 1. **Source truth:** Gather verified facts from the repo, release page, or real media; record canonical URL, platform support, pricing, and limits in campaign metadata even when a platform forbids external links in copy.
 2. **Platform prep:** Read the target reference below (research the exact Reddit community; pick RedNote pillar + carrier) and verify time-sensitive limits, flairs, and account gates live.
 3. **Draft & polish:** Write natively for each audience. Use `humanize-text` when available for editable Chinese copy. Preserve facts, technical IDs, URLs, limits and disclosures. Keep handwritten text verbatim. LINUX DO requires screenshots for AI-written or polished intros.
-4. **Validate:** Recheck facts, limits, anti-diversion rules, and asset crops. For RedNote, run `python3 scripts/check_xiaohongshu.py <package-dir>` (add `--ocr` on macOS after rendering slides).
+4. **Validate:** Recheck facts, limits, anti-diversion rules, and asset crops. Run `python3 scripts/check_campaign.py <campaign-or-package-dir>` (validates LINUX DO `#开源推广` tag order + 5-item declaration and delegates RedNote packages to [scripts/check_xiaohongshu.py](scripts/check_xiaohongshu.py); add `--ocr` on macOS after rendering slides).
 5. **Deliver for review:** Save local packages + Notion review page, explicitly stating nothing was published.
 
 ## Platform routing
