@@ -6,7 +6,7 @@ Use this reference for design docs, specs, RFCs, or public READMEs.
 
 Run one fresh, read-only reviewer before the full panel to surface hidden assumptions and missing contracts.
 
-- **Reviewer choice:** Pick a reviewer from a different model family than the drafting model when available. Command Code `deepseek/deepseek-v4.1-flash-fast` is a baseline option for an Astra or Gemini draft.
+- **Reviewer choice:** Use `pick-model role reviewer --executor-family <draft-family>` with the same data scope. Exclude the drafting family and the nonvoting lead from all review routes, including the `command-code` baseline. Report missing coverage if no eligible reviewer remains.
 - **Strict isolation:** Pass only the target document. Omit prior conversation history and forbid reading repository source code or sibling files.
 - **Required output:**
   1. A 3–5 sentence plain-language paraphrase of the document's goal, core contract or invariants, boundaries, and key trade-offs.

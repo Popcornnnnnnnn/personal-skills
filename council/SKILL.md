@@ -10,13 +10,13 @@ disable-model-invocation: true
 
 Use equal votes across distinct model families (minimum 3 seats, auto-expanding to 4–5+ seats when additional active free/promo/burn-down families are available) with `high` reasoning. Honor requested lineups and seat counts within the eligibility rules below.
 
-Resolve roles with `pick-model role <name>`. The default `council-lead` coordinates and synthesizes without voting. Exclude its model across providers from all seats, independent reviews and fallback. Use only eligible `subagent` routes and the registry's required provider settings.
+Resolve roles with `pick-model role <name>`. For private or company data, including `boonray/`, `Mail` and `Finance`, pass `--scope private` to every selection command regardless of the working directory. The default `council-lead` coordinates and synthesizes without voting. Exclude its model across providers from all seats, independent reviews and fallback. Use only eligible `subagent` routes and the registry's required provider settings.
 
 Seat an eligible Gemini first. Follow `council-first` order, allowing Pi Ultra only for authorized public or nonconfidential personal work. Keep all private and company material out of Pi Ultra. If no preferred route qualifies, try another eligible Gemini, then the next eligible family.
 
 Run `pick-model council` for distinct families, with `--complex` for complex tasks and `--count N` for the maximum seat count. Check availability, sharing authorization and lead exclusion for every seat. After Seat 1, use approved free/0× models first, then approved expiring paid quota, with baseline candidates only to reach three seats. On quota/429, skip the failed route, delegate cooldown recording to `Models`, and take the next eligible distinct family. Use only approved paid and API-billed channels.
 
-If the CLI is unavailable, consult the local routing registry for `council-first` and `council-baseline` in order. Independently verify eligibility and availability, skip unverifiable routes and report unfilled seats.
+If the CLI is unavailable, consult `~/Workspace/agent-rules/routing/registry.json` for `council-first` and `council-baseline` in order. Independently verify eligibility and availability, skip unverifiable routes and report unfilled seats.
 
 In T3 Code, resolve the lineup with `orchestrator_capabilities` and pass settings in `target.options`. Follow host delegation rules. Report missing coverage and ask before substituting outside the approved lineup or lowering effort.
 
