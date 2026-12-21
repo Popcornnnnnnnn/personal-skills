@@ -22,7 +22,7 @@ User instructions and established project or team schemas take priority. Verify 
 
 ## Required `Agent` attribution
 
-- **Format:** Every new agent-written Notion page must populate a visible rich-text `Agent` property as `<harness>:<model>` (e.g., `antigravity:gemini-4-neon`, `opencode:deepseek-v4.1-flash`). Never substitute a body footer, title suffix, comment, or Notion's `Created by`.
+- **Format:** Every new agent-written Notion page must populate a visible rich-text `Agent` property as `<harness>:<model>` using the actual runtime. Never substitute a body footer, title suffix, comment, or Notion's `Created by`.
 - **Live runtime verification:** Verify current-turn harness and model from live runtime metadata (for Codex, locate the session file via `CODEX_THREAD_ID` under `~/.codex/sessions/` and read only `session_meta.originator` and latest `turn_context.model`). Never guess from defaults/earlier turns; use `Unknown` if unverifiable and disclose it.
 - **Schema & contributors:** Confirm `Agent` is supported before creating (reuse or add within authorized scope, keep visible, read back exact value; stop rather than creating an unsigned page). Preserve existing authors on later edits and append substantive contributors without duplicates (formatting/upload-only edits do not claim authorship).
 
