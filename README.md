@@ -41,6 +41,7 @@ Inspect https://github.com/Popcornnnnnnnn/personal-skills and docs/SETUP.md. Ask
 | `ui-vault` | Query the local `ui-vault` CLI for curated Design DNA and clean-room interactive UI recipes during frontend work |
 | `voice-memo-notion` | Preserve transcript evidence and verify saved recording notes |
 | `walkthrough-video` | Render narrated 1080p walkthrough videos with neural TTS, preview checks, and single-layer subtitles |
+| `whatsapp` | Manual-only WhatsApp local search, inspection, and guarded send workflow backed by `wacli` (`--read-only` by default) |
 | `x-search` | Search public X posts through a configured SocialData account |
 
 ## Inactive reference

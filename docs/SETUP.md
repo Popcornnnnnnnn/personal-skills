@@ -31,4 +31,5 @@ Use `python3 tools/check_release.py --check-links --links-dir <directory>` to de
 - **`learn`:** Zero external dependencies for default fast capture (`Record`); optional `jsonschema` only for structured local archive validation (`Review`).
 - **`social-publish`:** Includes an offline Xiaohongshu preflight script (`scripts/check_xiaohongshu.py`; optional `--ocr` uses macOS Vision via `swift`).
 - **`telegram-digest`:** Requires `tdl` (`brew install telegram-downloader`) and a one-time QR login (`tdl login -T qr`); performs read-only exports under `/tmp/telegram-digest/`.
+- **`whatsapp`:** Manual-only (`disable-model-invocation: true` and `allow_implicit_invocation: false`). Requires `wacli` (`brew install openclaw/tap/wacli`) and a one-time device link (`wacli auth` or `wacli auth --phone`); stores local SQLite/FTS5 state in `~/.wacli/`.
 - **`x-search`:** Python 3 and a SocialData API key (`SOCIALDATA_API_KEY` or macOS Keychain profile).
