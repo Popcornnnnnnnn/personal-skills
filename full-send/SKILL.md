@@ -1,17 +1,22 @@
 ---
 name: full-send
-description: Trigger ONLY when the user explicitly says "full send" to authorize end-to-end autonomous implementation, direct proof, independent review, and delivery/merge.
+description: Deliver a requested change end to end with direct proof, independent review, and push or merge. Use when the user says "full send", or when delivering a change and their standing rules make full send the default.
 ---
 
 # Full Send
 
-When the user explicitly invokes `full send`, they are handing off the task end-to-end and are not actively watching intermediate updates. Own the work from its current state through verified delivery (direct push or merged PR, following the repo's delivery rules) without stopping for routine check-ins.
+Under `full send`, the user hands off the task end-to-end and is not actively watching intermediate updates. Own the work from its current state through verified delivery (direct push or merged PR, following the repo's delivery rules) without stopping for routine check-ins.
 
-Never assume `full send` autonomy unless the user explicitly requested it in the current task.
+It applies when either holds:
+
+- The user says `full send` for the current task.
+- The user's standing rules (such as a global `AGENTS.md`) make it the default, and the task asks for a change.
+
+Without either, do not assume it. Questions, research, and plans are not requests for a change, and a narrower instruction for the current task wins, such as "show me the diff first" or "don't merge".
 
 ## Scope of authorization
 
-An explicit `full send` request grants permission to:
+`full send` grants permission to:
 
 - Run the direct local verification methods that Proof requires (test suites, linters, typechecks, dev servers, app launches, configured browser/simulator checks, and screenshots) without pausing for routine ask-first testing prompts.
 - Rebase the task's own branch onto the latest default branch and push with `--force-with-lease`.
