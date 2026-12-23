@@ -28,8 +28,8 @@ HEADING_RE = re.compile(r'^(#{1,6})\s+(.+?)\s*#*\s*$')
 MD_LINK_RE = re.compile(r'\]\(([^\s)]+)\)')
 README_SKILL_ROW_RE = re.compile(r'^\|\s*`([a-z0-9-]+)`\s*\|', re.M)
 
-MANUAL_ONLY = {'mac-app', 'product-pitch-zh', 'whatsapp'}
-IMPLICIT_DISABLED = {'learn', 'product-pitch-zh', 'whatsapp'}
+MANUAL_ONLY = {'mac-app', 'pitch', 'whatsapp'}
+IMPLICIT_DISABLED = {'learn', 'pitch', 'whatsapp'}
 SKIP = {'.git', '.local', '__pycache__', 'node_modules', '.venv'}
 
 # Enforced by default in check() and pinned in tests/test_public_helpers.py
