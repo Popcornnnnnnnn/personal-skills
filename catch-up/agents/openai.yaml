@@ -1,4 +1,4 @@
 interface:
   display_name: "Catch Up"
-  short_description: "Verify live state on an older thread, settle obsolete work, or summarize what remains in 15 seconds"
-  default_prompt: "Use $catch-up to verify current live state for this thread, drop and settle if obsolete, or modernize and give me a 15-second catch-up."
+  short_description: "Recover the goal, rename the thread, and explain what remains"
+  default_prompt: "Use $catch-up to recover the goal, verify live state and rename this thread, drop and settle if obsolete, or modernize and give me a 15-second catch-up."
