@@ -34,7 +34,7 @@ Follow [delivery/SKILL.md](../delivery/SKILL.md) for path choice, independent re
 
 1. **Implement minimally.** Complete the requested goal with the smallest clean change that solves the real problem; avoid scope creep and branch when taking the PR path or when the default branch is protected.
 2. **Prove it directly.** Collect first-hand evidence observed in this session for every change in the diff (see **Proof**). If you cannot prove the change, stop and ask.
-3. **Run independent review.** For PRs or non-trivial/high-risk changes, execute the fresh cross-family independent review loop in [delivery/SKILL.md](../delivery/SKILL.md#pull-request) (2–3 rounds max; stop early when only nits remain). If an item stays disputed after two replies or the round cap ends without approval, stop and ask the user with 2–3 lines per side.
+3. **Run independent review.** For PRs or non-trivial/high-risk changes, execute the fresh independent review loop in [delivery/SKILL.md](../delivery/SKILL.md#pull-request) (2–3 rounds max; stop early when only nits remain). If an item stays disputed after two replies or the round cap ends without approval, stop and ask the user with 2–3 lines per side.
 4. **Deliver and watch.**
    - **Direct push path** (bounded, low-risk owned repo without branch protection): follow [delivery/SKILL.md](../delivery/SKILL.md#direct-push).
    - **PR path:** rebase onto freshly fetched default branch, open/update the PR per [delivery/SKILL.md](../delivery/SKILL.md#pull-request), and monitor CI/review bots:

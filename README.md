@@ -24,7 +24,7 @@ Inspect https://github.com/Popcornnnnnnnn/personal-skills and docs/SETUP.md. Ask
 | Skill | Method |
 | --- | --- |
 | `catch-up` | Recover the goal, verify live state, rename the thread even if manually titled, drop and settle obsolete work, or modernize and summarize remaining work in 15 seconds |
-| `council` | Get independent reviews from three or more model families on demand, with optional scoring, usability and spec/drift review guides, and a closing joke when the reviews inspire one |
+| `council` | Explicitly request an independent panel review with the models you choose. Council asks for missing lineup details. |
 | `delivery` | Choose a direct push or PR, then validate, handle review findings, verify delivery, and credit the writing harness and model |
 | `full-send` | On "full send", or when your standing rules make it the default, autonomously implement, prove directly, review, watch CI, and complete delivery/merge within safety gates |
 | `google-flow` | Drive Google Flow and Google Flow Music in Chrome with login, credit, download, and local depth-map prep checks |

@@ -28,7 +28,7 @@ An explicit user choice to push directly or waive review overrides workflow defa
 ## Pull request
 
 1. Validate the candidate and open or update the PR. Follow the repo's title convention with a concise, outcome-focused title (why the change matters, not internal mechanics). Open the body with the user-facing problem and brief fix rather than a file/function inventory, and include a short `Verification` section showing observed proof (`Tests kept: none` is valid when no permanent test cleared the repo's bar). The current session owns review, fixes, re-review, and authorized merge.
-2. Run a fresh independent review of the current candidate (one reviewer per round; reviewer must not edit files or spawn subagents). For large, high-impact, or safety-critical changes, prefer a model from a different model family; fall back to another model in the same family only if no usable cross-family model is available.
+2. Run a fresh independent review of the current candidate (one reviewer per round; reviewer must not edit files or spawn subagents). Use the requested reviewer or choose another model.
 3. Track findings with stable IDs (`R1`, `R2`, ...) and a brief ledger (`fixed` / `disagree` / `declined` + evidence). Verify every finding against source before editing—never agree just to end the loop:
    - Block on concrete P0/P1 defects (broken intended behavior, safety/security failures, data loss or corruption, contract mismatches).
    - Treat speculative edge cases, style preferences, or bare "add a test" asks that fail the repo's permanent-test bar as non-blocking nits; decline them in one line with evidence and list non-blocking P2/P3 follow-ups in the PR summary.

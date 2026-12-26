@@ -21,7 +21,7 @@ Use `python3 tools/check_release.py --check-links --links-dir <directory>` to de
 
 ## Per-Skill External Dependencies
 
-- **`council`:** In T3 Code, enable Antigravity, Command Code over ACP (`cmd acp`), and CodeBuddy Code over ACP. The three equal reviewers and their high-effort options are listed in the [Council skill](../council/SKILL.md). Each reviewer uses the host’s configured access.
+- **`council`** — Invoke [Council](../council/SKILL.md) explicitly with `$council` and name the models to use. Enable those models in your host. If you give only a count, Council asks which models to use.
 - **`google-flow`:** Requires a configured **Chrome** connector and active browser login sessions for `flow.google.com` and `flowmusic.app`. Optional reference-video prep in `google-flow/scripts/flow_video_prep.py` uses `ffmpeg`/`ffprobe` and `uv` (downloading `torch`, `transformers`, `numpy`, `pillow`, and `Depth-Anything-V2` weights on first `depth` run).
 - **`iphone-wireless`:** Requires macOS with full Xcode, a pre-signed WebDriverAgent runner with Wi-Fi debugging enabled ("Connect via network" in Xcode), `appium` (`xcuitest` driver), `@wdio/mcp`, and `~/.local/bin/iphone-wireless`.
 - **`linkget`:** Requires the local `linkget` CLI (`brew install Popcornnnnnnnn/tap/linkget`) and its runtime tools (`gallery-dl`, `yt-dlp`, `ffmpeg`, `exiftool`, `deno`); full X Articles also require saved `x.com` sessions (`linkget auth x`) or an authenticated Chrome reader.

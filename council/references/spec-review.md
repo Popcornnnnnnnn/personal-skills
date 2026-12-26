@@ -4,9 +4,8 @@ Use this reference for design docs, specs, RFCs, or public READMEs.
 
 ## Step 0: Cold-read paraphrase (before the panel)
 
-Run one fresh, read-only reviewer before the full panel to surface hidden assumptions and missing contracts.
+Ask one of the chosen reviewers for a read-only cold read to surface hidden assumptions and missing contracts.
 
-- **Reviewer choice:** Use `pick-model role reviewer --executor-family <draft-family>` with the same data scope. Exclude the drafting family and the nonvoting lead from all review routes, including the `command-code` baseline. Report missing coverage if no eligible reviewer remains.
 - **Strict isolation:** Pass only the target document. Omit prior conversation history and forbid reading repository source code or sibling files.
 - **Required output:**
   1. A 3–5 sentence plain-language paraphrase of the document's goal, core contract or invariants, boundaries, and key trade-offs.
@@ -18,7 +17,7 @@ Run one fresh, read-only reviewer before the full panel to surface hidden assump
 Run the Council lineup in parallel with the same document plus authorized codebase paths, constraints, and evidence.
 
 - Focus the panel on architectural trade-offs, conflicts with existing code, edge cases, and simplification rather than re-litigating wording already checked in Step 0.
-- Give every voter identical evidence so equal voting and `Council N` scoring remain directly comparable.
+- Give every reviewer identical evidence so their findings are comparable.
 - On re-review, skip Step 0 unless the core contract or document structure changed materially.
 
 ## Optional: Drift check

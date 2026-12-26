@@ -1,0 +1,6 @@
+interface:
+  display_name: "Council"
+  short_description: "Review with a panel of models you choose"
+  default_prompt: "Use $council to review this proposal with the models I choose."
+policy:
+  allow_implicit_invocation: false

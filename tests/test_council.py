@@ -1,21 +1,21 @@
-"""Offline checks for Council routing instructions."""
+"""Check explicit invocation and keep the panel portable."""
 from pathlib import Path
 import unittest
 
 COUNCIL = Path(__file__).resolve().parents[1] / "council"
 
 
-class CouncilRoutingTests(unittest.TestCase):
-    def test_private_scope_follows_the_data(self):
-        text = (COUNCIL / "SKILL.md").read_text()
-        for term in ("--scope private", "regardless of the working directory", "Mail", "Finance", "boonray/"):
-            self.assertIn(term, text)
+class CouncilTests(unittest.TestCase):
+    def test_manual_invocation(self):
+        frontmatter = (COUNCIL / "SKILL.md").read_text().split("---", 2)[1]
+        self.assertIn("disable-model-invocation: true", frontmatter.splitlines())
+        metadata = (COUNCIL / "agents/openai.yaml").read_text()
+        self.assertIn("  allow_implicit_invocation: false", metadata.splitlines())
+        self.assertIn("$council", metadata)
 
-    def test_offline_registry_is_locatable(self):
-        self.assertIn("~/Workspace/agent-rules/routing/registry.json", (COUNCIL / "SKILL.md").read_text())
-
-    def test_spec_review_resolves_roles(self):
-        text = (COUNCIL / "references/spec-review.md").read_text()
-        self.assertIn("pick-model role reviewer --executor-family", text)
-        self.assertIn("command-code", text)
-        self.assertNotRegex(text.lower(), r"\bastra\b|\b[\w-]+-v?\d+\.\d+[-/]")
+    def test_no_external_picker_or_preset_seats(self):
+        for path in COUNCIL.rglob("*.md"):
+            with self.subTest(file=path.name):
+                text = path.read_text()
+                for dependency in ("pick-model", "registry.json", "council-first", "council-joke", "Council N"):
+                    self.assertNotIn(dependency, text)
