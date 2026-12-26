@@ -46,6 +46,15 @@ An explicit user choice to push directly or waive review overrides workflow defa
 
 ## Authorship and handoff
 
-- Write Issue, PR, and commit text in English (preserving quoted source text). Add one `Agent: <harness>/<model>` line to every agent-written Issue/PR body or comment using verified current-turn runtime metadata (or `Unknown` if unverified); keep private host details and session contents out of public text.
+Write Issue, PR, and commit text in English, preserving quoted source text. Add one `Agent: <harness>/<model>` line to each agent-written Issue/PR body or comment. Verify the writing agent's harness and active model ID separately from current-turn runtime metadata. Use `Unknown` for each unverified field. Keep host and session details private.
+
+| Verified harness | Signature format |
+| --- | --- |
+| Codex | `Agent: Codex/<model>` |
+| Claude Code | `Agent: Claude Code/<model>` |
+| Antigravity | `Agent: Antigravity/<model>` |
+
+T3 Code is a client and orchestrator. Never use a client, launcher, provider name, model family, or reviewer to infer the harness. Ignore `session_meta.originator`, `entrypoint`, and ACP client names for attribution. For Codex, check the current session's latest `turn_context.model` if needed. For Claude Code use the current assistant message's model ID. For Antigravity use the active run's model ID. Preserve historical authorship when editing existing text.
+
 - If blocked on human input, state the blocker, the exact reply or action needed, and what follows, while preserving work. Create watchers, schedules, or cross-chat messages only when explicitly asked.
 - When switching harnesses or taking over an existing PR, branch, or thread: record goal, done/remaining work, branch/PR, and new handler so work continues cleanly. Treat the handoff as context, not proof—inspect actual code, current `HEAD`, and uncommitted edits and verify independently. Never defend a flawed implementation just because a prior agent wrote it; simplify or rework when needed. Preserve original Git authorship/co-author credit (model attribution never replaces human contributor credit), and never overwrite or close another contributor's PR or branch without authorization.
