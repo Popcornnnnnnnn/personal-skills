@@ -42,6 +42,7 @@ flowchart LR
 | `voice-memo-notion` | 保留语音转录证据并核验已保存的录音笔记 |
 | `walkthrough-video` | 使用神经网络 TTS、预览校验与单层字幕渲染 1080p 旁白演示视频 |
 | `whatsapp` | 仅显式调用触发的 WhatsApp 本地检索、摘要与受控发送工作流，基于 `wacli`（默认 `--read-only`） |
+| `winlab` | 独占使用共享 Windows 真机运行可信测试，校验回传文件并清理本次目录 |
 | `x-search` | 通过已配置的 SocialData 账号搜索公开 X 帖子 |
 
 ## 已停用的流程
