@@ -42,6 +42,7 @@ Inspect https://github.com/Popcornnnnnnnn/personal-skills and docs/SETUP.md. Ask
 | `voice-memo-notion` | Preserve transcript evidence and verify saved recording notes |
 | `walkthrough-video` | Render narrated 1080p walkthrough videos with neural TTS, preview checks, and single-layer subtitles |
 | `whatsapp` | Manual-only WhatsApp local search, inspection, and guarded send workflow backed by `wacli` (`--read-only` by default) |
+| `winlab` | Run trusted tests on a shared Windows desktop, verify returned files and remove the session workspace |
 | `x-search` | Search public X posts through a configured SocialData account |
 
 ## Inactive reference
