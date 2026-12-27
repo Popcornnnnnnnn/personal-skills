@@ -45,7 +45,7 @@ for path in (root, active.parent, active, jobdir, verified):
     check(not path.is_symlink() and not path.is_junction(), "Unexpected redirect")
 if op == "status":
     info = {"state": "idle", "free_GB": shutil.disk_usage(root).free // 10**9}
-    if active.exists():
+    if active.exists() and any(active.iterdir()):
         info["state"] = "busy or interrupted"
         for entry in active.iterdir():
             if re.fullmatch("[0-9a-f]{24}", entry.stem):
@@ -54,18 +54,24 @@ if op == "status":
                     info["state"] = "cleanup pending"
                 elif (entry / "exit").is_file():
                     info["state"] = "ready to collect"
-                elif not (entry / "run.pyz").exists():
-                    info["state"] = "uploading"
+                elif not (entry / "work").exists():
+                    info["state"] = "uploading or starting"
     print(json.dumps(info))
 elif op == "reserve":
-    check(not active.exists(), "Device busy. Check winlab status.")
-    active.mkdir()
+    # Only the job directory owns a reservation. An empty parent after a
+    # disconnected mkdir/rmdir is reusable under the controller lock.
+    active.mkdir(exist_ok=True)
+    check(not any(active.iterdir()), "Device busy. Check winlab status.")
     jobdir.mkdir()
+    if any(entry != jobdir for entry in active.iterdir()):
+        jobdir.rmdir()
+        sys.exit("Concurrent reservation")
 elif op == "clean":
     if verified.exists():
         cleanup()
     else:
         check(all(f.name == "test.pyz" for f in jobdir.iterdir()), "Not an unstarted upload")
+        settle()
         (jobdir / "test.pyz").unlink(missing_ok=True)
         jobdir.rmdir()
         active.rmdir()

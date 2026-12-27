@@ -26,11 +26,12 @@ class WinLabTests(unittest.TestCase):
     def test_cleanup_does_not_reclaim_running_or_foreign_jobs(self):
         job = "a" * 24
         active = self.root / "WinLab/work/winlab-active"
-        active.parent.mkdir(parents=True)
+        active.mkdir(parents=True)
         script = Path(__file__).resolve().parents[1] / "winlab/scripts/control.py"
 
         def control(action, key=job):
             with (patch.object(Path, "home", return_value=self.root),
+                  patch("subprocess.run"),
                   patch.object(sys, "argv", ["control", action, key, "-"]),
                   patch.object(Path, "is_junction", create=True, return_value=False)):
                 runpy.run_path(str(script))
@@ -44,7 +45,7 @@ class WinLabTests(unittest.TestCase):
         control("clean")
         self.assertFalse(active.exists())
         control("reserve")
-        (active / job / "run.pyz").touch()
+        (active / job / "work").mkdir()
         with self.assertRaises(SystemExit):
             control("clean")
         (active / job).rename(active / (job + ".verified"))

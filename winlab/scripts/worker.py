@@ -46,7 +46,7 @@ with (out / "console.log").open("xb") as log:
         if ctypes.windll.shell32.IsUserAnAdmin():
             raise RuntimeError("Refusing elevated test session")
         contain_processes()
-        with zipfile.ZipFile(folder / "run.pyz") as bundle:
+        with zipfile.ZipFile(folder / "test.pyz") as bundle:
             command = json.loads(bundle.read("argv.json"))
             for name in bundle.namelist():
                 if name.startswith("input/"):
@@ -61,12 +61,14 @@ with (out / "console.log").open("xb") as log:
 if out.is_symlink() or out.is_junction() or work.is_symlink() or work.is_junction():
     raise ValueError("Test output redirected")
 rejected = []
-with zipfile.ZipFile(folder / "results.zip", "x") as results:
+with zipfile.ZipFile(folder / "results.zip", "x", strict_timestamps=False) as results:
     for item in out.iterdir():
-        if item.is_symlink() or not item.is_file() or item.stat().st_nlink != 1:
+        try:
+            if item.is_symlink() or not item.is_file() or item.stat().st_nlink != 1:
+                raise ValueError("Expected a regular file")
+            results.write(item, item.name)
+        except (OSError, ValueError):
             rejected.append(item.name)
-            continue
-        results.write(item, item.name)
 if rejected:
     (folder / "rejected").write_text(json.dumps(rejected))
     code = code or 1
