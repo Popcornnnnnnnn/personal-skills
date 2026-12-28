@@ -4,6 +4,7 @@ import json
 import subprocess
 from pathlib import Path
 
+UNSAFE_BILI_VERSIONS = {"1.6.0", "1.6.1"}
 PROFILE = Path.home() / ".config/personal-skills/profiles/read-sources/comparisons.json"
 WEIGHTS = dict(coverage=35, success=25, accuracy=15, speed=10, tokens=5, cost=5, upkeep=5)
 
@@ -101,16 +102,20 @@ def choose(task, ready, reach, total=None, pair=None, private=False, remote_asr=
         return {"stop": "use_authorized_private_connector"}
     if action and not private and (not action.endswith(".transcribe") or remote_asr):
         options.append("reach")
-    if not private and task.startswith("x.") and native != "browser":
+    if not private and (task.startswith("x.") or task == "youtube.subtitle") and native != "browser":
         options.append("browser")
     options = [o for o in options if o in ready]
     basis = "candidate"
+    # A cached Exa/Jina quota does not describe an independent native web tool.
+    if "reach" in options and "web" in options and reach["status"] == "cooldown":
+        options.remove("reach")
+        basis = "reach_cooldown"
     if "reach" in options:
         if reach["status"] in ("cooldown", "needs_user_action"):
             return {"stop": reach["status"]}
         if reach["status"] == "needs_login" and len(options) == 1:
             return {"stop": "needs_login"}
-        if task.startswith("bilibili.") and reach.get("version") in {"1.6.0", "1.6.1"}:
+        if task.startswith("bilibili.") and reach.get("version") in UNSAFE_BILI_VERSIONS:
             options.remove("reach")
             basis = "upgrade_required"
         elif reach["status"] == "needs_login" or "usage" not in reach:
@@ -130,13 +135,19 @@ def choose(task, ready, reach, total=None, pair=None, private=False, remote_asr=
         elif native == "browser" or task in ("youtube.read", "bilibili.read", "v2ex.hot"):
             options.remove("reach")
             options.insert(0, "reach")
+    if "browser" in options and task == "youtube.subtitle":
+        options.remove("browser")
+        options.insert(0, "browser")
+        basis = "rendered_transcript"
+    elif "reach" in options and native in options and (
+        native in reach["backends"] or native in {"bili", "github"}
+    ):
+        options = options[:1]
     if not options:
         return {"stop": "no_authorized_route", "basis": basis}
     result = {"use": options[0], "basis": basis}
-    if "reach" in options:
+    if "reach" in options[:2]:
         result["reach"] = reach
-        if native in options and (native in reach["backends"] or native in {"bili", "github"}):
-            options = options[:1]
     if len(options) > 1:
         result["alternate"] = options[1]
     return result

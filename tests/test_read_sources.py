@@ -1,11 +1,18 @@
 import importlib.util
+import json
 from pathlib import Path
+import sys
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location(
     "route", Path(__file__).resolve().parents[1] / "read-sources/scripts/route.py")
 route = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(route)
+doctor_spec = importlib.util.spec_from_file_location("doctor", Path(spec.origin).with_name("doctor.py"))
+doctor = importlib.util.module_from_spec(doctor_spec)
+with patch.dict(sys.modules, {"route": route}):
+    doctor_spec.loader.exec_module(doctor)
 
 REACH = dict(status="ready", version="1", usage="read", backends=["yt-dlp"])
 FULL = dict(coverage=1, accuracy=1)
@@ -13,6 +20,28 @@ PAIR = dict(native=FULL, reach=FULL, version="1")
 
 
 class ReadSourcesTests(unittest.TestCase):
+    def test_web_quota_only_excludes_reach_before_the_read(self):
+        for task in ("web.search", "web.read"):
+            tools = ["web", "reach"]
+            quota = {"status": "cooldown"}
+            plan = route.choose(task, tools, quota)
+            self.assertEqual(plan, {"use": "web", "basis": "reach_cooldown"})
+            self.assertEqual(route.choose(task, ["reach"], quota), {"stop": "cooldown"})
+            self.assertIn("stop", route.choose(task, tools, {"status": "needs_user_action"}))
+            plan = route.choose(task, tools, REACH)
+            self.assertEqual(route.finish(plan, "RATE_LIMITED", None, None), {"stop": "RATE_LIMITED"})
+
+    def test_transcript_requires_an_authorized_browser(self):
+        task = "youtube.subtitle"
+        tools = ["yt-dlp", "reach", "browser"]
+        plan = route.choose(task, tools, REACH)
+        self.assertEqual(plan, {"use": "browser", "alternate": "yt-dlp", "basis": "rendered_transcript"})
+        self.assertIn("stop", route.finish(plan, "PLATFORM_BLOCKED", None, None))
+        self.assertEqual(route.choose(task, tools[:2], REACH)["use"], "yt-dlp")
+        self.assertEqual(route.choose(task, tools[1:], {"status": "needs_login"})["use"], "browser")
+        self.assertIn("stop", route.choose(task, tools, {"status": "needs_user_action"}))
+        self.assertIn("stop", route.choose(task, tools, REACH, private=True))
+
     def test_pagination_beats_tie(self):
         def select(n):
             return route.choose("github.comments", ["github", "reach"], REACH, n, PAIR)
@@ -78,3 +107,41 @@ class ReadSourcesTests(unittest.TestCase):
         plan = route.choose("github.repo", ["github", "reach"], REACH,
                             pair=dict(PAIR, version="old"))
         self.assertEqual(plan["basis"], "candidate")
+
+
+class SourceDoctorTests(unittest.TestCase):
+    def test_local_checks_are_scoped_and_redacted(self):
+        channels = [{"channel": "twitter", "status": "not_added"},
+                    {"channel": "reddit", "status": "private detail"},
+                    {"channel": "bilibili", "status": "ready"}]
+        with patch.object(doctor.shutil, "which", return_value="installed"), patch.object(
+            doctor, "run", side_effect=[
+                {"result": {"version": "1.6.1", "channels": channels}},
+                {"result": {"opencli_connected": True, "profile": "private detail"}},
+                {"ok": "private detail"},
+            ]
+        ) as run:
+            data = doctor.report()
+        self.assertEqual([c.args for c in run.call_args_list], [
+            ("agent-reach", "doctor"), ("agent-reach", "browser", "status"),
+            ("linkget", "doctor", "--json", "--non-interactive")])
+        self.assertNotIn("private detail", json.dumps(data))
+        rows = {row["site"]: row for row in data["channels"]}
+        self.assertEqual(rows["x"]["reach"], "not_added")
+        self.assertEqual(rows["bilibili"]["reach"], "upgrade_required")
+        self.assertTrue(all(row["probe"] is None for row in rows.values()))
+
+    def test_public_probes_respect_gates_and_scope(self):
+        with patch.object(doctor, "run") as run:
+            for site in doctor.PROBES:
+                for status in ("needs_user_action", "needs_login", "broken"):
+                    self.assertEqual(doctor.probe(site, status), "skipped")
+            self.assertEqual(doctor.probe("youtube", "cooldown"), "skipped")
+            run.assert_not_called()
+            run.return_value = {"ok": True}
+            self.assertEqual(doctor.probe("web", "cooldown"), "HTTP text OK")
+            for title, result in [(" ", "empty"), ("sample", "search OK")]:
+                run.return_value = {"ok": True, "items": [{"title": title}]}
+                self.assertEqual(doctor.probe("youtube", "search_ready"), result)
+            run.return_value = {"ok": False, "error": {"code": "private detail"}}
+            self.assertEqual(doctor.probe("youtube", "search_ready"), "failed")
