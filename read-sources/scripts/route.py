@@ -16,6 +16,8 @@ ROUTES = {
     "x.post": ("socialdata", "twitter.thread"),
     "x.thread": ("socialdata", "twitter.thread"),
     "x.search": ("socialdata", "twitter.search"),
+    "x.profile": ("socialdata", "twitter.profile"),
+    "x.tweets": ("socialdata", "twitter.tweets"),
     "x.replies": ("socialdata", None),
     "x.quotes": ("socialdata", None),
     "x.article": ("browser", None),
@@ -25,7 +27,7 @@ ROUTES = {
     "bilibili.frames": ("vision", None),
     "youtube.comments": ("linkget", None),
     "bilibili.comments": ("linkget", None),
-    "youtube.transcribe": ("linkget", None),
+    "youtube.transcribe": ("linkget", "youtube.transcribe"),
     "bilibili.transcribe": ("linkget", None),
     "wechat.chat": ("chatvault", None),
     "onenote.page": ("onenote", None),
@@ -92,12 +94,12 @@ def compare(pair):
     return "native" if delta > 0 else "reach"
 
 
-def choose(task, ready, reach, total=None, pair=None, private=False):
+def choose(task, ready, reach, total=None, pair=None, private=False, remote_asr=False):
     native, action = ROUTES[task]
     options = [native]
     if private and not task.startswith(("github.", "wechat.", "onenote.", "notion.")):
         return {"stop": "use_authorized_private_connector"}
-    if action and not private:
+    if action and not private and (not action.endswith(".transcribe") or remote_asr):
         options.append("reach")
     if not private and task.startswith("x.") and native != "browser":
         options.append("browser")
@@ -159,6 +161,8 @@ def main():
     parser.add_argument("--ready", nargs="*", default=[])
     parser.add_argument("--total", type=int)
     parser.add_argument("--private", action="store_true")
+    parser.add_argument("--remote-asr", action="store_true",
+                        help="Include external transcription only with prior audio and cost approval")
     parser.add_argument("--after", help="Outcome of the first call. Only transient failures or gaps allow a second route.")
     parser.add_argument("--used", help="Tool used for the first call")
     parser.add_argument("--received", type=int, help="Unique verified units for the requested scope")
@@ -176,7 +180,7 @@ def main():
         key += ".short" if args.total is not None and args.total <= 50 else ".paged"
     try:
         pair = json.loads(PROFILE.read_text()).get(key) if info and PROFILE.exists() else None
-        result = choose(args.task, args.ready, info, args.total, pair, args.private)
+        result = choose(args.task, args.ready, info, args.total, pair, args.private, args.remote_asr)
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         parser.error("check local comparisons.json")
     if args.after:

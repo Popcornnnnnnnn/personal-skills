@@ -41,6 +41,14 @@ class ReadSourcesTests(unittest.TestCase):
         youtube = route.choose("youtube.subtitle", ["yt-dlp", "reach"], REACH)
         self.assertNotIn("alternate", youtube)
 
+    def test_remote_transcription_needs_separate_authority(self):
+        for task in ("youtube.transcribe", "xiaoyuzhou.transcribe"):
+            self.assertIn("stop", route.choose(task, ["reach"], REACH))
+            plan = route.choose(task, ["reach"], REACH, remote_asr=True)
+            self.assertEqual(plan["use"], "reach")
+            private = route.choose(task, ["reach"], REACH, private=True, remote_asr=True)
+            self.assertIn("stop", private)
+
     def test_paired_observations(self):
         pair = dict(PAIR, native=dict(FULL, success=1, speed=0),
                     reach=dict(FULL, success=0.5, speed=1))
