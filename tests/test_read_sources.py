@@ -41,6 +41,22 @@ class ReadSourcesTests(unittest.TestCase):
         youtube = route.choose("youtube.subtitle", ["yt-dlp", "reach"], REACH)
         self.assertNotIn("alternate", youtube)
 
+    def test_local_login_gap_is_distinct_from_a_platform_gate(self):
+        tools = ["socialdata", "reach"]
+        missing = {"status": "needs_login"}
+        self.assertEqual(route.choose("x.search", tools, missing)["use"], "socialdata")
+        self.assertEqual(route.choose("x.search", ["reach"], missing)["stop"], "needs_login")
+        for status in ("cooldown", "needs_user_action"):
+            self.assertEqual(route.choose("x.search", tools, {"status": status})["stop"], status)
+
+    def test_alternate_can_finish_but_cannot_retry(self):
+        plan = route.choose("x.quotes", ["socialdata", "browser", "reach"], REACH)
+        self.assertEqual(route.finish(plan, "PARTIAL", 1, 2, "socialdata")["use"], "browser")
+        self.assertTrue(route.finish(plan, "OK", 2, 2, "browser")["done"])
+        self.assertEqual(route.finish(plan, "OK", 1, 2, "browser"), {"stop": "PARTIAL"})
+        self.assertEqual(route.finish(plan, "TIMEOUT", None, None, "browser"), {"stop": "TIMEOUT"})
+        self.assertEqual(route.finish(plan, "OK", 2, 2, "reach"), {"stop": "route_changed"})
+
     def test_remote_transcription_needs_separate_authority(self):
         for task in ("youtube.transcribe", "xiaoyuzhou.transcribe"):
             self.assertIn("stop", route.choose(task, ["reach"], REACH))

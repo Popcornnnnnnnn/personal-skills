@@ -106,12 +106,14 @@ def choose(task, ready, reach, total=None, pair=None, private=False, remote_asr=
     options = [o for o in options if o in ready]
     basis = "candidate"
     if "reach" in options:
-        if reach["status"] in ("cooldown", "needs_user_action", "needs_login"):
+        if reach["status"] in ("cooldown", "needs_user_action"):
             return {"stop": reach["status"]}
+        if reach["status"] == "needs_login" and len(options) == 1:
+            return {"stop": "needs_login"}
         if task.startswith("bilibili.") and reach.get("version") in {"1.6.0", "1.6.1"}:
             options.remove("reach")
             basis = "upgrade_required"
-        elif "usage" not in reach:
+        elif reach["status"] == "needs_login" or "usage" not in reach:
             options.remove("reach")
         elif task == "github.comments" and (total is None or total > 50):
             options.remove("reach")
@@ -140,9 +142,13 @@ def choose(task, ready, reach, total=None, pair=None, private=False, remote_asr=
     return result
 
 
-def finish(plan, outcome, received, total):
+def finish(plan, outcome, received, total, used=None):
     if "stop" in plan:
         return plan
+    if used is not None and used != plan["use"]:
+        if used != plan.get("alternate"):
+            return {"stop": "route_changed"}
+        plan = {"use": used}  # The alternate can complete the read, never start a third attempt.
     if outcome == "OK":
         if received == total:
             return {"done": True}
@@ -163,8 +169,8 @@ def main():
     parser.add_argument("--private", action="store_true")
     parser.add_argument("--remote-asr", action="store_true",
                         help="Include external transcription only with prior audio and cost approval")
-    parser.add_argument("--after", help="Outcome of the first call. Only transient failures or gaps allow a second route.")
-    parser.add_argument("--used", help="Tool used for the first call")
+    parser.add_argument("--after", help="Outcome of the completed call. Only transient failures or gaps allow a second route.")
+    parser.add_argument("--used", help="Tool that produced this outcome")
     parser.add_argument("--received", type=int, help="Unique verified units for the requested scope")
     args = parser.parse_args()
     if args.total is not None and args.total < 0:
@@ -186,9 +192,7 @@ def main():
     if args.after:
         if not args.used:
             parser.error("--after requires --used")
-        if "use" in result and result["use"] != args.used:
-            result = {"stop": "route_changed"}
-        result = finish(result, args.after, args.received, args.total)
+        result = finish(result, args.after, args.received, args.total, args.used)
     if info:
         result["reach_status"] = info["status"]
     print(json.dumps(result))
