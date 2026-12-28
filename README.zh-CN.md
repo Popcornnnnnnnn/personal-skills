@@ -30,12 +30,12 @@ flowchart LR
 | `google-flow` | 通过 Chrome 驱动 Google Flow 与 Google Flow Music，并校验登录、额度、下载及本地深度图预处理结果 |
 | `iphone-wireless` | 通过 Appium 无线控制真机 iPhone，使用扁平会话参数，保留人工授权 |
 | `learn` | 默认通过轻量 diff 提案将经验教训沉淀为规则、技能或笔记，并支持按需开启深度证据复盘 |
-| `linkget` | 查看已安装的 Linkget 命令行帮助来选择命令，核验结果并反馈反复出现的问题 |
+| `linkget` | 下载媒体、离线归档文章、处理本地文件 |
 | `mac-app` | 替换应用并核验已确认废弃副本的清理情况 |
 | `notion-writing` | 编写和归档 Notion 文档，并核验经授权的整页移入回收站或恢复操作 |
 | `office-hours` | 动手写代码前的交互式需求与方案拷问（个人/外部产品/重构分流 + 4 档 Scope 开关 + 前提挑战 + 2–3 套备选方案 + 决策简报） |
 | `pixel-use` | 在独立副屏操作已配对的 Pixel 真机，核对输入和传输结果，完成后释放会话 |
-| `read-sources` | 按来源和操作选择只读工具，对照相同任务的结果，核验备用工具返回的内容 |
+| `read-sources` | 为在线阅读、搜索和内容提取选择工具，核对内容完整性，分开总结原帖和有价值的讨论 |
 | `shop-search` | 通过 Chrome 或兼容的购物连接器搜索京东、淘宝/天猫、闲鱼与什么值得买，并支持头部商品 SKU 核验 |
 | `social-publish` | 核实各渠道文案，在 Notion 中审阅后逐渠道确认发布权限 |
 | `telegram-digest` | 通过 `tdl` 只读导出 Telegram 群组/频道消息与图片截图，用于提炼带引用的要点摘要 |
