@@ -14,6 +14,7 @@ from route import ROUTES, UNSAFE_BILI_VERSIONS
 
 TOOLS = ("agent-reach", "opencli", "gh", "bili", "yt-dlp", "linkget", "ffmpeg", "whisper-cli")
 HOST = {"web": "native search", "x": "SocialData", "wechat": "ChatVault",
+        "reddit": "browser post + replies", "xiaohongshu": "browser note + replies",
         "notion": "Notion", "onenote": "OneNote", "youtube": "browser transcript",
         "bilibili": "caption text", "xiaoyuzhou": "local ASR"}
 PROBES = {

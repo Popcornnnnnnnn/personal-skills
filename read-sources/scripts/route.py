@@ -24,6 +24,7 @@ ROUTES = {
     "x.article": ("browser", None),
     "xiaohongshu.images": ("vision", None),
     "xiaohongshu.video": ("vision", None),
+    "reddit.comments": ("browser", None),
     "youtube.frames": ("vision", None),
     "bilibili.frames": ("vision", None),
     "youtube.comments": ("linkget", None),
@@ -120,6 +121,11 @@ def choose(task, ready, reach, total=None, pair=None, private=False, remote_asr=
             basis = "upgrade_required"
         elif reach["status"] == "needs_login" or "usage" not in reach:
             options.remove("reach")
+        elif (task.startswith(("reddit.", "xiaohongshu.")) and "browser" in options
+              and reach["status"] == "unverified"):
+            # Expired checks cannot establish access in OpenCLI's separate browser.
+            options.remove("reach")
+            basis = "reach_unverified"
         elif task == "github.comments" and (total is None or total > 50):
             options.remove("reach")
             basis = "pagination_required"

@@ -20,6 +20,20 @@ PAIR = dict(native=FULL, reach=FULL, version="1")
 
 
 class ReadSourcesTests(unittest.TestCase):
+    def test_expired_social_checks_do_not_displace_an_approved_browser(self):
+        tools = ["browser", "reach"]
+        expired = dict(REACH, status="unverified", backends=["opencli"])
+        for task in ("reddit.search", "reddit.read", "xiaohongshu.search",
+                     "xiaohongshu.read", "xiaohongshu.comments"):
+            plan = route.choose(task, tools, expired)
+            self.assertEqual(plan, {"use": "browser", "basis": "reach_unverified"})
+            self.assertEqual(route.choose(task, ["reach"], expired)["use"], "reach")
+            self.assertEqual(route.choose(task, tools, dict(expired, status="ready"))["use"], "reach")
+            for gate in ("needs_user_action", "cooldown"):
+                self.assertEqual(route.choose(task, tools, {"status": gate}), {"stop": gate})
+        self.assertEqual(route.choose("reddit.comments", tools, {})["use"], "browser")
+        self.assertIn("stop", route.choose("reddit.comments", ["reach"], {}))
+
     def test_web_quota_only_excludes_reach_before_the_read(self):
         for task in ("web.search", "web.read"):
             tools = ["web", "reach"]
