@@ -15,7 +15,8 @@ from route import ROUTES, UNSAFE_BILI_VERSIONS
 TOOLS = ("agent-reach", "opencli", "gh", "bili", "yt-dlp", "linkget", "ffmpeg", "whisper-cli")
 HOST = {"web": "native search", "x": "SocialData", "wechat": "ChatVault",
         "reddit": "browser post + replies", "xiaohongshu": "browser note + replies",
-        "notion": "Notion", "onenote": "OneNote", "youtube": "browser transcript",
+        "boss": "jobs + description", "facebook": "profile + search",
+        "notion": "Notion", "youtube": "browser transcript",
         "bilibili": "caption text", "xiaoyuzhou": "local ASR"}
 PROBES = {
     "github": ("gh", "api", "repos/python/cpython", "--jq", "{full_name}"),
@@ -91,7 +92,7 @@ def report(live=False):
     for site in sorted({key.split(".")[0] for key in ROUTES}):
         name = "twitter" if site == "x" else site
         status = channels.get(name, "unavailable")
-        if site in ("notion", "onenote", "wechat"):
+        if site in ("notion", "wechat"):
             status = "n/a"
         check = probe(site, status) if live and site in PROBES else None
         if site == "bilibili" and version in UNSAFE_BILI_VERSIONS and status in READY:

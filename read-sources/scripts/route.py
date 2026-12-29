@@ -32,7 +32,6 @@ ROUTES = {
     "youtube.transcribe": ("linkget", "youtube.transcribe"),
     "bilibili.transcribe": ("linkget", None),
     "wechat.chat": ("chatvault", None),
-    "onenote.page": ("onenote", None),
     "notion.page": ("notion", None),
 }
 for source, native, actions in [
@@ -99,7 +98,7 @@ def compare(pair):
 def choose(task, ready, reach, total=None, pair=None, private=False, remote_asr=False):
     native, action = ROUTES[task]
     options = [native]
-    if private and not task.startswith(("github.", "wechat.", "onenote.", "notion.")):
+    if private and not task.startswith(("github.", "wechat.", "notion.")):
         return {"stop": "use_authorized_private_connector"}
     if action and not private and (not action.endswith(".transcribe") or remote_asr):
         options.append("reach")
@@ -121,7 +120,7 @@ def choose(task, ready, reach, total=None, pair=None, private=False, remote_asr=
             basis = "upgrade_required"
         elif reach["status"] == "needs_login" or "usage" not in reach:
             options.remove("reach")
-        elif (task.startswith(("reddit.", "xiaohongshu.")) and "browser" in options
+        elif (task.startswith(("reddit.", "xiaohongshu.", "boss.", "facebook.")) and "browser" in options
               and reach["status"] == "unverified"):
             # Expired checks cannot establish access in OpenCLI's separate browser.
             options.remove("reach")

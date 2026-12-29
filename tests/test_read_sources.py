@@ -24,7 +24,8 @@ class ReadSourcesTests(unittest.TestCase):
         tools = ["browser", "reach"]
         expired = dict(REACH, status="unverified", backends=["opencli"])
         for task in ("reddit.search", "reddit.read", "xiaohongshu.search",
-                     "xiaohongshu.read", "xiaohongshu.comments"):
+                     "xiaohongshu.read", "xiaohongshu.comments", "boss.search",
+                     "boss.read", "facebook.profile", "facebook.search"):
             plan = route.choose(task, tools, expired)
             self.assertEqual(plan, {"use": "browser", "basis": "reach_unverified"})
             self.assertEqual(route.choose(task, ["reach"], expired)["use"], "reach")
@@ -66,7 +67,8 @@ class ReadSourcesTests(unittest.TestCase):
 
     def test_private_and_missing(self):
         tools = ["reach", "browser", "notion", "github"]
-        self.assertIn("stop", route.choose("onenote.page", tools, REACH, private=True))
+        self.assertIn("stop", route.choose("wechat.chat", tools, REACH, private=True))
+        self.assertEqual(route.choose("notion.page", tools, REACH, private=True)["use"], "notion")
         self.assertIn("stop", route.choose("web.read", tools, REACH, private=True))
         self.assertNotIn("reach", route.choose("github.repo", tools, REACH, private=True))
         plan = route.choose("reddit.read", tools, {"status": "not_added"})
