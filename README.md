@@ -34,6 +34,7 @@ Inspect https://github.com/Popcornnnnnnnn/personal-skills and docs/SETUP.md. Ask
 | `mac-app` | Replace apps and verify cleanup of confirmed obsolete copies |
 | `notion-writing` | Write and file in Notion, and verify authorized whole-page trash or restore |
 | `office-hours` | Run an interactive pre-coding session (Personal/External/Refactor track + 4 Scope Modes, premise challenge, 2–3 approaches, and a concise Decision Brief) |
+| `personal-memory` | Find relevant, source-linked personal context in an authorized private conversation with the owner |
 | `pixel-use` | Operate a paired physical Pixel on an isolated display, verify input and transfers, and release the session |
 | `read-sources` | Route searches and reads across sites, job boards, Notion and WeChat, and check availability with `read-sources doctor` |
 | `shop-search` | Search JD, Taobao/Tmall, Xianyu, and SMZDM in parallel using Chrome or a supported shopping connector with top-N SKU verification |

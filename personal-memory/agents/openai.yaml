@@ -1,0 +1,4 @@
+interface:
+  display_name: "Personal Memory"
+  short_description: "Recall private context in a direct conversation"
+  default_prompt: "Use $personal-memory to put a personal decision into context in our private conversation."
