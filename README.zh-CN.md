@@ -40,7 +40,7 @@ flowchart LR
 | `shop-search` | 通过 Chrome 或兼容的购物连接器搜索京东、淘宝/天猫、闲鱼与什么值得买，并支持头部商品 SKU 核验 |
 | `social-publish` | 核实各渠道文案，在 Notion 中审阅后逐渠道确认发布权限 |
 | `telegram-digest` | 通过 `tdl` 只读导出 Telegram 群组/频道消息与图片截图，用于提炼带引用的要点摘要 |
-| `ui-vault` | 做前端与 UI 设计时按需调用本地 `ui-vault` CLI，检索站点 Design DNA 与零版权可运行交互配方 |
+| `ui-vault` | 查看本地设计参考与独立实现的交互配方，在桌面和手机尺寸下核对构图与交互 |
 | `voice-memo-notion` | 保留语音转录证据并核验已保存的录音笔记 |
 | `walkthrough-video` | 使用神经网络 TTS、预览校验与单层字幕渲染 1080p 旁白演示视频 |
 | `whatsapp` | 仅显式调用触发的 WhatsApp 本地检索、摘要与受控发送工作流，基于 `wacli`（默认 `--read-only`） |

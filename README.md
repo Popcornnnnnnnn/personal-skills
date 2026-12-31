@@ -40,7 +40,7 @@ Inspect https://github.com/Popcornnnnnnnn/personal-skills and docs/SETUP.md. Ask
 | `shop-search` | Search JD, Taobao/Tmall, Xianyu, and SMZDM in parallel using Chrome or a supported shopping connector with top-N SKU verification |
 | `social-publish` | Prepare verified copy and a Notion review before approval for each channel |
 | `telegram-digest` | Export Telegram group/channel transcripts and shared images read-only via `tdl` for cited key-point digests |
-| `ui-vault` | Query the local `ui-vault` CLI for curated Design DNA and clean-room interactive UI recipes during frontend work |
+| `ui-vault` | Use local design references and clean-room recipes, then verify composition and interactions on desktop and mobile |
 | `voice-memo-notion` | Preserve transcript evidence and verify saved recording notes |
 | `walkthrough-video` | Render narrated 1080p walkthrough videos with neural TTS, preview checks, and single-layer subtitles |
 | `whatsapp` | Manual-only WhatsApp local search, inspection, and guarded send workflow backed by `wacli` (`--read-only` by default) |

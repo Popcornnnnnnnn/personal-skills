@@ -27,7 +27,7 @@ Use the local `ui-vault` CLI (`~/.local/bin/ui-vault`) to pull structured Design
    ```sh
    ~/.local/bin/ui-vault search "<query>" --limit 5 --json
    ~/.local/bin/ui-vault search --pattern scroll-storytelling --motion high --json
-   ~/.local/bin/ui-vault show <id-or-slug> --tokens --patterns
+   ~/.local/bin/ui-vault show <id-or-slug>
    ~/.local/bin/ui-vault prompt <id-or-slug> --goal "<target page goal>"
    ```
 
@@ -38,6 +38,13 @@ Use the local `ui-vault` CLI (`~/.local/bin/ui-vault`) to pull structured Design
    ```sh
    ~/.local/bin/ui-vault build --strict
    ```
+
+## Whole-page design and redesign
+
+- Choose one primary reference for its composition and interaction. Inspect the actual hero, content and mobile keyframes listed by `show` before implementation. If unavailable, use an appropriate accessible reference or disclose the missing comparison. Never treat a file path or a pattern list as a visual review.
+- Define how the focal subject, reading sequence and one signature interaction serve the real content. Use recipes for supporting mechanics. For a redesign, capture the starting page at desktop and phone widths before changing it.
+- Prototype the first screen with real content. Inspect it alongside the reference, then check a deeper state and the primary interaction. Compare before and after at matching widths. If the goal is structural change and only colors, type or controls changed, revise the composition before delivery.
+- Check touch, keyboard, reduced motion and the static fallback. Verify important content remains accessible and distinguish simulated checks from real devices. Show the result and any remaining limits.
 
 ## Clean-room guardrails
 
